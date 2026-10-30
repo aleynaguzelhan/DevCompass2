@@ -34,4 +34,4 @@ Kariyer yollarının sıralaması ve kaynak yaklaşımı için öğrenme yolu no
 
 Öğrenme profili eğitim aşamasını isteğe bağlı saklar; bu değer teknik öğrenme seviyesinden ayrıdır. Veri Analistliği rotası Excel/SQL ve Python değişkenlerinden başlayıp istatistik, görselleştirme, BI ve portföy projelerine ilerler. AI/ML rotası Python/SQL/EDA temellerinden klasik ML, derin öğrenme, CV/NLP, LLM/RAG, fine-tuning ve MLOps'a ilerler.
 
-Uygulama kodu/SQL çalıştırmaz; öğrenme ve proje adımları kullanıcının ilerlemesini takip eder.
+*Uygulama kodu/SQL çalıştırmaz; öğrenme ve proje adımları kullanıcının ilerlemesini takip eder.*
