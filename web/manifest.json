@@ -1,6 +1,6 @@
 {
-    "name": "codeatlas_mobile",
-    "short_name": "codeatlas_mobile",
+    "name": "CodeAtlas",
+    "short_name": "CodeAtlas",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
