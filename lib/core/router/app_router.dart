@@ -1,0 +1,123 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../features/auth/presentation/auth_controller.dart';
+import '../../features/auth/presentation/login_screen.dart';
+import '../../features/auth/presentation/register_screen.dart';
+import '../../features/auth/presentation/splash_screen.dart';
+import '../../features/more/presentation/more_screen.dart';
+import '../../features/onboarding/data/onboarding_repository.dart';
+import '../../features/onboarding/presentation/onboarding_screen.dart';
+import '../../features/profile/presentation/profile_screen.dart';
+import '../../features/shell/presentation/main_shell.dart';
+import '../theme/app_theme.dart';
+import '../widgets/coming_soon.dart';
+
+const _entryRoutes = {'/splash', '/onboarding', '/login', '/register'};
+
+/// Oturum durumuna göre gidilmesi gereken yol; `null` ise yerinde kal.
+String? redirectFor({
+  required AuthState auth,
+  required bool onboardingSeen,
+  required String location,
+}) {
+  String? goTo(String target) => location == target ? null : target;
+
+  return switch (auth) {
+    AuthChecking() || AuthUnreachable() => goTo('/splash'),
+    SignedIn() => _entryRoutes.contains(location) ? '/home' : null,
+    SignedOut() when !onboardingSeen => goTo('/onboarding'),
+    SignedOut() =>
+      location == '/login' || location == '/register' ? null : '/login',
+  };
+}
+
+final routerProvider = Provider<GoRouter>((ref) {
+  final refresh = ValueNotifier(0);
+  ref.listen(authControllerProvider, (_, _) => refresh.value++);
+  ref.listen(onboardingSeenProvider, (_, _) => refresh.value++);
+
+  GoRoute tab(
+    String path,
+    Widget screen, [
+    List<RouteBase> routes = const [],
+  ]) => GoRoute(path: path, builder: (_, _) => screen, routes: routes);
+
+  final router = GoRouter(
+    initialLocation: '/splash',
+    refreshListenable: refresh,
+    redirect: (_, state) => redirectFor(
+      auth: ref.read(authControllerProvider),
+      onboardingSeen: ref.read(onboardingSeenProvider),
+      location: state.matchedLocation,
+    ),
+    routes: [
+      GoRoute(path: '/splash', builder: (_, _) => const SplashScreen()),
+      GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingScreen()),
+      GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
+      GoRoute(path: '/register', builder: (_, _) => const RegisterScreen()),
+      StatefulShellRoute.indexedStack(
+        builder: (_, _, shell) => MainShell(shell: shell),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              tab(
+                '/home',
+                const ComingSoonScreen(title: 'Ana Sayfa', icon: Icons.home),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              tab(
+                '/explore',
+                const ComingSoonScreen(title: 'Keşfet', icon: Icons.search),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              tab(
+                '/courses',
+                const ComingSoonScreen(
+                  title: 'Kurslarım',
+                  icon: Icons.bar_chart,
+                  tone: AppTone.teal,
+                ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              tab(
+                '/coach',
+                const ComingSoonScreen(
+                  title: 'AI Koçu',
+                  icon: Icons.chat,
+                  tone: AppTone.purple,
+                ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              tab('/more', const MoreScreen(), [
+                GoRoute(
+                  path: 'profile',
+                  builder: (_, _) => const ProfileScreen(),
+                ),
+              ]),
+            ],
+          ),
+        ],
+      ),
+    ],
+  );
+
+  ref.onDispose(() {
+    router.dispose();
+    refresh.dispose();
+  });
+  return router;
+});
