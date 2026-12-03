@@ -1,0 +1,136 @@
+# CodeAtlas Tasarım Kuralları
+
+Bu belge, ekran tasarımı fotoğraflarından çıkarılmıştır. Sonraki adımlarda görsel yerine
+bu belge referans alınır. Değerlerin kod karşılığı tek dosyadadır:
+`lib/core/theme/app_theme.dart`.
+
+**Kaynak:** ekranın fotoğrafı çekilmiş iki ekran: **Ana Sayfa** ve **Keşfet**.
+Kurslarım, AI Koçu ve Daha Fazla ekranlarının görseli yoktur.
+Fotoğraflarda renk kayması ve hare olduğu için **renk ve ölçüler yaklaşık değerdir**.
+
+## 1. Genel ilkeler
+
+- Açık tema, sade ve ferah. Kartlar zeminden gölgeden çok renk farkı ve ince kenarlıkla ayrılır.
+- İçerik ortalanır, en fazla **720** mantıksal piksel genişliktedir. Alt menü tam genişliktedir.
+- Yatay sayfa boşluğu 16. Bölümler arası 24, kartlar arası 16.
+- Yazı tipi **Roboto** (görsellerdekiyle aynı), `assets/fonts` içinde pakete dahil.
+
+## 2. Renkler
+
+| Ad | Değer | Kullanım |
+|---|---|---|
+| `background` | `#FAF9F6` | Sayfa zemini (kırık beyaz / krem) |
+| `surface` | `#FFFFFF` | Kart, arama kutusu, alt menü |
+| `border` | `#ECEAE4` | Kart ve hap kenarlığı, ayraç |
+| `primary` | `#0D4DB8` | Öne çıkan kart, ana buton, aktif sekme, bağlantı |
+| `onPrimary` | `#FFFFFF` | Mavi zemin üstü metin |
+| `teal` | `#14B8C8` | İlerleme çubuğu |
+| `textPrimary` | `#1F2330` | Başlık ve gövde |
+| `textSecondary` | `#6B6F7B` | Açıklama, alt bilgi |
+| `iconInactive` | `#55585F` | Pasif sekme ikonu |
+
+### Vurgu tonları (rozet ve ikon kutusu: açık zemin + koyu ön plan)
+
+| Ton | Ön plan | Zemin | Görseldeki örnek |
+|---|---|---|---|
+| blue | `#0D4DB8` | `#E8EEFB` | XP hapı, "Yol Haritası" etiketi |
+| teal | `#00838F` | `#E0F4F5` | Mobil/Flutter ikonu |
+| purple | `#5E35B1` | `#EFEAFA` | Yapay zekâ ikonu |
+| orange | `#D9531E` | `#FDEDE6` | Seri (alev) hapı |
+| green | `#2E7D32` | `#E7F3E8` | Günlük hedef |
+
+## 3. Köşe, gölge, boşluk
+
+| Öğe | Köşe yarıçapı |
+|---|---|
+| Kart | 16 |
+| Öne çıkan mavi kart | 20 |
+| Arama kutusu, metin alanı | 14 |
+| Buton, filtre çipi, öneri çipi | 10 |
+| İkon kutusu | 12 |
+| Küçük etiket | 6 |
+| Hap rozet | tam yuvarlak |
+
+- Gölge: siyah %4, bulanıklık 12, dikey kayma 2. Daha koyu gölge kullanılmaz.
+- Boşluk ölçeği: 4, 8, 12, 16, 24, 32.
+- Kart iç boşluğu 16; mavi kartta 20.
+
+## 4. Yazı boyutları
+
+| Rol | Boyut / ağırlık | Örnek |
+|---|---|---|
+| Sayfa başlığı | 22 / 500 | "Merhaba, …" |
+| Bölüm başlığı | 18 / 500 | "Popüler Kariyer Yolları" |
+| Mavi kart başlığı | 20 / 500 | Yol haritası adı |
+| Kart başlığı | 16 / 500 | Kariyer yolu, içerik satırı |
+| Gövde | 14 / 400 | Alt başlık, alan metni |
+| Açıklama | 13 / 400 | Kart açıklaması, "Tümünü Gör" |
+| Etiket | 12 / 500 | Rozet, alt bilgi |
+
+## 5. Bileşenler
+
+| Bileşen | Kural | Widget |
+|---|---|---|
+| Kart | Beyaz, yarıçap 16, ince kenarlık, hafif gölge; tıklanabilir olabilir | `AppCard` |
+| İlerleme çubuğu | Yükseklik 6, uçlar yuvarlak, dolgu teal; mavi zeminde iz beyaz %20 | `ProgressBar` |
+| Hap rozet | Açık zemin, koyu metin, isteğe bağlı 14 px ikon | `PillBadge` |
+| İkon kutusu | 44×44, yarıçap 12, tonlu zemin, 22 px ikon | `IconTile` |
+| Bölüm başlığı | Solda başlık, sağda mavi "Tümünü Gör" | `SectionHeader` |
+
+### Ana Sayfa yerleşimi (yukarıdan aşağı)
+
+1. Selamlama ve alt başlık; sağda hap rozetler.
+2. Arama kutusu (yükseklik ~52, solda mavi büyüteç, sağda filtre ikonu).
+3. Mavi "devam eden öğrenme" kartı: üstte yarı saydam beyaz hap, sağ üstte yüzde,
+   başlık, "son kaldığın ders", ilerleme çubuğu, altta "x / y Modül Tamamlandı" ve
+   sağda beyaz zeminli, mavi yazılı, ok ikonlu buton.
+4. İkon kutulu ince hedef kartı (yeşil ton, ilerleme çubuklu).
+5. Yatay kaydırılan kariyer yolu kartları (~240 genişlik): ikon kutusu, sağ üstte seviye
+   metni, başlık, iki satır açıklama, altta renkli "N Modül" ve ok.
+6. Yatay kaydırılan küçük kartlar (~215 genişlik).
+
+### Keşfet yerleşimi
+
+1. Arama kutusu.
+2. Filtre çipleri: seçili olan mavi dolu, beyaz yazı, onay ikonlu; diğerleri kenarlıklı.
+3. Kenarlıklı, `trending_up` ikonlu öneri çipleri (satıra sığmayınca alta iner).
+4. Dikey liste kartları: solda ikon kutusu; tonlu küçük etiket, başlık, açıklama; sağda ok.
+
+## 6. Alt menü
+
+- Beyaz zemin, üstte ince ayraç, yükseklik 56, tam genişlik, beş eşit parça.
+- **Yalnızca ikon**, görünür yazı yok (erişilebilirlik için ipucu metni vardır).
+- Aktif ikon mavi, pasif ikon koyu gri. İkon boyutu 24.
+
+| Sıra | Sekme | İkon |
+|---|---|---|
+| 1 | Ana Sayfa | `home` |
+| 2 | Keşfet | `search` |
+| 3 | Kurslarım | `bar_chart` |
+| 4 | AI Koçu | `chat` |
+| 5 | Daha Fazla | `more_horiz` |
+
+## 7. Görselde olup backend'de karşılığı olmayanlar
+
+**Kural: bu veriler uydurulmaz ve sabit yazılmaz.** Gerçek veriden hesaplanabiliyorsa
+hesaplanır, yoksa alan gösterilmez.
+
+| Görseldeki öğe | Backend durumu | Karar |
+|---|---|---|
+| "Merhaba, Geliştirici" | `ad` var | Kullanıcının adı yazılır |
+| "12 Gün" serisi | Yok | Gösterilmez |
+| "1,450 XP" | Yok | Gösterilmez |
+| Arama kutusu | Arama ucu yok | Yalnızca istemcide, çekilen listeler süzülerek yapılabilir |
+| Devam eden yol haritası, yüzde, modül sayısı | `GET /api/dashboard` | Gösterilir ("modül" = konu) |
+| "Modül 07 • …" | Dashboard yalnızca başlık verir | Numara, yol haritasındaki `sira` ile eşlenerek bulunur |
+| Günlük hedef "2 / 3 Ders" | Yok (yalnızca `haftalikDakika`) | Gösterilmez |
+| "Popüler" kariyer yolları | Popülerlik verisi yok | Başlık "Kariyer Yolları" olur; `GET /api/areas` |
+| Kart modül sayısı ve seviye | Alan başına `GET /api/roadmaps/{id}` | Hesaplanır (giriş gerekir) |
+| Kart saat bilgisi | Yok | Gösterilmez |
+| Alan açıklaması | Tek tip metin | Backend'den geleni yazılır |
+| "Önerilen Kurslar" | Kurs kavramı yok | Yerine `onerilenKaynaklar` gösterilebilir |
+| Yıldız puanı, ders sayısı, kurs saati | Yok | Gösterilmez |
+| Keşfet "Kurslar" filtresi | Kurs yok | Filtre konmaz |
+| "Popüler Aramalar" | Yok | Gösterilmez |
+| Mentorlar (ad, unvan, çevrim içi) | Yok | Bölüm tamamen gösterilmez |
+| İçerik listesindeki yol haritaları | `GET /api/areas` + yol haritası | Gösterilir |
