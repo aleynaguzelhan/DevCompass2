@@ -1,8 +1,8 @@
-/// Backend taban adresi.
+/// Backend taban adresi. Uygulamada adresin tanımlandığı tek yer burasıdır.
 ///
-/// Derleme sırasında `--dart-define=API_BASE_URL=...` ile değiştirilir.
-/// Varsayılan değer, Android emülatöründen bilgisayardaki backend'e erişir.
+/// `--dart-define=API_BASE_URL=...` ile değiştirilir.
+/// Android emülatöründe bilgisayara `http://10.0.2.2:8081` adresiyle ulaşılır.
 const String apiBaseUrl = String.fromEnvironment(
   'API_BASE_URL',
-  defaultValue: 'http://10.0.2.2:8080',
+  defaultValue: 'http://localhost:8081',
 );
