@@ -1,47 +1,55 @@
 # CodeAtlas Mobil (`codeatlas_mobile`)
 
 CodeAtlas, yazılım öğrenme ve gelişim takip platformudur. Bu depo platformun Flutter
-arayüzüdür. Backend (Spring Boot, AI koçu dahil) ayrı depodadır: `DevCompass`.
+arayüzüdür. Backend (Spring Boot, AI koçu uçları dahil) ayrı depodadır: `DevCompass`.
 Uygulama yalnızca backend'in REST API'sine bağlanır; veritabanına veya AI sağlayıcısına
 doğrudan erişmez ve AI anahtarı içermez.
 
-**Durum:** Flutter başlangıç iskeleti. Ekranlar ve API bağlantısı henüz yazılmadı.
+**Durum:** karşılama, giriş/kayıt, beş sekmeli iskelet, profil özeti ve çıkış hazır.
+Sekme içerikleri "Yakında" yer tutucusudur.
 
 ## Backend adresi
 
-Adres [`lib/config/api_config.dart`](lib/config/api_config.dart) içindeki `apiBaseUrl`
-sabitinden okunur. Kod değiştirmeden `--dart-define=API_BASE_URL=...` ile ayarlanır.
+Tek tanım yeri [`lib/config/api_config.dart`](lib/config/api_config.dart) dosyasıdır.
+Varsayılan `http://localhost:8081`; `--dart-define=API_BASE_URL=...` ile değiştirilir.
+Android emülatöründe `http://10.0.2.2:8081` verilmelidir.
 
-| Çalıştığı yer | Adres |
-|---|---|
-| Android emülatörü (varsayılan) | `http://10.0.2.2:8080` |
-| iOS simülatörü, Windows, Chrome | `http://localhost:8080` |
-| Gerçek telefon (aynı ağda) | `http://<bilgisayarın-IP-adresi>:8080` |
-| Üretim | `https://...` |
+## Çalıştırma (Windows)
 
-Notlar:
+Bir kez yapılacak hazırlık:
 
-- Backend'de CORS ayarı yoktur; Chrome (Flutter Web) hedefinde API istekleri engellenir.
-- Android release derlemesinde ağ erişimi için `android/app/src/main/AndroidManifest.xml`
-  dosyasına `INTERNET` izni eklenmelidir.
+1. Windows **Geliştirici Modu** açık olmalı (`start ms-settings:developers`).
+2. **Visual Studio 2022** içinde "Desktop development with C++" iş yükü ve
+   "C++ ATL" bileşeni kurulu olmalı. `flutter doctor` ile kontrol edin.
 
-## Çalıştırma
-
-Gereksinim: Flutter 3.44 veya uyumlu sürüm. Backend'i çalıştırma adımları `DevCompass`
-deposundadır.
+Backend 8081'de çalışırken:
 
 ```powershell
 flutter pub get
-flutter devices
-flutter run                                   # Android emülatörü, varsayılan adres
-flutter run -d windows --dart-define=API_BASE_URL=http://localhost:8080
-flutter run --dart-define=API_BASE_URL=http://192.168.1.20:8080   # gerçek telefon
+flutter run -d windows
 ```
 
-Kontrol ve derleme:
+Backend'de CORS ayarı olmadığı için web hedefinde (`-d chrome`) API istekleri engellenir.
+Android release derlemesinden önce ana `AndroidManifest.xml` dosyasına `INTERNET` izni
+eklenmelidir.
+
+## Kontrol
 
 ```powershell
 flutter analyze
 flutter test
-flutter build apk --dart-define=API_BASE_URL=https://api.ornek.com
 ```
+
+Testler sahte sunucu kullanır; backend'in çalışması gerekmez.
+
+## Yapı
+
+```
+lib/
+  config/        backend adresi
+  core/          theme, network, router, widgets
+  features/      <özellik>/data ve <özellik>/presentation
+```
+
+Tasarım kuralları: [`docs/TASARIM.md`](docs/TASARIM.md). Yazı tipi Roboto
+(Apache 2.0, lisans: `assets/fonts/roboto_license.txt`).
