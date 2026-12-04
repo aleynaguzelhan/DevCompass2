@@ -84,6 +84,42 @@ class FakeProjectRepository implements ProjectRepository {
   }
 
   @override
+  Future<void> create(ProjectDraft draft) async {
+    _call('create ${draft.name}');
+    projects = [
+      ...projects,
+      _fromDraft(projects.length + 1, draft, ProjectStatus.planned, const []),
+    ];
+  }
+
+  @override
+  Future<void> update(UserProject project, ProjectDraft draft) async {
+    _call('update ${project.id} ${draft.name}');
+    projects = [
+      for (final p in projects)
+        p.id == project.id ? _fromDraft(p.id, draft, p.status, p.steps) : p,
+    ];
+  }
+
+  UserProject _fromDraft(
+    int id,
+    ProjectDraft draft,
+    ProjectStatus status,
+    List<ProjectStep> steps,
+  ) => UserProject(
+    id: id,
+    name: draft.name,
+    area: draft.area,
+    level: draft.level,
+    status: status,
+    description: draft.description,
+    technologies: draft.technologies,
+    goals: draft.goals,
+    githubUrl: draft.githubUrl,
+    steps: steps,
+  );
+
+  @override
   Future<void> setStatus(UserProject project, ProjectStatus status) async {
     _call('status ${project.id} ${status.code}');
     _replace(project.id, status: status);
