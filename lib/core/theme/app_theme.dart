@@ -1,33 +1,162 @@
 import 'package:flutter/material.dart';
 
 /// Tasarım değerlerinin tamamı bu dosyadadır. Kurallar: `docs/TASARIM.md`.
-abstract final class AppColors {
-  static const background = Color(0xFFFAF9F6);
-  static const surface = Color(0xFFFFFFFF);
-  static const border = Color(0xFFECEAE4);
-  static const primary = Color(0xFF0D4DB8);
-  static const onPrimary = Color(0xFFFFFFFF);
-  static const teal = Color(0xFF14B8C8);
-  static const textPrimary = Color(0xFF1F2330);
-  static const textSecondary = Color(0xFF6B6F7B);
-  static const iconInactive = Color(0xFF55585F);
-  static const progressTrack = Color(0xFFE9E7E1);
-  static const error = Color(0xFFC62828);
+/// Açık ve koyu temanın renkleri. Widget içinde `context.colors` ile okunur.
+class AppColors extends ThemeExtension<AppColors> {
+  const AppColors({
+    required this.background,
+    required this.surface,
+    required this.border,
+    required this.primary,
+    required this.onPrimary,
+    required this.hero,
+    required this.onHero,
+    required this.teal,
+    required this.textPrimary,
+    required this.textSecondary,
+    required this.iconInactive,
+    required this.progressTrack,
+    required this.error,
+  });
+
+  static const light = AppColors(
+    background: Color(0xFFFAF9F6),
+    surface: Color(0xFFFFFFFF),
+    border: Color(0xFFECEAE4),
+    primary: Color(0xFF0D4DB8),
+    onPrimary: Color(0xFFFFFFFF),
+    hero: Color(0xFF0D4DB8),
+    onHero: Color(0xFFFFFFFF),
+    teal: Color(0xFF14B8C8),
+    textPrimary: Color(0xFF1F2330),
+    textSecondary: Color(0xFF6B6F7B),
+    iconInactive: Color(0xFF55585F),
+    progressTrack: Color(0xFFE9E7E1),
+    error: Color(0xFFC62828),
+  );
+
+  static const dark = AppColors(
+    background: Color(0xFF121317),
+    surface: Color(0xFF1C1E24),
+    border: Color(0xFF31343D),
+    primary: Color(0xFF8FB4FF),
+    onPrimary: Color(0xFF08224F),
+    // Mavi özet kartı koyu temada da beyaz yazı taşır.
+    hero: Color(0xFF17489F),
+    onHero: Color(0xFFFFFFFF),
+    teal: Color(0xFF3FD0DE),
+    textPrimary: Color(0xFFECEDF1),
+    textSecondary: Color(0xFFA9ADB8),
+    iconInactive: Color(0xFF9CA0AB),
+    progressTrack: Color(0xFF353842),
+    error: Color(0xFFFF8A80),
+  );
+
+  final Color background;
+  final Color surface;
+  final Color border;
+  final Color primary;
+  final Color onPrimary;
+
+  /// Öne çıkan dolu kartın zemini ve üzerindeki yazı.
+  final Color hero;
+  final Color onHero;
+  final Color teal;
+  final Color textPrimary;
+  final Color textSecondary;
+  final Color iconInactive;
+  final Color progressTrack;
+  final Color error;
+
+  @override
+  AppColors copyWith() => this;
+
+  @override
+  AppColors lerp(AppColors? other, double t) {
+    if (other == null) return this;
+    Color mix(Color a, Color b) => Color.lerp(a, b, t)!;
+    return AppColors(
+      background: mix(background, other.background),
+      surface: mix(surface, other.surface),
+      border: mix(border, other.border),
+      primary: mix(primary, other.primary),
+      onPrimary: mix(onPrimary, other.onPrimary),
+      hero: mix(hero, other.hero),
+      onHero: mix(onHero, other.onHero),
+      teal: mix(teal, other.teal),
+      textPrimary: mix(textPrimary, other.textPrimary),
+      textSecondary: mix(textSecondary, other.textSecondary),
+      iconInactive: mix(iconInactive, other.iconInactive),
+      progressTrack: mix(progressTrack, other.progressTrack),
+      error: mix(error, other.error),
+    );
+  }
 }
 
-/// Rozet ve ikon kutularında kullanılan ön plan / açık zemin çiftleri.
+extension AppColorsContext on BuildContext {
+  AppColors get colors =>
+      Theme.of(this).extension<AppColors>() ?? AppColors.light;
+}
+
+/// Rozet ve ikon kutularında kullanılan ön plan / zemin çiftleri.
 enum AppTone {
-  blue(Color(0xFF0D4DB8), Color(0xFFE8EEFB)),
-  teal(Color(0xFF00838F), Color(0xFFE0F4F5)),
-  purple(Color(0xFF5E35B1), Color(0xFFEFEAFA)),
-  orange(Color(0xFFD9531E), Color(0xFFFDEDE6)),
-  green(Color(0xFF2E7D32), Color(0xFFE7F3E8)),
-  error(Color(0xFFC62828), Color(0xFFFDECEC));
+  blue(
+    Color(0xFF0D4DB8),
+    Color(0xFFE8EEFB),
+    Color(0xFF9CBCFF),
+    Color(0xFF1F2C4A),
+  ),
+  teal(
+    Color(0xFF00838F),
+    Color(0xFFE0F4F5),
+    Color(0xFF5FD4DF),
+    Color(0xFF12343A),
+  ),
+  purple(
+    Color(0xFF5E35B1),
+    Color(0xFFEFEAFA),
+    Color(0xFFC3ADFF),
+    Color(0xFF2C2547),
+  ),
+  orange(
+    Color(0xFFD9531E),
+    Color(0xFFFDEDE6),
+    Color(0xFFFF9B6B),
+    Color(0xFF3D2418),
+  ),
+  green(
+    Color(0xFF2E7D32),
+    Color(0xFFE7F3E8),
+    Color(0xFF81D489),
+    Color(0xFF18321D),
+  ),
+  error(
+    Color(0xFFC62828),
+    Color(0xFFFDECEC),
+    Color(0xFFFF8A80),
+    Color(0xFF3E1F20),
+  );
 
-  const AppTone(this.foreground, this.background);
+  const AppTone(
+    this._lightForeground,
+    this._lightBackground,
+    this._darkForeground,
+    this._darkBackground,
+  );
 
-  final Color foreground;
-  final Color background;
+  final Color _lightForeground;
+  final Color _lightBackground;
+  final Color _darkForeground;
+  final Color _darkBackground;
+
+  static bool _isDark(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark;
+
+  Color foreground(BuildContext context) =>
+      _isDark(context) ? _darkForeground : _lightForeground;
+
+  Color background(BuildContext context) =>
+      _isDark(context) ? _darkBackground : _lightBackground;
 }
 
 abstract final class AppSpacing {
@@ -70,17 +199,21 @@ abstract final class AppShadows {
 abstract final class AppTheme {
   static const fontFamily = 'Roboto';
 
-  static ThemeData get light {
-    const textTheme = TextTheme(
-      headlineSmall: TextStyle(fontSize: 22, fontWeight: FontWeight.w500),
-      titleLarge: TextStyle(fontSize: 20, fontWeight: FontWeight.w500),
-      titleMedium: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
-      titleSmall: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
-      bodyLarge: TextStyle(fontSize: 14),
-      bodyMedium: TextStyle(fontSize: 14),
-      bodySmall: TextStyle(fontSize: 13, color: AppColors.textSecondary),
-      labelLarge: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
-      labelMedium: TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
+  static ThemeData get light => _build(AppColors.light, Brightness.light);
+
+  static ThemeData get dark => _build(AppColors.dark, Brightness.dark);
+
+  static ThemeData _build(AppColors colors, Brightness brightness) {
+    final textTheme = TextTheme(
+      headlineSmall: const TextStyle(fontSize: 22, fontWeight: FontWeight.w500),
+      titleLarge: const TextStyle(fontSize: 20, fontWeight: FontWeight.w500),
+      titleMedium: const TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
+      titleSmall: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+      bodyLarge: const TextStyle(fontSize: 14),
+      bodyMedium: const TextStyle(fontSize: 14),
+      bodySmall: TextStyle(fontSize: 13, color: colors.textSecondary),
+      labelLarge: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+      labelMedium: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
     );
 
     OutlineInputBorder fieldBorder(Color color, [double width = 1]) =>
@@ -95,26 +228,31 @@ abstract final class AppTheme {
 
     return ThemeData(
       useMaterial3: true,
+      extensions: [colors],
       fontFamily: fontFamily,
       textTheme: textTheme.apply(
         fontFamily: fontFamily,
-        bodyColor: AppColors.textPrimary,
-        displayColor: AppColors.textPrimary,
+        bodyColor: colors.textPrimary,
+        displayColor: colors.textPrimary,
       ),
-      colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primary).copyWith(
-        primary: AppColors.primary,
-        onPrimary: AppColors.onPrimary,
-        secondary: AppColors.teal,
-        surface: AppColors.surface,
-        onSurface: AppColors.textPrimary,
-        error: AppColors.error,
-        outlineVariant: AppColors.border,
-      ),
-      scaffoldBackgroundColor: AppColors.background,
-      dividerColor: AppColors.border,
-      appBarTheme: const AppBarTheme(
-        backgroundColor: AppColors.background,
-        foregroundColor: AppColors.textPrimary,
+      colorScheme:
+          ColorScheme.fromSeed(
+            seedColor: AppColors.light.primary,
+            brightness: brightness,
+          ).copyWith(
+            primary: colors.primary,
+            onPrimary: colors.onPrimary,
+            secondary: colors.teal,
+            surface: colors.surface,
+            onSurface: colors.textPrimary,
+            error: colors.error,
+            outlineVariant: colors.border,
+          ),
+      scaffoldBackgroundColor: colors.background,
+      dividerColor: colors.border,
+      appBarTheme: AppBarTheme(
+        backgroundColor: colors.background,
+        foregroundColor: colors.textPrimary,
         elevation: 0,
         scrolledUnderElevation: 0,
       ),
@@ -129,16 +267,16 @@ abstract final class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.surface,
+        fillColor: colors.surface,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.lg,
           vertical: AppSpacing.lg,
         ),
-        border: fieldBorder(AppColors.border),
-        enabledBorder: fieldBorder(AppColors.border),
-        focusedBorder: fieldBorder(AppColors.primary, 1.5),
-        errorBorder: fieldBorder(AppColors.error),
-        focusedErrorBorder: fieldBorder(AppColors.error, 1.5),
+        border: fieldBorder(colors.border),
+        enabledBorder: fieldBorder(colors.border),
+        focusedBorder: fieldBorder(colors.primary, 1.5),
+        errorBorder: fieldBorder(colors.error),
+        focusedErrorBorder: fieldBorder(colors.error, 1.5),
         errorMaxLines: 2,
       ),
     );

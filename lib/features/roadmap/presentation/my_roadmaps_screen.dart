@@ -63,7 +63,19 @@ class MyRoadmapsScreen extends ConsumerWidget {
                   AppSpacing.lg,
                   AppSpacing.sm,
                 ),
-                child: Text('Yol Haritalarım', style: text.headlineSmall),
+                // Dar ekranda bağlantı alt satıra iner.
+                child: Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text('Yol Haritalarım', style: text.headlineSmall),
+                    TextButton.icon(
+                      onPressed: () => context.push('/statistics'),
+                      icon: const Icon(Icons.bar_chart),
+                      label: const Text('İstatistikler'),
+                    ),
+                  ],
+                ),
               ),
               TabBar(
                 labelPadding: const EdgeInsets.symmetric(
@@ -212,7 +224,7 @@ class _NothingSelected extends StatelessWidget {
       padding: const EdgeInsets.all(AppSpacing.xl),
       child: Column(
         children: [
-          const Icon(Icons.map_outlined, size: 40, color: AppColors.primary),
+          Icon(Icons.map_outlined, size: 40, color: context.colors.primary),
           const SizedBox(height: AppSpacing.md),
           Text(
             'Henüz bir yol haritası seçmedin',

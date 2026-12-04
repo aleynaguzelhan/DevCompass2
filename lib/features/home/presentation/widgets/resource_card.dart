@@ -32,10 +32,10 @@ class ResourceCard extends StatelessWidget {
             children: [
               IconTile(icon: style.icon, tone: style.tone, size: 36),
               const Spacer(),
-              const Icon(
+              Icon(
                 Icons.open_in_new,
                 size: 16,
-                color: AppColors.textSecondary,
+                color: context.colors.textSecondary,
               ),
             ],
           ),
@@ -52,7 +52,9 @@ class ResourceCard extends StatelessWidget {
             footer,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: text.labelMedium?.copyWith(color: AppColors.textSecondary),
+            style: text.labelMedium?.copyWith(
+              color: context.colors.textSecondary,
+            ),
           ),
         ],
       ),

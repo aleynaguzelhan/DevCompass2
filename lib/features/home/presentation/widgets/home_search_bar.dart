@@ -18,19 +18,19 @@ class HomeSearchBar extends StatelessWidget {
         radius: AppRadius.field,
         child: Row(
           children: [
-            const Icon(Icons.search, color: AppColors.primary),
+            Icon(Icons.search, color: context.colors.primary),
             const SizedBox(width: AppSpacing.md),
             Expanded(
               child: Text(
                 'Python, Flutter, AI veya teknoloji ara...',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodyLarge?.copyWith(color: AppColors.textSecondary),
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  color: context.colors.textSecondary,
+                ),
               ),
             ),
-            const Icon(Icons.tune, size: 18, color: AppColors.textSecondary),
+            Icon(Icons.tune, size: 18, color: context.colors.textSecondary),
           ],
         ),
       ),

@@ -22,8 +22,8 @@ class MainShell extends StatelessWidget {
     return Scaffold(
       body: shell,
       bottomNavigationBar: Material(
-        color: AppColors.surface,
-        shape: const Border(top: BorderSide(color: AppColors.border)),
+        color: context.colors.surface,
+        shape: Border(top: BorderSide(color: context.colors.border)),
         child: SafeArea(
           top: false,
           child: SizedBox(
@@ -39,8 +39,8 @@ class MainShell extends StatelessWidget {
                         tooltip: _tabs[i].label,
                         icon: Icon(_tabs[i].icon),
                         color: i == shell.currentIndex
-                            ? AppColors.primary
-                            : AppColors.iconInactive,
+                            ? context.colors.primary
+                            : context.colors.iconInactive,
                         // Aktif sekmeye tekrar basınca sekmenin köküne döner.
                         onPressed: () => shell.goBranch(
                           i,

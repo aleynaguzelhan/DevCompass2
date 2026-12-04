@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'features/settings/data/theme_mode_setting.dart';
 
 class CodeAtlasApp extends ConsumerWidget {
   const CodeAtlasApp({super.key});
@@ -20,6 +21,8 @@ class CodeAtlasApp extends ConsumerWidget {
       supportedLocales: const [Locale('tr')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: ref.watch(themeModeProvider),
       scrollBehavior: const _AppScrollBehavior(),
       routerConfig: ref.watch(routerProvider),
     );

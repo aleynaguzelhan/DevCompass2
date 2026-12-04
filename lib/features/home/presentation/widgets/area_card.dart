@@ -39,7 +39,7 @@ class AreaCard extends ConsumerWidget {
                   data?.levelLabel ?? '',
                   textAlign: TextAlign.end,
                   style: text.labelMedium?.copyWith(
-                    color: AppColors.textSecondary,
+                    color: context.colors.textSecondary,
                   ),
                 ),
               ),
@@ -67,13 +67,17 @@ class AreaCard extends ConsumerWidget {
                 Text(
                   '${data.topicCount} konu',
                   style: text.labelMedium?.copyWith(
-                    color: style.tone.foreground,
+                    color: style.tone.foreground(context),
                   ),
                 )
               else if (summary.isLoading)
                 const Skeleton(width: 60, height: 12, radius: AppRadius.tag),
               const Spacer(),
-              Icon(Icons.arrow_forward, size: 18, color: style.tone.foreground),
+              Icon(
+                Icons.arrow_forward,
+                size: 18,
+                color: style.tone.foreground(context),
+              ),
             ],
           ),
         ],

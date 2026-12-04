@@ -7,13 +7,15 @@ class ProgressBar extends StatelessWidget {
   const ProgressBar({
     super.key,
     required this.value,
-    this.color = AppColors.teal,
-    this.trackColor = AppColors.progressTrack,
+    this.color,
+    this.trackColor,
   });
 
   final double value;
-  final Color color;
-  final Color trackColor;
+
+  /// `null` ise temanın turkuazı ve ray rengi kullanılır.
+  final Color? color;
+  final Color? trackColor;
 
   @override
   Widget build(BuildContext context) {
@@ -24,13 +26,19 @@ class ProgressBar extends StatelessWidget {
       value: '%${(clamped * 100).round()}',
       child: Container(
         height: AppSizes.progressHeight,
-        decoration: BoxDecoration(color: trackColor, borderRadius: radius),
+        decoration: BoxDecoration(
+          color: trackColor ?? context.colors.progressTrack,
+          borderRadius: radius,
+        ),
         alignment: Alignment.centerLeft,
         child: FractionallySizedBox(
           widthFactor: clamped,
           heightFactor: 1,
           child: DecoratedBox(
-            decoration: BoxDecoration(color: color, borderRadius: radius),
+            decoration: BoxDecoration(
+              color: color ?? context.colors.teal,
+              borderRadius: radius,
+            ),
           ),
         ),
       ),

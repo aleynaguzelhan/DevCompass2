@@ -27,9 +27,9 @@ class FilterChips extends StatelessWidget {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppRadius.button),
       ),
-      side: const BorderSide(color: AppColors.border),
-      backgroundColor: AppColors.surface,
-      selectedColor: AppTone.blue.background,
+      side: BorderSide(color: context.colors.border),
+      backgroundColor: context.colors.surface,
+      selectedColor: AppTone.blue.background(context),
     );
 
     return Wrap(

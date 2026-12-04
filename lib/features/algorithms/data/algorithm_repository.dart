@@ -166,6 +166,11 @@ class AlgorithmRepository {
     ),
   )).map(AlgorithmExercise.fromJson).toList();
 
+  /// Bütün konuların alıştırmaları (toplam sayı için).
+  Future<List<AlgorithmExercise>> allExercises() async => (await unwrapList(
+    _dio.get('/api/algorithms/exercises'),
+  )).map(AlgorithmExercise.fromJson).toList();
+
   Future<List<ExerciseResult>> results() async => (await unwrapList(
     _dio.get('/api/me/exercise-results'),
   )).map(ExerciseResult.fromJson).toList();

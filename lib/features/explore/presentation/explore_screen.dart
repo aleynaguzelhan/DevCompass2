@@ -91,9 +91,9 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                     textInputAction: TextInputAction.search,
                     decoration: InputDecoration(
                       hintText: 'Alan veya terim ara...',
-                      prefixIcon: const Icon(
+                      prefixIcon: Icon(
                         Icons.search,
-                        color: AppColors.primary,
+                        color: context.colors.primary,
                       ),
                       suffixIcon: _search.text.isEmpty
                           ? null

@@ -360,7 +360,7 @@ class _ProjectBodyState extends ConsumerState<_ProjectBody> {
           ),
         ),
         TextButton.icon(
-          style: TextButton.styleFrom(foregroundColor: AppColors.error),
+          style: TextButton.styleFrom(foregroundColor: context.colors.error),
           onPressed: _busy ? null : _deleteProject,
           icon: const Icon(Icons.delete_outline),
           label: const Text('Projeyi sil'),

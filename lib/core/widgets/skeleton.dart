@@ -54,7 +54,7 @@ class _SkeletonState extends State<Skeleton>
           width: widget.width,
           height: widget.height,
           decoration: BoxDecoration(
-            color: AppColors.progressTrack,
+            color: context.colors.progressTrack,
             borderRadius: BorderRadius.circular(widget.radius),
           ),
         ),

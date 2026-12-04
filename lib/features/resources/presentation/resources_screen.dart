@@ -173,10 +173,10 @@ class _ResourceRow extends ConsumerWidget {
               ),
             ),
             const SizedBox(width: AppSpacing.sm),
-            const Icon(
+            Icon(
               Icons.open_in_new,
               size: 18,
-              color: AppColors.textSecondary,
+              color: context.colors.textSecondary,
             ),
           ],
         ),

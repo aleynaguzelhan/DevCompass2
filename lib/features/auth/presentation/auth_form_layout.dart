@@ -78,10 +78,10 @@ class AuthBanner extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: AppSpacing.lg),
         padding: const EdgeInsets.all(AppSpacing.md),
         decoration: BoxDecoration(
-          color: tone.background,
+          color: tone.background(context),
           borderRadius: BorderRadius.circular(AppRadius.button),
         ),
-        child: Text(message, style: TextStyle(color: tone.foreground)),
+        child: Text(message, style: TextStyle(color: tone.foreground(context))),
       ),
     );
   }

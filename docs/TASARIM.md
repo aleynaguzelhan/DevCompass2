@@ -10,7 +10,7 @@ Fotoğraflarda renk kayması ve hare olduğu için **renk ve ölçüler yaklaş�
 
 ## 1. Genel ilkeler
 
-- Açık tema, sade ve ferah. Kartlar zeminden gölgeden çok renk farkı ve ince kenarlıkla ayrılır.
+- Sade ve ferah; açık ve koyu tema (bkz. "Koyu tema"). Kartlar zeminden gölgeden çok renk farkı ve ince kenarlıkla ayrılır.
 - İçerik ortalanır, en fazla **720** mantıksal piksel genişliktedir. Alt menü tam genişliktedir.
 - Yatay sayfa boşluğu 16. Bölümler arası 24, kartlar arası 16.
 - Yazı tipi **Roboto** (görsellerdekiyle aynı), `assets/fonts` içinde pakete dahil.
@@ -38,6 +38,34 @@ Fotoğraflarda renk kayması ve hare olduğu için **renk ve ölçüler yaklaş�
 | purple | `#5E35B1` | `#EFEAFA` | Yapay zekâ ikonu |
 | orange | `#D9531E` | `#FDEDE6` | Seri (alev) hapı |
 | green | `#2E7D32` | `#E7F3E8` | Günlük hedef |
+
+### Koyu tema
+
+Ekran görseli yoktur; açık temanın yapısı korunur, renkler koyu zemine göre seçilmiştir.
+Renkler widget içinde `context.colors` ve `AppTone.x.foreground(context)` ile okunur;
+sabit renk yazılmaz.
+
+| Ad | Açık | Koyu |
+|---|---|---|
+| `background` | `#FAF9F6` | `#121317` |
+| `surface` | `#FFFFFF` | `#1C1E24` |
+| `border` | `#ECEAE4` | `#31343D` |
+| `primary` / `onPrimary` | `#0D4DB8` / `#FFFFFF` | `#8FB4FF` / `#08224F` |
+| `hero` / `onHero` (mavi kart) | `#0D4DB8` / `#FFFFFF` | `#17489F` / `#FFFFFF` |
+| `teal` | `#14B8C8` | `#3FD0DE` |
+| `textPrimary` / `textSecondary` | `#1F2330` / `#6B6F7B` | `#ECEDF1` / `#A9ADB8` |
+| `iconInactive` | `#55585F` | `#9CA0AB` |
+| `progressTrack` | `#E9E7E1` | `#353842` |
+| `error` | `#C62828` | `#FF8A80` |
+
+| Ton | Koyu ön plan | Koyu zemin |
+|---|---|---|
+| blue | `#9CBCFF` | `#1F2C4A` |
+| teal | `#5FD4DF` | `#12343A` |
+| purple | `#C3ADFF` | `#2C2547` |
+| orange | `#FF9B6B` | `#3D2418` |
+| green | `#81D489` | `#18321D` |
+| error | `#FF8A80` | `#3E1F20` |
 
 ## 3. Köşe, gölge, boşluk
 
@@ -165,9 +193,39 @@ seçmedin" ve "Keşfet'e Git" butonu gösterilir.
 
 ### Daha Fazla menüsü
 
-İkon kutulu, başlık ve tek satır açıklamalı kartlar: Algoritmalar, Sözlük, Kaynaklar,
-Projeler, Mülakat, Git ve GitHub; boşluktan sonra Profil ve Çıkış Yap. Bu sayfalar sekmelerin üzerine açılır; geri butonu
-gelinen ekrana döner.
+En üstte kullanıcı kartı (ad, e-posta; Profil'i açar), altında İstatistikler. Boşluktan
+sonra Algoritmalar, Sözlük, Kaynaklar, Projeler, Mülakat, Git ve GitHub; bir boşluk daha
+sonra Ayarlar ve Çıkış Yap (onaylı). Profil dışındaki sayfalar sekmelerin üzerine açılır;
+geri butonu gelinen ekrana döner.
+
+### Profil
+
+Ad ve e-posta kartı; "Öğrenme tercihlerin" (yol haritası, seviye, hedef, haftalık süre;
+doluysa eğitim aşaması, diller, önceki konular), "Tercihleri Düzenle" ve "Yol haritasını
+değiştir" (Keşfet). Seçili yol haritası yoksa düzenleme kapalıdır (backend zorunlu tutar).
+"Özet": tamamlanan konu, projelerim, cevaplanan mülakat sorusu, tamamlanan Git dersi,
+çözülen alıştırma. Alınamayan sayı "—" olur. Sağ üstte Ayarlar.
+
+### Ayarlar
+
+Tema (Açık / Koyu / Sistem; cihazda saklanır, varsayılan Sistem), karşılama ekranlarını
+tekrar göster, Hakkında (ad, sürüm, ekip), onaylı Çıkış Yap. Parola değiştirme ve hesap
+silme backend'de olmadığı için yoktur.
+
+### İlerleme ve İstatistikler
+
+"Daha Fazla", Profil ve Yol Haritalarım başlığındaki bağlantıdan açılır.
+
+1. Genel ilerleme: seçili yol haritasının yüzdesi halka içinde.
+2. Seviyelere göre: Başlangıç / Orta / İleri çubukları (olan seviyeler).
+3. Eksik kaldığın konular: sıradaki 5 tamamlanmamış konu; dokununca konu detayı.
+4. Alanlara göre: tamamlanan konusu olan alanlar, yatay çubuk.
+5. Diğer modüller: Git dersleri, mülakat cevapları, alıştırmalar, projeler (tamamlanan /
+   toplam) ve çubuk.
+
+Çubukların hepsi tek renktir (teal) ve sayı yazıyla da verilir; renk tek bilgi taşıyıcısı
+değildir. Grafik kütüphanesi kullanılmadı. Zaman serisi verisi olmadığından günlük /
+haftalık grafik yoktur.
 
 ### Algoritmalar
 

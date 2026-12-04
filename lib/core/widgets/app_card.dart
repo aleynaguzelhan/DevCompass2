@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-/// Beyaz, yuvarlak köşeli, hafif gölgeli kart.
+/// Yüzey renginde, yuvarlak köşeli, hafif gölgeli kart.
 class AppCard extends StatelessWidget {
   const AppCard({
     super.key,
     required this.child,
     this.padding = const EdgeInsets.all(AppSpacing.lg),
-    this.color = AppColors.surface,
+    this.color,
     this.radius = AppRadius.card,
     this.onTap,
     this.elevated = true,
@@ -16,7 +16,9 @@ class AppCard extends StatelessWidget {
 
   final Widget child;
   final EdgeInsetsGeometry padding;
-  final Color color;
+
+  /// `null` ise temanın yüzey rengi kullanılır ve kenarlık çizilir.
+  final Color? color;
   final double radius;
   final VoidCallback? onTap;
 
@@ -33,11 +35,11 @@ class AppCard extends StatelessWidget {
         boxShadow: elevated ? AppShadows.card : null,
       ),
       child: Material(
-        color: color,
+        color: color ?? context.colors.surface,
         shape: RoundedRectangleBorder(
           borderRadius: borderRadius,
-          side: color == AppColors.surface
-              ? const BorderSide(color: AppColors.border)
+          side: color == null || color == context.colors.surface
+              ? BorderSide(color: context.colors.border)
               : BorderSide.none,
         ),
         clipBehavior: Clip.antiAlias,

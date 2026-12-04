@@ -27,7 +27,7 @@ Future<bool> showSelectAreaSheet(
     isScrollControlled: true,
     useSafeArea: true,
     enableDrag: false,
-    backgroundColor: AppColors.surface,
+    backgroundColor: context.colors.surface,
     constraints: const BoxConstraints(maxWidth: 560),
     builder: (_) =>
         _SelectAreaForm(areaId: areaId, areaName: areaName, current: current),

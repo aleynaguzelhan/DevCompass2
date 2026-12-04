@@ -201,7 +201,7 @@ class _Recommended extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     // Material: içindeki bağlantıların dokunma efekti zeminin üstünde görünsün.
     return Material(
-      color: AppTone.blue.background,
+      color: AppTone.blue.background(context),
       borderRadius: BorderRadius.circular(AppRadius.tile),
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.md),
@@ -210,7 +210,7 @@ class _Recommended extends StatelessWidget {
           children: [
             Text(
               'Önerilen',
-              style: text.labelLarge?.copyWith(color: AppColors.primary),
+              style: text.labelLarge?.copyWith(color: context.colors.primary),
             ),
             const SizedBox(height: AppSpacing.xs),
             ...children,
@@ -278,10 +278,10 @@ class _Link extends StatelessWidget {
       contentPadding: EdgeInsets.zero,
       title: Text(title),
       subtitle: subtitle.isEmpty ? null : Text(subtitle),
-      trailing: const Icon(
+      trailing: Icon(
         Icons.open_in_new,
         size: 18,
-        color: AppColors.primary,
+        color: context.colors.primary,
       ),
       onTap: onTap,
     );

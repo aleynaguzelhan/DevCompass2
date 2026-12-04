@@ -19,7 +19,7 @@ class ContinueLearningCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    const white = AppColors.onPrimary;
+    final white = context.colors.onHero;
     final soft = white.withValues(alpha: 0.85);
     final lines = [
       if (dashboard.lastTopic != null)
@@ -31,7 +31,7 @@ class ContinueLearningCard extends StatelessWidget {
     ];
 
     return AppCard(
-      color: AppColors.primary,
+      color: context.colors.hero,
       radius: AppRadius.hero,
       padding: const EdgeInsets.all(20),
       child: Column(
@@ -55,11 +55,7 @@ class ContinueLearningCard extends StatelessWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(
-                          Icons.play_circle_fill,
-                          size: 14,
-                          color: white,
-                        ),
+                        Icon(Icons.play_circle_fill, size: 14, color: white),
                         const SizedBox(width: AppSpacing.xs + 2),
                         Flexible(
                           child: Text(
@@ -113,7 +109,7 @@ class ContinueLearningCard extends StatelessWidget {
                   onPressed: onContinue,
                   style: FilledButton.styleFrom(
                     backgroundColor: white,
-                    foregroundColor: AppColors.primary,
+                    foregroundColor: context.colors.hero,
                     minimumSize: const Size(0, 36),
                   ),
                   icon: const Icon(Icons.arrow_forward, size: 16),
@@ -137,9 +133,9 @@ class ChooseRoadmapCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    const white = AppColors.onPrimary;
+    final white = context.colors.onHero;
     return AppCard(
-      color: AppColors.primary,
+      color: context.colors.hero,
       radius: AppRadius.hero,
       padding: const EdgeInsets.all(20),
       onTap: onChoose,
@@ -147,7 +143,7 @@ class ChooseRoadmapCard extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.map_outlined, size: 32, color: white),
+          Icon(Icons.map_outlined, size: 32, color: white),
           const SizedBox(height: AppSpacing.md),
           Text(
             'Bir yol haritası seç',
@@ -165,7 +161,7 @@ class ChooseRoadmapCard extends StatelessWidget {
             onPressed: onChoose,
             style: FilledButton.styleFrom(
               backgroundColor: white,
-              foregroundColor: AppColors.primary,
+              foregroundColor: context.colors.hero,
               minimumSize: const Size(0, 40),
             ),
             icon: const Icon(Icons.arrow_forward, size: 16),

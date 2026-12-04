@@ -79,7 +79,7 @@ class _Greeting extends ConsumerWidget {
         const SizedBox(height: AppSpacing.xs),
         Text(
           'Bugün ne öğrenmek istiyorsun?',
-          style: text.bodyLarge?.copyWith(color: AppColors.textSecondary),
+          style: text.bodyLarge?.copyWith(color: context.colors.textSecondary),
         ),
       ],
     );

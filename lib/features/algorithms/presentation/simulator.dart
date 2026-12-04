@@ -151,17 +151,13 @@ class _AlgorithmSimulatorState extends State<AlgorithmSimulator> {
   }
 }
 
-const _comparedColor = Color(0xFFD9531E);
-const _swappedColor = Color(0xFF5E35B1);
-const _doneColor = Color(0xFF2E7D32);
-
 /// Bir elemanın o adımdaki rengi.
-Color barColor(SimStep step, int i) {
-  if (step.swapped.contains(i)) return _swappedColor;
-  if (step.compared.contains(i)) return _comparedColor;
-  if (step.done.contains(i)) return _doneColor;
-  if (step.excluded.contains(i)) return AppColors.progressTrack;
-  return AppColors.primary;
+Color barColor(BuildContext context, SimStep step, int i) {
+  if (step.swapped.contains(i)) return AppTone.purple.foreground(context);
+  if (step.compared.contains(i)) return AppTone.orange.foreground(context);
+  if (step.done.contains(i)) return AppTone.green.foreground(context);
+  if (step.excluded.contains(i)) return context.colors.progressTrack;
+  return context.colors.primary;
 }
 
 class _Bars extends StatelessWidget {
@@ -195,7 +191,7 @@ class _Bars extends StatelessWidget {
                         duration: duration,
                         height: _height * step.values[i] / highest,
                         decoration: BoxDecoration(
-                          color: barColor(step, i),
+                          color: barColor(context, step, i),
                           borderRadius: BorderRadius.circular(AppRadius.tag),
                         ),
                       ),
@@ -237,10 +233,14 @@ class _Legend extends StatelessWidget {
       spacing: AppSpacing.md,
       runSpacing: AppSpacing.xs,
       children: [
-        item(_comparedColor, 'Karşılaştırılan'),
-        if (!kind.isSearch) item(_swappedColor, 'Yer değiştiren'),
-        item(_doneColor, kind.isSearch ? 'Bulunan' : 'Yerine oturan'),
-        if (kind.isSearch) item(AppColors.progressTrack, 'Elenen'),
+        item(AppTone.orange.foreground(context), 'Karşılaştırılan'),
+        if (!kind.isSearch)
+          item(AppTone.purple.foreground(context), 'Yer değiştiren'),
+        item(
+          AppTone.green.foreground(context),
+          kind.isSearch ? 'Bulunan' : 'Yerine oturan',
+        ),
+        if (kind.isSearch) item(context.colors.progressTrack, 'Elenen'),
       ],
     );
   }

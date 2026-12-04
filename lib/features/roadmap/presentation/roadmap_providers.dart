@@ -27,12 +27,21 @@ final topicCycleProvider = FutureProvider.autoDispose.family<TopicCycle, int>((
   return ref.watch(roadmapRepositoryProvider).learningCycle(topicId);
 });
 
+/// Bütün alanlarda tamamlanan (tekrarsız) konu sayısı.
+final completedTopicsProvider = FutureProvider.autoDispose<int>((ref) {
+  ref.watch(
+    authControllerProvider.select((s) => s is SignedIn ? s.user.id : null),
+  );
+  return ref.watch(roadmapRepositoryProvider).completedTopicCount();
+});
+
 /// Bir konunun durumu değişince ilerleme gösteren her şey yenilenir. İlerleme
 /// konu adına bağlı olduğundan bütün yol haritaları etkilenebilir.
 void invalidateProgress(ProviderContainer container) {
   container.invalidate(roadmapProvider);
   container.invalidate(topicCycleProvider);
   container.invalidate(myRoadmapsProvider);
+  container.invalidate(completedTopicsProvider);
   container.invalidate(dashboardProvider);
 }
 

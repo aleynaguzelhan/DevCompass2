@@ -143,7 +143,7 @@ class _AreaDetails extends ConsumerWidget {
                                 child: Text(
                                   '${index + 1}',
                                   style: text.labelLarge?.copyWith(
-                                    color: style.tone.foreground,
+                                    color: style.tone.foreground(context),
                                   ),
                                 ),
                               ),

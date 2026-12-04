@@ -7,12 +7,15 @@ import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/content_frame.dart';
 import '../../../core/widgets/icon_tile.dart';
 import '../../auth/presentation/auth_controller.dart';
+import '../../auth/presentation/confirm_logout.dart';
 
 class MoreScreen extends ConsumerWidget {
   const MoreScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final auth = ref.watch(authControllerProvider);
+    final user = auth is SignedIn ? auth.user : null;
     return SafeArea(
       child: ContentFrame(
         child: ListView(
@@ -23,6 +26,24 @@ class MoreScreen extends ConsumerWidget {
               style: Theme.of(context).textTheme.headlineSmall,
             ),
             const SizedBox(height: AppSpacing.lg),
+            if (user != null) ...[
+              _MenuRow(
+                key: const ValueKey('user-card'),
+                icon: Icons.person_outline,
+                title: user.name,
+                subtitle: '${user.email}\nProfilim',
+                onTap: () => context.go('/more/profile'),
+              ),
+              const SizedBox(height: AppSpacing.md),
+            ],
+            _MenuRow(
+              icon: Icons.bar_chart,
+              tone: AppTone.teal,
+              title: 'İstatistikler',
+              subtitle: 'İlerlemen ve eksik konular',
+              onTap: () => context.push('/statistics'),
+            ),
+            const SizedBox(height: AppSpacing.xl),
             _MenuRow(
               icon: Icons.account_tree_outlined,
               tone: AppTone.purple,
@@ -71,16 +92,16 @@ class MoreScreen extends ConsumerWidget {
             ),
             const SizedBox(height: AppSpacing.xl),
             _MenuRow(
-              icon: Icons.person_outline,
-              title: 'Profil',
-              onTap: () => context.go('/more/profile'),
+              icon: Icons.settings_outlined,
+              title: 'Ayarlar',
+              onTap: () => context.push('/settings'),
             ),
             const SizedBox(height: AppSpacing.md),
             _MenuRow(
               icon: Icons.logout,
               tone: AppTone.error,
               title: 'Çıkış Yap',
-              onTap: () => ref.read(authControllerProvider.notifier).logout(),
+              onTap: () => confirmLogout(context, ref),
             ),
           ],
         ),
@@ -91,6 +112,7 @@ class MoreScreen extends ConsumerWidget {
 
 class _MenuRow extends StatelessWidget {
   const _MenuRow({
+    super.key,
     required this.icon,
     required this.title,
     required this.onTap,
@@ -122,7 +144,7 @@ class _MenuRow extends StatelessWidget {
               ],
             ),
           ),
-          const Icon(Icons.chevron_right, color: AppColors.textSecondary),
+          Icon(Icons.chevron_right, color: context.colors.textSecondary),
         ],
       ),
     );

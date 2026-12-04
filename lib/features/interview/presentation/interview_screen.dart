@@ -236,7 +236,7 @@ class _QuestionCardState extends ConsumerState<_QuestionCard> {
                 ),
                 Icon(
                   _open ? Icons.expand_less : Icons.expand_more,
-                  color: AppColors.textSecondary,
+                  color: context.colors.textSecondary,
                 ),
               ],
             ),

@@ -50,7 +50,7 @@ class _ProjectSuggestionsScreenState
                   style: text.titleSmall,
                 ),
               ),
-              const Icon(Icons.chevron_right, color: AppColors.textSecondary),
+              Icon(Icons.chevron_right, color: context.colors.textSecondary),
             ],
           ),
         ),

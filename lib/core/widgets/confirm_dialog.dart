@@ -20,7 +20,7 @@ Future<bool> confirmDelete(
             child: const Text('Vazgeç'),
           ),
           TextButton(
-            style: TextButton.styleFrom(foregroundColor: AppColors.error),
+            style: TextButton.styleFrom(foregroundColor: context.colors.error),
             onPressed: () => Navigator.of(context).pop(true),
             child: Text(confirmLabel),
           ),

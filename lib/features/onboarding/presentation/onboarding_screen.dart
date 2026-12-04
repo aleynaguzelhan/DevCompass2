@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/content_frame.dart';
@@ -34,7 +35,10 @@ const _pages = [
 ];
 
 class OnboardingScreen extends ConsumerStatefulWidget {
-  const OnboardingScreen({super.key});
+  const OnboardingScreen({super.key, this.replay = false});
+
+  /// Ayarlardan yeniden açıldıysa bitince geldiği sayfaya döner.
+  final bool replay;
 
   @override
   ConsumerState<OnboardingScreen> createState() => _OnboardingScreenState();
@@ -53,7 +57,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   bool get _isLast => _page == _pages.length - 1;
 
   void _next() {
-    if (_isLast) {
+    if (_isLast && widget.replay) {
+      context.pop();
+    } else if (_isLast) {
       // Yönlendirici bu değişikliği görüp giriş ekranına geçer.
       ref.read(onboardingSeenProvider.notifier).markSeen();
     } else {
@@ -68,6 +74,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     return Scaffold(
+      appBar: widget.replay ? AppBar(leading: const CloseButton()) : null,
       body: SafeArea(
         child: ContentFrame(
           child: Column(
@@ -98,7 +105,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                               Text(
                                 page.text,
                                 style: text.bodyLarge?.copyWith(
-                                  color: AppColors.textSecondary,
+                                  color: context.colors.textSecondary,
                                 ),
                                 textAlign: TextAlign.center,
                               ),
@@ -124,8 +131,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         ),
                         decoration: BoxDecoration(
                           color: i == _page
-                              ? AppColors.primary
-                              : AppColors.progressTrack,
+                              ? context.colors.primary
+                              : context.colors.progressTrack,
                           borderRadius: BorderRadius.circular(AppRadius.pill),
                         ),
                       ),
@@ -140,7 +147,13 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   ),
                   child: FilledButton(
                     onPressed: _next,
-                    child: Text(_isLast ? 'Başla' : 'İleri'),
+                    child: Text(
+                      !_isLast
+                          ? 'İleri'
+                          : widget.replay
+                          ? 'Kapat'
+                          : 'Başla',
+                    ),
                   ),
                 ),
               ),

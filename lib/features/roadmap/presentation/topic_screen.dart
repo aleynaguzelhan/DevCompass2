@@ -80,7 +80,7 @@ class _TopicScreenState extends ConsumerState<TopicScreen> {
         icon: Icon(
           Icons.emoji_events,
           size: 40,
-          color: AppTone.orange.foreground,
+          color: AppTone.orange.foreground(context),
         ),
         title: const Text('Tebrikler!'),
         content: Text(
@@ -266,8 +266,8 @@ class _CompletionBar extends StatelessWidget {
     );
 
     return Material(
-      color: AppColors.surface,
-      shape: const Border(top: BorderSide(color: AppColors.border)),
+      color: context.colors.surface,
+      shape: Border(top: BorderSide(color: context.colors.border)),
       child: SafeArea(
         top: false,
         child: Padding(
@@ -293,8 +293,12 @@ class _CompletionBar extends StatelessWidget {
                     FilledButton(
                       onPressed: null,
                       style: FilledButton.styleFrom(
-                        disabledBackgroundColor: AppTone.green.background,
-                        disabledForegroundColor: AppTone.green.foreground,
+                        disabledBackgroundColor: AppTone.green.background(
+                          context,
+                        ),
+                        disabledForegroundColor: AppTone.green.foreground(
+                          context,
+                        ),
                       ),
                       child: saving ? spinner : const Text('Tamamlandı ✓'),
                     ),

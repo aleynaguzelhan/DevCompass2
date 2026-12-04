@@ -79,8 +79,8 @@ class _LessonCard extends StatelessWidget {
           Icon(
             lesson.completed ? Icons.check_circle : Icons.circle_outlined,
             color: lesson.completed
-                ? AppTone.green.foreground
-                : AppColors.iconInactive,
+                ? AppTone.green.foreground(context)
+                : context.colors.iconInactive,
             semanticLabel: lesson.completed ? 'Tamamlandı' : 'Tamamlanmadı',
           ),
           const SizedBox(width: AppSpacing.md),
@@ -99,7 +99,7 @@ class _LessonCard extends StatelessWidget {
               ],
             ),
           ),
-          const Icon(Icons.chevron_right, color: AppColors.textSecondary),
+          Icon(Icons.chevron_right, color: context.colors.textSecondary),
         ],
       ),
     );

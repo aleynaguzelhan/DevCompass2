@@ -21,10 +21,10 @@ class IconTile extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: tone.background,
+        color: tone.background(context),
         borderRadius: BorderRadius.circular(AppRadius.tile),
       ),
-      child: Icon(icon, size: size / 2, color: tone.foreground),
+      child: Icon(icon, size: size / 2, color: tone.foreground(context)),
     );
   }
 }

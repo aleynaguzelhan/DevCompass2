@@ -232,10 +232,10 @@ class _TopicRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     final (icon, color, status) = topic.completed
-        ? (Icons.check_circle, AppTone.green.foreground, 'Tamamlandı')
+        ? (Icons.check_circle, AppTone.green.foreground(context), 'Tamamlandı')
         : isNext
-        ? (Icons.radio_button_checked, AppColors.primary, 'Sıradaki konu')
-        : (Icons.circle_outlined, AppColors.textSecondary, 'Bekliyor');
+        ? (Icons.radio_button_checked, context.colors.primary, 'Sıradaki konu')
+        : (Icons.circle_outlined, context.colors.textSecondary, 'Bekliyor');
 
     return IntrinsicHeight(
       child: Row(
@@ -259,7 +259,9 @@ class _TopicRow extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.only(bottom: AppSpacing.sm),
               child: AppCard(
-                color: isNext ? AppTone.blue.background : AppColors.surface,
+                color: isNext
+                    ? AppTone.blue.background(context)
+                    : context.colors.surface,
                 onTap: onTap,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -268,7 +270,7 @@ class _TopicRow extends StatelessWidget {
                       Text(
                         'Sıradaki',
                         style: text.labelMedium?.copyWith(
-                          color: AppColors.primary,
+                          color: context.colors.primary,
                         ),
                       ),
                       const SizedBox(height: AppSpacing.xs),

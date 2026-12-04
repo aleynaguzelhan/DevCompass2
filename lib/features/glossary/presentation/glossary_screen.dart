@@ -56,7 +56,7 @@ class _GlossaryScreenState extends ConsumerState<GlossaryScreen> {
           textInputAction: TextInputAction.search,
           decoration: InputDecoration(
             hintText: 'Terim ara...',
-            prefixIcon: const Icon(Icons.search, color: AppColors.primary),
+            prefixIcon: Icon(Icons.search, color: context.colors.primary),
             suffixIcon: _search.text.isEmpty
                 ? null
                 : IconButton(
@@ -131,7 +131,9 @@ class _GroupedTerms extends StatelessWidget {
               child: Text(
                 initial,
                 key: ValueKey('letter-$initial'),
-                style: text.titleMedium?.copyWith(color: AppColors.primary),
+                style: text.titleMedium?.copyWith(
+                  color: context.colors.primary,
+                ),
               ),
             ),
           ),
@@ -164,7 +166,7 @@ class _GroupedTerms extends StatelessWidget {
                     ],
                   ),
                 ),
-                const Icon(Icons.chevron_right, color: AppColors.textSecondary),
+                Icon(Icons.chevron_right, color: context.colors.textSecondary),
               ],
             ),
           ),

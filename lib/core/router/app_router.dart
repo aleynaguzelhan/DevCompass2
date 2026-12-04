@@ -19,6 +19,7 @@ import '../../features/interview/presentation/interview_screen.dart';
 import '../../features/more/presentation/more_screen.dart';
 import '../../features/onboarding/data/onboarding_repository.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
+import '../../features/profile/presentation/edit_preferences_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
 import '../../features/projects/presentation/project_form_screen.dart';
 import '../../features/projects/presentation/my_project_screen.dart';
@@ -29,7 +30,9 @@ import '../../features/resources/presentation/resources_screen.dart';
 import '../../features/roadmap/presentation/my_roadmaps_screen.dart';
 import '../../features/roadmap/presentation/roadmap_detail_screen.dart';
 import '../../features/roadmap/presentation/topic_screen.dart';
+import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/shell/presentation/main_shell.dart';
+import '../../features/stats/presentation/statistics_screen.dart';
 import '../theme/app_theme.dart';
 import '../widgets/coming_soon.dart';
 
@@ -125,6 +128,17 @@ final routerProvider = Provider<GoRouter>((ref) {
         ],
       ),
       GoRoute(path: '/resources', builder: (_, _) => const ResourcesScreen()),
+      GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
+      GoRoute(path: '/statistics', builder: (_, _) => const StatisticsScreen()),
+      GoRoute(
+        path: '/preferences',
+        builder: (_, _) => const EditPreferencesScreen(),
+      ),
+      // Oturum açıkken karşılama ekranlarını yeniden izlemek için.
+      GoRoute(
+        path: '/intro',
+        builder: (_, _) => const OnboardingScreen(replay: true),
+      ),
       GoRoute(
         path: '/projects',
         builder: (_, _) => const ProjectSuggestionsScreen(),
