@@ -7,6 +7,7 @@ import 'package:codeatlas_mobile/features/home/data/home_models.dart';
 import 'package:codeatlas_mobile/features/home/data/home_repository.dart';
 import 'package:codeatlas_mobile/features/profile/data/preferences_repository.dart';
 import 'package:codeatlas_mobile/features/roadmap/data/pdf_store.dart';
+import 'package:codeatlas_mobile/features/roadmap/data/roadmap_models.dart';
 import 'package:codeatlas_mobile/features/roadmap/data/roadmap_repository.dart';
 import 'package:codeatlas_mobile/features/roadmap/presentation/my_roadmaps_screen.dart';
 import 'package:codeatlas_mobile/features/roadmap/presentation/roadmap_detail_screen.dart';
@@ -183,7 +184,7 @@ void main() {
     await tester.tap(find.text('Konu 2'));
     await tester.pumpAndSettle();
     expect(find.byType(TopicScreen), findsOneWidget);
-    expect(find.text('Açıklama 2'), findsOneWidget);
+    expect(find.text('Konunun açıklaması.'), findsOneWidget);
   });
 
   testWidgets('scroll=next sıradaki konuya kaydırır', (tester) async {
@@ -200,6 +201,37 @@ void main() {
     );
     final top = tester.getTopLeft(find.text('Konu 21')).dy;
     expect(top, inInclusiveRange(0, 600));
+    expect(tester.getTopLeft(find.text('PDF indir')).dy, lessThan(0));
+  });
+
+  testWidgets('üstte konu varken gelen veri, dönünce kaydırılır', (
+    tester,
+  ) async {
+    final long = sampleRoadmap(1, 'Backend Geliştirme', total: 30, done: 20);
+    final gate = Completer<Roadmap>();
+    roadmaps.onRoadmap = (_) => gate.future;
+    await pump(
+      tester,
+      location: '/roadmap/1?scroll=next',
+      size: const Size(400, 600),
+      settle: false,
+    );
+    final router = GoRouter.of(
+      tester.element(find.byType(RoadmapDetailScreen)),
+    );
+    router.push('/roadmap/1/topic/121');
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    gate.complete(long);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(
+      tester.getTopLeft(find.text('Konu 21')).dy,
+      inInclusiveRange(0, 600),
+    );
     expect(tester.getTopLeft(find.text('PDF indir')).dy, lessThan(0));
   });
 

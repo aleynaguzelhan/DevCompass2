@@ -8,6 +8,7 @@ import 'package:codeatlas_mobile/features/home/presentation/widgets/continue_lea
 import 'package:codeatlas_mobile/features/home/presentation/widgets/home_search_bar.dart';
 import 'package:codeatlas_mobile/features/onboarding/data/onboarding_repository.dart';
 import 'package:codeatlas_mobile/features/roadmap/presentation/roadmap_detail_screen.dart';
+import 'package:codeatlas_mobile/features/roadmap/presentation/topic_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -46,29 +47,53 @@ Finder field(String label) => find.widgetWithText(TextFormField, label);
 
 void main() {
   testWidgets('devam butonu ve sekme yol haritasını gösterir', (tester) async {
-    const roadmap = {
-      'alanId': 1,
-      'alan': 'Backend Geliştirme',
-      'ilerlemeYuzdesi': 0,
-      'tamamlananKonu': 0,
-      'toplamKonu': 1,
-      'konular': [
-        {'konuId': 5, 'baslik': 'Git ve GitHub', 'tamamlandi': false},
-      ],
-    };
-    final adapter = FakeAdapter(
-      (request) => switch (request.path) {
-        '/api/roadmaps/1' => ok(roadmap),
-        '/api/progress' => ok({'tamamlananKonu': 0}),
+    var done = false;
+    final adapter = FakeAdapter((request) {
+      if (request.method == 'PUT') done = true;
+      return switch (request.path) {
+        '/api/roadmaps/1' => ok({
+          'alanId': 1,
+          'alan': 'Backend Geliştirme',
+          'ilerlemeYuzdesi': done ? 100 : 0,
+          'tamamlananKonu': done ? 1 : 0,
+          'toplamKonu': 1,
+          'konular': [
+            {'konuId': 5, 'baslik': 'Git ve GitHub', 'tamamlandi': done},
+          ],
+        }),
+        '/api/progress' => ok({'tamamlananKonu': done ? 1 : 0}),
+        '/api/topics/5/learning-cycle' => ok({
+          'konu': {'aciklama': 'Sürüm denetimi'},
+          'alistirmalar': <Object>[],
+          'kaynaklar': <Object>[],
+          'projeler': <Object>[],
+          'mulakatSorulari': <Object>[],
+        }),
         _ => ok({...userJson, 'aktifAlanId': 1}),
-      },
-    );
+      };
+    });
     await pumpApp(tester, storage: MemoryTokenStorage('t1'), adapter: adapter);
 
     await tester.tap(find.text('Kaldığın Yerden Devam Et'));
     await tester.pumpAndSettle();
+    expect(find.byType(TopicScreen), findsOneWidget);
+    expect(find.text('Sıradaki'), findsOneWidget);
+
+    await tester.tap(find.text('Tamamlandı Olarak İşaretle'));
+    await tester.pumpAndSettle();
+    final put = adapter.requests.singleWhere((r) => r.method == 'PUT');
+    expect(put.path, '/api/progress/topics/5');
+    expect(put.data, {'tamamlandi': true});
+    // Tek konu bittiği için tebrik penceresi açılır.
+    expect(find.text('Tebrikler!'), findsOneWidget);
+    await tester.tap(find.text('Kapat'));
+    await tester.pumpAndSettle();
+    expect(find.text('Tamamlandı ✓'), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
     expect(find.byType(RoadmapDetailScreen), findsOneWidget);
-    expect(find.text('Git ve GitHub'), findsOneWidget);
+    expect(find.text('%100 Tamamlandı'), findsOneWidget);
     await tester.pageBack();
     await tester.pumpAndSettle();
 
