@@ -35,9 +35,9 @@ class _GlossaryScreenState extends ConsumerState<GlossaryScreen> {
     super.dispose();
   }
 
-  List<Term> _filter(List<Term> all) => [
+  List<Term> _filter(List<Term> all, String? category) => [
     for (final term in all)
-      if ((_category == null || term.category == _category) &&
+      if ((category == null || term.category == category) &&
           (_level == null || term.level == _level) &&
           matchesQuery(_query, [term.name, term.definition, term.category]))
         term,
@@ -49,6 +49,8 @@ class _GlossaryScreenState extends ConsumerState<GlossaryScreen> {
     final all = terms.value ?? const <Term>[];
     final categories = {for (final term in all) ?term.category}.toList()
       ..sort(compareTurkish);
+    // Dışarıdan istenen kategori sözlükte yoksa tümü gösterilir.
+    final category = categories.contains(_category) ? _category : null;
 
     return PageScaffold(
       title: 'Yazılım Sözlüğü',
@@ -79,7 +81,7 @@ class _GlossaryScreenState extends ConsumerState<GlossaryScreen> {
           FilterChips(
             allLabel: 'Tüm kategoriler',
             options: categories,
-            selected: _category,
+            selected: category,
             onSelected: (value) => setState(() => _category = value),
           ),
           const SizedBox(height: AppSpacing.md),
@@ -94,7 +96,7 @@ class _GlossaryScreenState extends ConsumerState<GlossaryScreen> {
         ],
         const SizedBox(height: AppSpacing.xl),
         AsyncSection<List<Term>>(
-          value: terms.whenData(_filter),
+          value: terms.whenData((list) => _filter(list, category)),
           onRetry: () => ref.invalidate(termsProvider),
           loading: const Skeleton(height: 280),
           isEmpty: (list) => list.isEmpty,
