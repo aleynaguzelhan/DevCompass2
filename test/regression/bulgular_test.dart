@@ -212,9 +212,13 @@ void main() {
     expect(find.text('Katalog kontrolü'), findsOneWidget);
   });
 
-  testWidgets('B7: dil kartları tıklanabilir görünmez', (tester) async {
+  // Adım 6: konusu olan kartlar tıklanabilir oldu; kural, tıklanmayanlar için.
+  testWidgets('B7: tıklanmayan dil kartı tıklanabilir görünmez', (
+    tester,
+  ) async {
     await pumpLanguages(tester, const [
-      LanguageInfo(name: 'Java', topicCount: 5),
+      LanguageInfo(name: 'C', topicCount: 0),
+      LanguageInfo(name: 'JavaScript'),
     ]);
     Finder inGrid(Finder matching) =>
         find.descendant(of: find.byType(GridView), matching: matching);
@@ -226,6 +230,22 @@ void main() {
         .whereType<BoxDecoration>()
         .where((decoration) => decoration.boxShadow?.isNotEmpty ?? false);
     expect(shadows, isEmpty);
+  });
+
+  testWidgets('B7: konusu olan dil kartı tıklanabilirdir', (tester) async {
+    await pumpLanguages(tester, const [
+      LanguageInfo(name: 'Java', topicCount: 5),
+      LanguageInfo(name: 'C', topicCount: 0),
+    ]);
+    final ink = find.descendant(
+      of: find.byType(GridView),
+      matching: find.byType(InkWell),
+    );
+    expect(ink, findsOneWidget);
+    expect(
+      find.descendant(of: ink, matching: find.text('Java')),
+      findsOneWidget,
+    );
   });
 
   testWidgets('B8: konusu olmayan dilde "Yakında" yazar', (tester) async {

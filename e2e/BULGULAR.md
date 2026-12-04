@@ -78,6 +78,8 @@ Test/QA: Dilara · Geliştirme: Fatma · Ortam: Flutter arayüzü + gerçek back
 - **Gerçekleşen:** Diğer tıklanabilir kartlarla aynı gölgeli görünüm; tıklayınca hiçbir
   şey olmuyor.
 - **Durum:** Düzeltildi (e78c167)
+- **Güncelleme (UI Adım 6):** Konusu olan dil kartları artık Algoritmalar'ı açıyor (799e107);
+  gölgesiz ve tıklanmaz görünüm yalnızca tıklanmayan kartlarda.
 
 ## B8 – JavaScript ve C kartlarında konu sayısı yok
 

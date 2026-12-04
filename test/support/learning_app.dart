@@ -1,0 +1,78 @@
+import 'package:codeatlas_mobile/app.dart';
+import 'package:codeatlas_mobile/core/network/api_client.dart';
+import 'package:codeatlas_mobile/core/network/link_opener.dart';
+import 'package:codeatlas_mobile/core/network/token_storage.dart';
+import 'package:codeatlas_mobile/features/algorithms/data/algorithm_repository.dart';
+import 'package:codeatlas_mobile/features/explore/data/terms_repository.dart';
+import 'package:codeatlas_mobile/features/home/data/home_repository.dart';
+import 'package:codeatlas_mobile/features/onboarding/data/onboarding_repository.dart';
+import 'package:codeatlas_mobile/features/profile/data/preferences_repository.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'fake_algorithm_repository.dart';
+import 'fake_explore_repositories.dart';
+import 'fake_home_repository.dart';
+import 'fakes.dart';
+
+/// Oturumu açık gerçek uygulama; yalnızca veri kaynakları sahtedir.
+class LearningApp {
+  final algorithms = FakeAlgorithmRepository();
+  final terms = FakeTermsRepository();
+  final home = FakeHomeRepository();
+  final preferences = FakePreferencesRepository();
+  final openedLinks = <String>[];
+  bool linkOpens = true;
+
+  /// Uygulamayı açar; [path] verilirse o sayfayı üstüne açar.
+  Future<void> pump(
+    WidgetTester tester, {
+    String? path,
+    Size size = const Size(420, 3200),
+  }) async {
+    tester.view.physicalSize = size;
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({'onboarding_seen': true});
+    final shared = await SharedPreferences.getInstance();
+    await tester.pumpWidget(
+      ProviderScope(
+        retry: (_, _) => null,
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(shared),
+          tokenStorageProvider.overrideWithValue(MemoryTokenStorage('t1')),
+          httpAdapterProvider.overrideWithValue(
+            FakeAdapter((_) => ok(userJson)),
+          ),
+          homeRepositoryProvider.overrideWithValue(home),
+          algorithmRepositoryProvider.overrideWithValue(algorithms),
+          termsRepositoryProvider.overrideWithValue(terms),
+          preferencesRepositoryProvider.overrideWithValue(preferences),
+          linkOpenerProvider.overrideWithValue((url) async {
+            openedLinks.add(url);
+            return linkOpens;
+          }),
+        ],
+        child: const CodeAtlasApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    if (path != null) {
+      GoRouter.of(tester.element(find.byType(Scaffold).first)).push(path);
+      await tester.pumpAndSettle();
+    }
+  }
+}
+
+Future<void> tapAndSettle(WidgetTester tester, Finder finder) async {
+  await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
+  await tester.tap(finder);
+  await tester.pumpAndSettle();
+}
+
+bool chipSelected(WidgetTester tester, String label) =>
+    tester.widget<ChoiceChip>(find.widgetWithText(ChoiceChip, label)).selected;
