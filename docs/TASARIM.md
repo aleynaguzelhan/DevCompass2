@@ -281,6 +281,19 @@ sıradaki derse geçiş.
 Konu detayındaki "Örnek Proje" ve "Bu alandan mülakat soruları" başlıklarının yanında
 "Tümünü Gör" bağlantısı vardır.
 
+### AI Koçu
+
+- Başlık, "Geçmiş sohbetler" ve "Yeni sohbet" düğmeleri; altta yazı alanı, "Gönder" ve
+  "Yanıtlar hatalı olabilir…" notu. Enter gönderir, Shift+Enter yeni satır.
+- Boş sohbet: karşılama ve altı öneri çipi. "Haftalık çalışma planı yap" çalışma planı
+  ucunu kullanır.
+- Kullanıcı balonu sağda mavi (`hero`), koç balonu solda yüzey renginde ve kenarlıklı;
+  Markdown başlık, liste, alıntı ve kopyalanabilir kod bloğu. Tablolar düz metin kalır.
+- Yanıttaki adresler tıklanamaz; yanında "⚠ doğrulanmamış bağlantı" yazar.
+- Beklerken "Koç yazıyor…", gönderme kapalı. Hata kartında "Tekrar dene"; AI anahtarı
+  yoksa "AI koçu henüz yapılandırılmadı".
+- Geçmiş yalnızca cihazda, kullanıcıya özel; en yeni 30 sohbet. Silme onaylıdır.
+
 ## 6. Alt menü
 
 - Beyaz zemin, üstte ince ayraç, yükseklik 56, tam genişlik, beş eşit parça.
