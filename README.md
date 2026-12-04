@@ -5,8 +5,8 @@ arayüzüdür. Backend (Spring Boot, AI koçu uçları dahil) ayrı depodadır: 
 Uygulama yalnızca backend'in REST API'sine bağlanır; veritabanına veya AI sağlayıcısına
 doğrudan erişmez ve AI anahtarı içermez.
 
-**Durum:** karşılama, giriş/kayıt, beş sekmeli iskelet, profil özeti ve çıkış hazır.
-Sekme içerikleri "Yakında" yer tutucusudur.
+**Durum:** karşılama, giriş/kayıt, Ana Sayfa, profil özeti ve çıkış hazır.
+Keşfet, Kurslarım ve AI Koçu "Yakında" yer tutucusudur.
 
 ## Backend adresi
 

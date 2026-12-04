@@ -87,7 +87,12 @@ Fotoğraflarda renk kayması ve hare olduğu için **renk ve ölçüler yaklaş�
 4. İkon kutulu ince hedef kartı (yeşil ton, ilerleme çubuklu).
 5. Yatay kaydırılan kariyer yolu kartları (~240 genişlik): ikon kutusu, sağ üstte seviye
    metni, başlık, iki satır açıklama, altta renkli "N Modül" ve ok.
-6. Yatay kaydırılan küçük kartlar (~215 genişlik).
+6. Yatay kaydırılan kaynak kartları (~215 genişlik).
+7. "Yazılım Dilleri ve Teknolojiler": 2 sütunlu, ikon kutulu ızgara
+   (`GET /api/algorithms/languages`). Bu bölümün görseli yoktur.
+
+Her bölümün yükleniyor (`Skeleton`), hata ("Tekrar Dene") ve boş durumu `AsyncSection`
+ile verilir.
 
 ### Keşfet yerleşimi
 
@@ -122,13 +127,13 @@ hesaplanır, yoksa alan gösterilmez.
 | "1,450 XP" | Yok | Gösterilmez |
 | Arama kutusu | Arama ucu yok | Yalnızca istemcide, çekilen listeler süzülerek yapılabilir |
 | Devam eden yol haritası, yüzde, modül sayısı | `GET /api/dashboard` | Gösterilir ("modül" = konu) |
-| "Modül 07 • …" | Dashboard yalnızca başlık verir | Numara, yol haritasındaki `sira` ile eşlenerek bulunur |
+| "Modül 07 • …" | Dashboard yalnızca başlık verir | Numara yazılmaz; son ve sıradaki konu başlığı gösterilir |
 | Günlük hedef "2 / 3 Ders" | Yok (yalnızca `haftalikDakika`) | Gösterilmez |
-| "Popüler" kariyer yolları | Popülerlik verisi yok | Başlık "Kariyer Yolları" olur; `GET /api/areas` |
+| "Popüler" kariyer yolları | Popülerlik verisi yok | Başlık istek üzerine "Popüler Kariyer Yolları"; sıra backend'in `sira` değeridir |
 | Kart modül sayısı ve seviye | Alan başına `GET /api/roadmaps/{id}` | Hesaplanır (giriş gerekir) |
 | Kart saat bilgisi | Yok | Gösterilmez |
 | Alan açıklaması | Tek tip metin | Backend'den geleni yazılır |
-| "Önerilen Kurslar" | Kurs kavramı yok | Yerine `onerilenKaynaklar` gösterilebilir |
+| "Önerilen Kurslar" | Kurs kavramı yok | "Önerilen Kaynaklar": `GET /api/resources`, `onerilenKaynaklar` başta, en fazla 10 |
 | Yıldız puanı, ders sayısı, kurs saati | Yok | Gösterilmez |
 | Keşfet "Kurslar" filtresi | Kurs yok | Filtre konmaz |
 | "Popüler Aramalar" | Yok | Gösterilmez |
