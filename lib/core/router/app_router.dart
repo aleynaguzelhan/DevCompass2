@@ -6,6 +6,7 @@ import '../../features/auth/presentation/auth_controller.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/register_screen.dart';
 import '../../features/auth/presentation/splash_screen.dart';
+import '../../features/home/presentation/home_screen.dart';
 import '../../features/more/presentation/more_screen.dart';
 import '../../features/onboarding/data/onboarding_repository.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
@@ -60,14 +61,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => MainShell(shell: shell),
         branches: [
-          StatefulShellBranch(
-            routes: [
-              tab(
-                '/home',
-                const ComingSoonScreen(title: 'Ana Sayfa', icon: Icons.home),
-              ),
-            ],
-          ),
+          StatefulShellBranch(routes: [tab('/home', const HomeScreen())]),
           StatefulShellBranch(
             routes: [
               tab(

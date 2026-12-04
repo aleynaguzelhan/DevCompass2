@@ -1,13 +1,16 @@
 import 'package:codeatlas_mobile/app.dart';
 import 'package:codeatlas_mobile/core/network/api_client.dart';
 import 'package:codeatlas_mobile/core/network/token_storage.dart';
-import 'package:codeatlas_mobile/core/widgets/content_frame.dart';
+import 'package:codeatlas_mobile/features/home/data/home_repository.dart';
+import 'package:codeatlas_mobile/features/home/presentation/home_screen.dart';
+import 'package:codeatlas_mobile/features/home/presentation/widgets/home_search_bar.dart';
 import 'package:codeatlas_mobile/features/onboarding/data/onboarding_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'support/fake_home_repository.dart';
 import 'support/fakes.dart';
 
 Future<void> pumpApp(
@@ -27,6 +30,7 @@ Future<void> pumpApp(
         sharedPreferencesProvider.overrideWithValue(preferences),
         tokenStorageProvider.overrideWithValue(storage),
         httpAdapterProvider.overrideWithValue(adapter),
+        homeRepositoryProvider.overrideWithValue(FakeHomeRepository()),
       ],
       child: const CodeAtlasApp(),
     ),
@@ -67,7 +71,7 @@ void main() {
       adapter: FakeAdapter((_) => ok(userJson)),
       onboardingSeen: false,
     );
-    expect(find.text('Ana Sayfa'), findsOneWidget);
+    expect(find.byType(HomeScreen), findsOneWidget);
     for (var i = 0; i < 5; i++) {
       expect(find.byKey(ValueKey('tab-$i')), findsOneWidget);
     }
@@ -118,7 +122,7 @@ void main() {
     adapter.handler = (_) => session('abc');
     await tester.tap(find.text('Giriş Yap'));
     await tester.pumpAndSettle();
-    expect(find.text('Ana Sayfa'), findsOneWidget);
+    expect(find.byType(HomeScreen), findsOneWidget);
     expect(storage.token, 'abc');
   });
 
@@ -137,7 +141,7 @@ void main() {
     await tester.tap(find.text('Kayıt Ol'));
     await tester.pumpAndSettle();
     expect(storage.token, 'yeni');
-    expect(find.text('Ana Sayfa'), findsOneWidget);
+    expect(find.byType(HomeScreen), findsOneWidget);
   });
 
   testWidgets('geniş ekranda içerik en fazla 720 piksel ve ortada', (
@@ -151,11 +155,9 @@ void main() {
       storage: MemoryTokenStorage('t1'),
       adapter: FakeAdapter((_) => ok(userJson)),
     );
-    final content = find.descendant(
-      of: find.byType(ContentFrame),
-      matching: find.byType(ListView),
-    );
-    expect(tester.getSize(content).width, 720);
-    expect(tester.getCenter(content).dx, 800);
+    // 720 genişlik, iki yanda 16'şar sayfa boşluğu.
+    final search = find.byType(HomeSearchBar);
+    expect(tester.getSize(search).width, 688);
+    expect(tester.getCenter(search).dx, 800);
   });
 }
