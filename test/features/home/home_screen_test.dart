@@ -10,11 +10,13 @@ import 'package:codeatlas_mobile/features/auth/presentation/auth_controller.dart
 import 'package:codeatlas_mobile/features/home/data/home_models.dart';
 import 'package:codeatlas_mobile/features/home/data/home_repository.dart';
 import 'package:codeatlas_mobile/features/home/presentation/home_screen.dart';
+import 'package:codeatlas_mobile/features/profile/data/preferences_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../support/fake_explore_repositories.dart';
 import '../../support/fake_home_repository.dart';
 
 class _SignedInAuth extends AuthController {
@@ -44,7 +46,10 @@ void main() {
           builder: (_, _) => const Scaffold(body: HomeScreen()),
         ),
         GoRoute(path: '/explore', builder: (_, _) => const Text('KEŞFET')),
-        GoRoute(path: '/courses', builder: (_, _) => const Text('KURSLARIM')),
+        GoRoute(
+          path: '/roadmap/:id',
+          builder: (_, state) => Text('YOL ${state.uri}'),
+        ),
       ],
     );
     addTearDown(router.dispose);
@@ -54,6 +59,10 @@ void main() {
         overrides: [
           authControllerProvider.overrideWith(_SignedInAuth.new),
           homeRepositoryProvider.overrideWithValue(repository),
+          preferencesRepositoryProvider.overrideWithValue(
+            FakePreferencesRepository()
+              ..current = const UserPreferences(activeAreaId: 1),
+          ),
           linkOpenerProvider.overrideWithValue((url) async {
             openedLinks.add(url);
             return url.startsWith('https');
@@ -109,11 +118,11 @@ void main() {
     expect(find.text('KEŞFET'), findsOneWidget);
   });
 
-  testWidgets('devam et butonu Kurslarım a götürür', (tester) async {
+  testWidgets('devam et butonu seçili yol haritasına götürür', (tester) async {
     await pumpHome(tester);
     await tester.tap(find.text('Kaldığın Yerden Devam Et'));
     await tester.pumpAndSettle();
-    expect(find.text('KURSLARIM'), findsOneWidget);
+    expect(find.text('YOL /roadmap/1?scroll=next'), findsOneWidget);
   });
 
   testWidgets('arama kutusu Keşfet e götürür', (tester) async {

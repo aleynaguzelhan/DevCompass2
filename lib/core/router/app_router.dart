@@ -13,6 +13,9 @@ import '../../features/more/presentation/more_screen.dart';
 import '../../features/onboarding/data/onboarding_repository.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
+import '../../features/roadmap/presentation/my_roadmaps_screen.dart';
+import '../../features/roadmap/presentation/roadmap_detail_screen.dart';
+import '../../features/roadmap/presentation/topic_screen.dart';
 import '../../features/shell/presentation/main_shell.dart';
 import '../theme/app_theme.dart';
 import '../widgets/coming_soon.dart';
@@ -67,22 +70,29 @@ final routerProvider = Provider<GoRouter>((ref) {
           areaId: int.tryParse(state.pathParameters['id'] ?? ''),
         ),
       ),
+      GoRoute(
+        path: '/roadmap/:id',
+        builder: (_, state) => RoadmapDetailScreen(
+          areaId: int.tryParse(state.pathParameters['id']!) ?? -1,
+          scrollToNext: state.uri.queryParameters['scroll'] == 'next',
+        ),
+        routes: [
+          GoRoute(
+            path: 'topic/:topicId',
+            builder: (_, state) => TopicScreen(
+              areaId: int.tryParse(state.pathParameters['id']!) ?? -1,
+              topicId: int.tryParse(state.pathParameters['topicId']!),
+            ),
+          ),
+        ],
+      ),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => MainShell(shell: shell),
         branches: [
           StatefulShellBranch(routes: [tab('/home', const HomeScreen())]),
           StatefulShellBranch(routes: [tab('/explore', const ExploreScreen())]),
           StatefulShellBranch(
-            routes: [
-              tab(
-                '/courses',
-                const ComingSoonScreen(
-                  title: 'Kurslarım',
-                  icon: Icons.bar_chart,
-                  tone: AppTone.teal,
-                ),
-              ),
-            ],
+            routes: [tab('/roadmaps', const MyRoadmapsScreen())],
           ),
           StatefulShellBranch(
             routes: [

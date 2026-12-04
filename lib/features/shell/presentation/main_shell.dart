@@ -6,7 +6,7 @@ import '../../../core/theme/app_theme.dart';
 const _tabs = [
   (icon: Icons.home, label: 'Ana Sayfa'),
   (icon: Icons.search, label: 'Keşfet'),
-  (icon: Icons.bar_chart, label: 'Kurslarım'),
+  (icon: Icons.bar_chart, label: 'Yol Haritalarım'),
   (icon: Icons.chat, label: 'AI Koçu'),
   (icon: Icons.more_horiz, label: 'Daha Fazla'),
 ];

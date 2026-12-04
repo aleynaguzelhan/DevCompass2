@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/network/api_exception.dart';
 import '../../../core/network/link_opener.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/async_section.dart';
@@ -9,6 +10,7 @@ import '../../../core/widgets/content_frame.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../auth/presentation/auth_controller.dart';
+import '../../profile/data/preferences_repository.dart';
 import '../data/home_models.dart';
 import 'home_providers.dart';
 import 'widgets/area_card.dart';
@@ -86,6 +88,25 @@ class _Greeting extends ConsumerWidget {
 class _ContinueSection extends ConsumerWidget {
   const _ContinueSection();
 
+  Future<void> _continue(BuildContext context, WidgetRef ref) async {
+    final messenger = ScaffoldMessenger.of(context);
+    // Dashboard alan numarasını vermez; seçili alan profilden okunur.
+    final int? areaId;
+    try {
+      areaId =
+          (await ref.read(preferencesRepositoryProvider).load()).activeAreaId;
+    } on ApiException catch (error) {
+      messenger.showSnackBar(SnackBar(content: Text(error.message)));
+      return;
+    }
+    if (!context.mounted) return;
+    if (areaId == null) {
+      context.go('/explore');
+    } else {
+      context.push('/roadmap/$areaId?scroll=next');
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return AsyncSection<Dashboard>(
@@ -96,7 +117,7 @@ class _ContinueSection extends ConsumerWidget {
           ? ChooseRoadmapCard(onChoose: () => context.go('/explore'))
           : ContinueLearningCard(
               dashboard: data,
-              onContinue: () => context.go('/courses'),
+              onContinue: () => _continue(context, ref),
             ),
     );
   }
