@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_theme.dart';
-import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/detail_section.dart';
 import '../../../core/widgets/filter_chips.dart';
 import '../../../core/widgets/page_scaffold.dart';
@@ -52,22 +51,20 @@ class SettingsScreen extends ConsumerWidget {
         const SizedBox(height: AppSpacing.xl),
         DetailSection(
           title: 'Hakkında',
-          child: AppCard(
-            child: SizedBox(
-              width: double.infinity,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('CodeAtlas', style: text.titleSmall),
-                  Text('Sürüm $appVersion', style: text.bodySmall),
-                  const SizedBox(height: AppSpacing.md),
-                  Text('Ekip', style: text.labelLarge),
-                  const SizedBox(height: AppSpacing.xs),
-                  const Text('Backend: Aleyna'),
-                  const Text('Arayüz: Fatma'),
-                  const Text('Test/QA ve AI: Dilara'),
-                ],
-              ),
+          child: SizedBox(
+            width: double.infinity,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('CodeAtlas', style: text.titleSmall),
+                Text('Sürüm $appVersion', style: text.bodySmall),
+                const SizedBox(height: AppSpacing.md),
+                Text('Ekip', style: text.labelLarge),
+                const SizedBox(height: AppSpacing.xs),
+                const Text('Backend: Aleyna'),
+                const Text('Arayüz: Fatma'),
+                const Text('Test/QA ve AI: Dilara'),
+              ],
             ),
           ),
         ),

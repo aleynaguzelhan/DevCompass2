@@ -128,43 +128,39 @@ class _Preferences extends ConsumerWidget {
     final minutes = preferences.weeklyMinutes;
     final stage = educationStageLabel(preferences.educationStage);
 
-    return AppCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _InfoRow('Yol haritası', areaName),
-          _InfoRow('Seviye', preferences.level ?? unset),
-          _InfoRow('Hedef', preferences.goal ?? unset),
-          _InfoRow(
-            'Haftalık süre',
-            minutes == null ? unset : weeklyLabel(minutes),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _InfoRow('Yol haritası', areaName),
+        _InfoRow('Seviye', preferences.level ?? unset),
+        _InfoRow('Hedef', preferences.goal ?? unset),
+        _InfoRow(
+          'Haftalık süre',
+          minutes == null ? unset : weeklyLabel(minutes),
+        ),
+        if (stage != null) _InfoRow('Eğitim aşaması', stage),
+        if (preferences.knownLanguages.isNotEmpty)
+          _InfoRow('Bildiği diller', preferences.knownLanguages.join(', ')),
+        if (preferences.previousTopics.isNotEmpty)
+          _InfoRow('Önceki konular', preferences.previousTopics.join(', ')),
+        const SizedBox(height: AppSpacing.md),
+        // Backend tercihleri seçili alan olmadan kaydetmez.
+        if (areaId == null) ...[
+          Text(
+            'Tercihleri düzenlemek için önce bir yol haritası seç.',
+            style: Theme.of(context).textTheme.bodySmall,
           ),
-          if (stage != null) _InfoRow('Eğitim aşaması', stage),
-          if (preferences.knownLanguages.isNotEmpty)
-            _InfoRow('Bildiği diller', preferences.knownLanguages.join(', ')),
-          if (preferences.previousTopics.isNotEmpty)
-            _InfoRow('Önceki konular', preferences.previousTopics.join(', ')),
-          const SizedBox(height: AppSpacing.md),
-          // Backend tercihleri seçili alan olmadan kaydetmez.
-          if (areaId == null) ...[
-            Text(
-              'Tercihleri düzenlemek için önce bir yol haritası seç.',
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-            const SizedBox(height: AppSpacing.sm),
-          ],
-          FilledButton(
-            onPressed: areaId == null
-                ? null
-                : () => context.push('/preferences'),
-            child: const Text('Tercihleri Düzenle'),
-          ),
-          TextButton(
-            onPressed: () => context.go('/explore'),
-            child: const Text('Yol haritasını değiştir'),
-          ),
+          const SizedBox(height: AppSpacing.sm),
         ],
-      ),
+        FilledButton(
+          onPressed: areaId == null ? null : () => context.push('/preferences'),
+          child: const Text('Tercihleri Düzenle'),
+        ),
+        TextButton(
+          onPressed: () => context.go('/explore'),
+          child: const Text('Yol haritasını değiştir'),
+        ),
+      ],
     );
   }
 }
@@ -195,22 +191,20 @@ class _Summary extends ConsumerWidget {
       exercises,
     ].any((v) => v.hasError && !v.isLoading);
 
-    return AppCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _InfoRow('Tamamlanan konu', show(topics, (n) => n)),
-          _InfoRow('Projelerim', show(projects, (c) => c.total)),
-          _InfoRow('Cevaplanan mülakat sorusu', show(interview, (c) => c.done)),
-          _InfoRow('Tamamlanan Git dersi', show(git, (c) => c.done)),
-          _InfoRow('Çözülen alıştırma', show(exercises, (c) => c.done)),
-          if (failed)
-            TextButton(
-              onPressed: () => invalidateCounts(ref),
-              child: const Text('Bazı sayılar alınamadı. Tekrar Dene'),
-            ),
-        ],
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _InfoRow('Tamamlanan konu', show(topics, (n) => n)),
+        _InfoRow('Projelerim', show(projects, (c) => c.total)),
+        _InfoRow('Cevaplanan mülakat sorusu', show(interview, (c) => c.done)),
+        _InfoRow('Tamamlanan Git dersi', show(git, (c) => c.done)),
+        _InfoRow('Çözülen alıştırma', show(exercises, (c) => c.done)),
+        if (failed)
+          TextButton(
+            onPressed: () => invalidateCounts(ref),
+            child: const Text('Bazı sayılar alınamadı. Tekrar Dene'),
+          ),
+      ],
     );
   }
 }

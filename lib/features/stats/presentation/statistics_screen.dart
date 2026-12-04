@@ -85,16 +85,14 @@ class _ActiveRoadmap extends ConsumerWidget {
           if (levels.isNotEmpty)
             DetailSection(
               title: 'Seviyelere göre',
-              child: AppCard(
-                child: Column(
-                  children: [
-                    for (final level in levels)
-                      _BarRow.of(
-                        label: level,
-                        topics: roadmap.topics.where((t) => t.level == level),
-                      ),
-                  ],
-                ),
+              child: Column(
+                children: [
+                  for (final level in levels)
+                    _BarRow.of(
+                      label: level,
+                      topics: roadmap.topics.where((t) => t.level == level),
+                    ),
+                ],
               ),
             ),
           DetailSection(
@@ -139,50 +137,48 @@ class _Ring extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    return AppCard(
-      child: SizedBox(
-        width: double.infinity,
-        child: Column(
-          children: [
-            Semantics(
-              label: 'Genel ilerleme',
-              value: '%${roadmap.percent}',
-              child: SizedBox.square(
-                dimension: _size,
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    ExcludeSemantics(
-                      child: CircularProgressIndicator(
-                        value: roadmap.percent / 100,
-                        strokeWidth: 12,
-                        strokeCap: StrokeCap.round,
-                        color: context.colors.teal,
-                        backgroundColor: context.colors.progressTrack,
-                      ),
+    return SizedBox(
+      width: double.infinity,
+      child: Column(
+        children: [
+          Semantics(
+            label: 'Genel ilerleme',
+            value: '%${roadmap.percent}',
+            child: SizedBox.square(
+              dimension: _size,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  ExcludeSemantics(
+                    child: CircularProgressIndicator(
+                      value: roadmap.percent / 100,
+                      strokeWidth: 12,
+                      strokeCap: StrokeCap.round,
+                      color: context.colors.teal,
+                      backgroundColor: context.colors.progressTrack,
                     ),
-                    Center(
-                      child: Text(
-                        '%${roadmap.percent}',
-                        style: text.headlineSmall,
-                      ),
+                  ),
+                  Center(
+                    child: Text(
+                      '%${roadmap.percent}',
+                      style: text.headlineSmall,
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
-            const SizedBox(height: AppSpacing.md),
-            Text(
-              roadmap.areaName,
-              style: text.titleSmall,
-              textAlign: TextAlign.center,
-            ),
-            Text(
-              '${roadmap.completedTopics} / ${roadmap.totalTopics} konu',
-              style: text.bodySmall,
-            ),
-          ],
-        ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Text(
+            roadmap.areaName,
+            style: text.titleSmall,
+            textAlign: TextAlign.center,
+          ),
+          Text(
+            '${roadmap.completedTopics} / ${roadmap.totalTopics} konu',
+            style: text.bodySmall,
+          ),
+        ],
       ),
     );
   }
@@ -222,10 +218,12 @@ class _BarRow extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
+          // Sığmazsa sayı alt satıra iner.
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            spacing: AppSpacing.sm,
             children: [
-              Expanded(child: Text(label, style: text.labelLarge)),
-              const SizedBox(width: AppSpacing.sm),
+              Text(label, style: text.labelLarge),
               Text(detail, style: text.bodySmall),
             ],
           ),
@@ -251,20 +249,18 @@ class _Areas extends ConsumerWidget {
       builder: (roadmaps) {
         final areas = roadmaps.items.where((r) => r.completedTopics > 0);
         if (areas.isEmpty) return const Text('Henüz tamamladığın konu yok.');
-        return AppCard(
-          child: Column(
-            children: [
-              for (final area in areas)
-                _BarRow(
-                  key: ValueKey('area-${area.areaId}'),
-                  label: area.areaName,
-                  detail:
-                      '%${area.percent} · '
-                      '${area.completedTopics} / ${area.totalTopics} konu',
-                  value: area.percent / 100,
-                ),
-            ],
-          ),
+        return Column(
+          children: [
+            for (final area in areas)
+              _BarRow(
+                key: ValueKey('area-${area.areaId}'),
+                label: area.areaName,
+                detail:
+                    '%${area.percent} · '
+                    '${area.completedTopics} / ${area.totalTopics} konu',
+                value: area.percent / 100,
+              ),
+          ],
         );
       },
     ),
@@ -300,21 +296,19 @@ class _Modules extends ConsumerWidget {
 
     return DetailSection(
       title: 'Diğer modüller',
-      child: AppCard(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            row('Git dersleri', git, 'ders'),
-            row('Mülakat cevapları', interview, 'soru'),
-            row('Alıştırmalar', exercises, 'alıştırma'),
-            row('Projeler', projects, 'tamamlandı'),
-            if (values.any((v) => v.hasError && !v.isLoading))
-              TextButton(
-                onPressed: () => invalidateCounts(ref),
-                child: const Text('Bazı sayılar alınamadı. Tekrar Dene'),
-              ),
-          ],
-        ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          row('Git dersleri', git, 'ders'),
+          row('Mülakat cevapları', interview, 'soru'),
+          row('Alıştırmalar', exercises, 'alıştırma'),
+          row('Projeler', projects, 'tamamlandı'),
+          if (values.any((v) => v.hasError && !v.isLoading))
+            TextButton(
+              onPressed: () => invalidateCounts(ref),
+              child: const Text('Bazı sayılar alınamadı. Tekrar Dene'),
+            ),
+        ],
       ),
     );
   }
