@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/network/link_opener.dart';
 import '../../../core/theme/app_theme.dart';
@@ -104,6 +105,7 @@ class TopicSections extends ConsumerWidget {
         if (showProjectText || cycle.projects.isNotEmpty)
           _Section(
             title: 'Örnek Proje',
+            onSeeAll: () => context.push('/projects'),
             children: [
               if (showProjectText) Text(cycle.projectText!),
               for (final project in cycle.projects) ...[
@@ -124,6 +126,12 @@ class TopicSections extends ConsumerWidget {
           _Section(
             // Backend soruları konuya göre değil alana göre de seçebiliyor.
             title: 'Bu alandan mülakat soruları',
+            onSeeAll: () => context.push(
+              Uri(
+                path: '/interview',
+                queryParameters: {'yol': areaName},
+              ).toString(),
+            ),
             children: [
               for (final question in cycle.questions)
                 _Expandable(
@@ -155,10 +163,11 @@ class TopicSections extends ConsumerWidget {
 }
 
 class _Section extends StatelessWidget {
-  const _Section({required this.title, required this.children});
+  const _Section({required this.title, required this.children, this.onSeeAll});
 
   final String title;
   final List<Widget> children;
+  final VoidCallback? onSeeAll;
 
   @override
   Widget build(BuildContext context) {
@@ -167,7 +176,7 @@ class _Section extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SectionHeader(title: title),
+          SectionHeader(title: title, onSeeAll: onSeeAll),
           const SizedBox(height: AppSpacing.md),
           AppCard(
             child: Column(

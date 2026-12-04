@@ -23,7 +23,6 @@ class MoreScreen extends ConsumerWidget {
               style: Theme.of(context).textTheme.headlineSmall,
             ),
             const SizedBox(height: AppSpacing.lg),
-            // Projeler, Mülakat ve Git sonraki adımlarda bu listeye eklenecek.
             _MenuRow(
               icon: Icons.account_tree_outlined,
               tone: AppTone.purple,
@@ -46,6 +45,29 @@ class MoreScreen extends ConsumerWidget {
               title: 'Kaynaklar',
               subtitle: 'Dokümantasyon ve eğitim bağlantıları',
               onTap: () => context.push('/resources'),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            _MenuRow(
+              icon: Icons.folder_outlined,
+              tone: AppTone.orange,
+              title: 'Projeler',
+              subtitle: 'Proje önerileri ve kendi projelerin',
+              onTap: () => context.push('/projects'),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            _MenuRow(
+              icon: Icons.record_voice_over_outlined,
+              title: 'Mülakat',
+              subtitle: 'Sorulara cevap ver, örnekle karşılaştır',
+              onTap: () => context.push('/interview'),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            _MenuRow(
+              icon: Icons.merge_type,
+              tone: AppTone.purple,
+              title: 'Git ve GitHub',
+              subtitle: 'Adım adım dersler ve komutlar',
+              onTap: () => context.push('/git'),
             ),
             const SizedBox(height: AppSpacing.xl),
             _MenuRow(

@@ -165,8 +165,8 @@ seçmedin" ve "Keşfet'e Git" butonu gösterilir.
 
 ### Daha Fazla menüsü
 
-İkon kutulu, başlık ve tek satır açıklamalı kartlar: Algoritmalar, Sözlük, Kaynaklar;
-boşluktan sonra Profil ve Çıkış Yap. Bu sayfalar sekmelerin üzerine açılır; geri butonu
+İkon kutulu, başlık ve tek satır açıklamalı kartlar: Algoritmalar, Sözlük, Kaynaklar,
+Projeler, Mülakat, Git ve GitHub; boşluktan sonra Profil ve Çıkış Yap. Bu sayfalar sekmelerin üzerine açılır; geri butonu
 gelinen ekrana döner.
 
 ### Algoritmalar
@@ -191,6 +191,33 @@ alanları. "İlgili terimler" verisi olmadığından yoktur.
 Alan ve seviye çipleri (kaynaklarda "tür" alanı yok). Seçili yol haritasının alanıyla
 uyuşanlar "Alanına uygun" başlığıyla üstte. Kart: ikon, ad, seviye, teknoloji; dokununca
 tarayıcıda açılır (yalnızca http/https).
+
+### Proje Önerileri ve Projelerim
+
+- Öneriler: üstte "Projelerim" kartı, alan ve zorluk çipleri; kartta ad, amaç (en çok
+  3 satır), zorluk ve alan rozeti, eklenmişse yeşil "Projelerimde". Detayda "Projelerime
+  Ekle" ve Amaç, Sınıf tasarımı, Geliştirme adımları, Test senaryoları. Backend'de
+  "kazanılacak beceriler" ve "ön bilgiler" alanı yoktur. Eklenmiş olup olmadığı ada göre
+  anlaşılır (öneri ile proje arasında bağ yok).
+- Projelerim: Tümü / Devam Eden / Tamamlanan; "Planlanıyor" yalnızca Tümü'ndedir. Kartta
+  durum rozeti, ad, adım varsa çubuk ve "X / Y adım".
+- Proje detayı: durum çipleri, adımlar (ekle, işaretle; silme/düzenleme ucu yok), notlar
+  (ekle, sil; düzenleme ucu yok), en altta onaylı "Projeyi sil".
+
+### Mülakat Soruları
+
+Alan ve seviye çipleri (backend'deki değerler). Soru kartına dokununca cevap kutusu
+açılır; kaydedilen sorularda "Cevaplandı". "Örnek cevabı göster" yalnızca örnek cevabı
+olan soruda çıkar. Konu ekranından gelinirse yol haritasının alanı seçili açılır.
+
+### Git ve GitHub
+
+İlerleme kartı ve sıralı ders listesi (tamamlanan yeşil onay). Detayda Ders, Örnek
+komutlar (kod kutusu + kopyala), Görev, Başarı ölçütü, "Dersi tamamladım" / geri al ve
+sıradaki derse geçiş.
+
+Konu detayındaki "Örnek Proje" ve "Bu alandan mülakat soruları" başlıklarının yanında
+"Tümünü Gör" bağlantısı vardır.
 
 ## 6. Alt menü
 
