@@ -31,8 +31,14 @@ bool isRelevantResource(
   if (technology != null && _names(topicTitle, technology)) return true;
 
   final area = resource.area;
-  if (area == null) return false;
   if (area == 'Genel') return _everywhere.contains(technology);
+  return matchesArea(resource, areaName);
+}
+
+/// Kaynağın alanı [areaName] yol haritasıyla uyuşuyor mu.
+bool matchesArea(LearningResource resource, String areaName) {
+  final area = resource.area;
+  if (area == null) return false;
   return areaName.startsWith(area) ||
       (_extraAreas[area]?.contains(areaName) ?? false);
 }
