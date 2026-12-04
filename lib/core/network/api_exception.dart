@@ -8,6 +8,9 @@ class ApiException implements Exception {
     this.fieldErrors = const {},
   });
 
+  const ApiException.unexpected()
+    : this('Sunucudan beklenmeyen bir yanıt geldi.');
+
   factory ApiException.fromDio(DioException error) {
     switch (error.type) {
       case DioExceptionType.connectionTimeout:
@@ -73,10 +76,23 @@ class ApiException implements Exception {
   String toString() => message;
 }
 
-/// `{basari, mesaj, veri}` zarfını açıp `veri` alanını döndürür.
+/// `{basari, mesaj, veri}` zarfını açıp `veri` nesnesini döndürür.
 Future<Map<String, dynamic>> unwrapData(
   Future<Response<dynamic>> request,
 ) async {
+  final data = await _unwrap(request);
+  if (data is Map) return Map<String, dynamic>.from(data);
+  throw const ApiException.unexpected();
+}
+
+/// `veri` alanı liste olan yanıtlar için.
+Future<List<dynamic>> unwrapList(Future<Response<dynamic>> request) async {
+  final data = await _unwrap(request);
+  if (data is List) return data;
+  throw const ApiException.unexpected();
+}
+
+Future<Object?> _unwrap(Future<Response<dynamic>> request) async {
   final Response<dynamic> response;
   try {
     response = await request;
@@ -84,8 +100,6 @@ Future<Map<String, dynamic>> unwrapData(
     throw ApiException.fromDio(error);
   }
   final body = response.data;
-  if (body is Map && body['basari'] == true && body['veri'] is Map) {
-    return Map<String, dynamic>.from(body['veri'] as Map);
-  }
-  throw const ApiException('Sunucudan beklenmeyen bir yanıt geldi.');
+  if (body is Map && body['basari'] == true) return body['veri'];
+  throw const ApiException.unexpected();
 }
