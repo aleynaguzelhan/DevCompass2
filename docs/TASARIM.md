@@ -60,7 +60,7 @@ Fotoğraflarda renk kayması ve hare olduğu için **renk ve ölçüler yaklaş�
 | Rol | Boyut / ağırlık | Örnek |
 |---|---|---|
 | Sayfa başlığı | 22 / 500 | "Merhaba, …" |
-| Bölüm başlığı | 18 / 500 | "Popüler Kariyer Yolları" |
+| Bölüm başlığı | 18 / 500 | "Kariyer Yolları" |
 | Mavi kart başlığı | 20 / 500 | Yol haritası adı |
 | Kart başlığı | 16 / 500 | Kariyer yolu, içerik satırı |
 | Gövde | 14 / 400 | Alt başlık, alan metni |
@@ -96,10 +96,19 @@ ile verilir.
 
 ### Keşfet yerleşimi
 
-1. Arama kutusu.
-2. Filtre çipleri: seçili olan mavi dolu, beyaz yazı, onay ikonlu; diğerleri kenarlıklı.
-3. Kenarlıklı, `trending_up` ikonlu öneri çipleri (satıra sığmayınca alta iner).
-4. Dikey liste kartları: solda ikon kutusu; tonlu küçük etiket, başlık, açıklama; sağda ok.
+1. Arama kutusu: kariyer yolları ve terimler istemcide süzülür.
+2. "Kariyer Yolları": Ana Sayfa'daki `AreaCard`, dikey ızgara (genişlik ≥560 ise 2 sütun).
+3. "Yazılım Dilleri": Ana Sayfa'daki `LanguageGrid`. Arama sırasında bunun yerine
+   "Terimler" listesi gösterilir.
+
+Görseldeki filtre ve öneri çipleri, karşılığı olan veri olmadığından yapılmadı.
+
+### Alan detayı ve alan seçimi
+
+Sekmelerin üzerine açılır: ikon, ad, açıklama, seviye ve konu sayısı rozetleri, ilk 5
+konu ve "ve X konu daha"; altta tam genişlik "Bu Yolu Seç" / "Seçili Yol ✓" butonu.
+Seçim, alttan açılan sayfada seviye, hedef ve haftalık süre sorularak kaydedilir.
+Yol haritası yoksa Ana Sayfa'da dolu mavi "Bir yol haritası seç" kartı gösterilir.
 
 ## 6. Alt menü
 
@@ -129,7 +138,7 @@ hesaplanır, yoksa alan gösterilmez.
 | Devam eden yol haritası, yüzde, modül sayısı | `GET /api/dashboard` | Gösterilir ("modül" = konu) |
 | "Modül 07 • …" | Dashboard yalnızca başlık verir | Numara yazılmaz; son ve sıradaki konu başlığı gösterilir |
 | Günlük hedef "2 / 3 Ders" | Yok (yalnızca `haftalikDakika`) | Gösterilmez |
-| "Popüler" kariyer yolları | Popülerlik verisi yok | Başlık istek üzerine "Popüler Kariyer Yolları"; sıra backend'in `sira` değeridir |
+| "Popüler" kariyer yolları | Popülerlik verisi yok | Başlık "Kariyer Yolları"; sıra backend'in `sira` değeridir |
 | Kart modül sayısı ve seviye | Alan başına `GET /api/roadmaps/{id}` | Hesaplanır (giriş gerekir) |
 | Kart saat bilgisi | Yok | Gösterilmez |
 | Alan açıklaması | Tek tip metin | Backend'den geleni yazılır |
