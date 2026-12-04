@@ -6,8 +6,8 @@ Uygulama yalnızca backend'in REST API'sine bağlanır; veritabanına veya AI sa
 doğrudan erişmez ve AI anahtarı içermez.
 
 **Durum:** karşılama, giriş/kayıt, Ana Sayfa, Keşfet (arama, alan detayı, alan
-seçimi), Yol Haritalarım (liste, zaman çizelgesi, PDF indirme), profil özeti ve çıkış
-hazır. AI Koçu "Yakında" yer tutucusudur.
+seçimi), Yol Haritalarım (liste, zaman çizelgesi, PDF indirme), konu detayı ve konu
+tamamlama, profil özeti ve çıkış hazır. AI Koçu "Yakında" yer tutucusudur.
 
 PDF indirme için backend'de `PDF_FONT_PATH` ayarlı olmalıdır; dosya İndirilenler
 klasörüne kaydedilir.

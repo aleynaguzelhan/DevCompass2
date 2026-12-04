@@ -139,6 +139,18 @@ seçmedin" ve "Keşfet'e Git" butonu gösterilir.
   sıradaki (ilk tamamlanmamış) mavi `radio_button_checked` ve açık mavi kart; diğerleri
   gri `circle_outlined`. Seviye değiştikçe grup başlığı.
 
+### Konu detayı
+
+- Başlık: yol haritası adı, konu adı, seviye rozeti ve durum rozeti. Durum yalnızca
+  Tamamlandı (yeşil) / Sıradaki (mavi) / Başlanmadı (mor).
+- Her bölüm: bölüm başlığı ve altında tek `AppCard`. Sırasıyla "Bu konuda ne
+  öğreneceksin", "Önerilen Kaynaklar", "Pratik Görevler", "Örnek Proje", "Mülakat
+  Soruları". Verisi olmayan bölüm gösterilmez; uzun içerikler açılır satırdır.
+- En altta eşit genişlikte "Önceki" / "Sonraki".
+- Ekrana sabit alt çubuk: "Tamamlandı Olarak İşaretle"; tamamlanmışsa yeşil
+  "Tamamlandı ✓", "Geri Al" ve "Sıradaki: …".
+- Yol haritasındaki son konu bitince "Tebrikler!" penceresi.
+
 ## 6. Alt menü
 
 - Beyaz zemin, üstte ince ayraç, yükseklik 56, tam genişlik, beş eşit parça.
