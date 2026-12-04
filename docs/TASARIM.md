@@ -293,6 +293,8 @@ Konu detayındaki "Örnek Proje" ve "Bu alandan mülakat soruları" başlıklar�
 - Beklerken "Koç yazıyor…", gönderme kapalı. Hata kartında "Tekrar dene"; AI anahtarı
   yoksa "AI koçu henüz yapılandırılmadı".
 - Geçmiş yalnızca cihazda, kullanıcıya özel; en yeni 30 sohbet. Silme onaylıdır.
+  Kullanıcı çıkış yapınca silinir (oturum süresi dolunca silinmez); Ayarlar'da "AI sohbet
+  geçmişini temizle" vardır.
 
 ## 6. Alt menü
 

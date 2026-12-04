@@ -5,7 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'chat_models.dart';
 
 /// Sohbet geçmişi yalnızca bu cihazda, her kullanıcı için ayrı anahtarda durur.
-/// Şifrelenmez; backend'e gönderilmez.
+/// Şifrelenmez; çıkış yapınca silinir. Sunucuda saklanmaz.
 class ChatStore {
   const ChatStore(this._preferences);
 
@@ -14,7 +14,19 @@ class ChatStore {
   /// En yeni bu kadar sohbet saklanır.
   static const maxConversations = 30;
 
-  static String keyFor(String userId) => 'ai_chats_$userId';
+  static const _prefix = 'ai_chats_';
+
+  static String keyFor(String userId) => '$_prefix$userId';
+
+  /// Kullanıcının geçmişini siler; kimlik bilinmiyorsa hepsini siler.
+  Future<void> clear(String? userId) async {
+    final keys = userId == null
+        ? _preferences.getKeys().where((key) => key.startsWith(_prefix))
+        : [keyFor(userId)];
+    for (final key in keys.toList()) {
+      await _preferences.remove(key);
+    }
+  }
 
   /// En son konuşulan başta. Bozuk kayıt boş geçmiş sayılır.
   List<Conversation> load(String userId) {

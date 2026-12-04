@@ -117,6 +117,19 @@ class ChatController extends Notifier<ChatState> {
     await _store.save(userId, rest);
   }
 
+  /// Kullanıcının cihazdaki bütün sohbetlerini siler. Beklenen yanıt da atılır.
+  Future<void> clearAll() async {
+    final userId = _userId;
+    if (userId == null) return;
+    _set(
+      conversations: const [],
+      currentId: null,
+      pendingId: null,
+      error: null,
+    );
+    await _store.clear(userId);
+  }
+
   /// Boş mesaj ve yanıt beklerken ikinci istek kabul edilmez.
   bool send(String input) {
     final text = input.trim();

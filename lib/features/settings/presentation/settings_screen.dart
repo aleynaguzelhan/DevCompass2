@@ -6,6 +6,8 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/detail_section.dart';
 import '../../../core/widgets/filter_chips.dart';
 import '../../../core/widgets/page_scaffold.dart';
+import '../../../core/widgets/confirm_dialog.dart';
+import '../../ai/presentation/chat_controller.dart';
 import '../../auth/presentation/confirm_logout.dart';
 import '../data/theme_mode_setting.dart';
 
@@ -20,6 +22,21 @@ const _themeLabels = {
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
+
+  Future<void> _clearChats(BuildContext context, WidgetRef ref) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final controller = ref.read(chatControllerProvider.notifier);
+    final confirmed = await confirmDelete(
+      context,
+      title: 'AI sohbet geçmişi silinsin mi?',
+      message: 'Bu cihazdaki bütün sohbetlerin kalıcı olarak silinecek.',
+    );
+    if (!confirmed) return;
+    await controller.clearAll();
+    messenger.showSnackBar(
+      const SnackBar(content: Text('Sohbet geçmişi temizlendi.')),
+    );
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -47,6 +64,12 @@ class SettingsScreen extends ConsumerWidget {
           onPressed: () => context.push('/intro'),
           icon: const Icon(Icons.slideshow_outlined),
           label: const Text('Karşılama ekranlarını tekrar göster'),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        OutlinedButton.icon(
+          onPressed: () => _clearChats(context, ref),
+          icon: const Icon(Icons.delete_sweep_outlined),
+          label: const Text('AI sohbet geçmişini temizle'),
         ),
         const SizedBox(height: AppSpacing.xl),
         DetailSection(
