@@ -1,8 +1,10 @@
 import 'package:codeatlas_mobile/app.dart';
 import 'package:codeatlas_mobile/core/network/api_client.dart';
 import 'package:codeatlas_mobile/core/network/token_storage.dart';
+import 'package:codeatlas_mobile/features/home/data/home_models.dart';
 import 'package:codeatlas_mobile/features/home/data/home_repository.dart';
 import 'package:codeatlas_mobile/features/home/presentation/home_screen.dart';
+import 'package:codeatlas_mobile/features/home/presentation/widgets/continue_learning_card.dart';
 import 'package:codeatlas_mobile/features/home/presentation/widgets/home_search_bar.dart';
 import 'package:codeatlas_mobile/features/onboarding/data/onboarding_repository.dart';
 import 'package:flutter/material.dart';
@@ -18,6 +20,7 @@ Future<void> pumpApp(
   required MemoryTokenStorage storage,
   required FakeAdapter adapter,
   bool onboardingSeen = true,
+  FakeHomeRepository? home,
 }) async {
   SharedPreferences.setMockInitialValues({
     if (onboardingSeen) 'onboarding_seen': true,
@@ -30,7 +33,7 @@ Future<void> pumpApp(
         sharedPreferencesProvider.overrideWithValue(preferences),
         tokenStorageProvider.overrideWithValue(storage),
         httpAdapterProvider.overrideWithValue(adapter),
-        homeRepositoryProvider.overrideWithValue(FakeHomeRepository()),
+        homeRepositoryProvider.overrideWithValue(home ?? FakeHomeRepository()),
       ],
       child: const CodeAtlasApp(),
     ),
@@ -41,6 +44,59 @@ Future<void> pumpApp(
 Finder field(String label) => find.widgetWithText(TextFormField, label);
 
 void main() {
+  testWidgets('yeni kullanıcı yol seçer, devam kartı görünür', (tester) async {
+    var selected = false;
+    final home = FakeHomeRepository()
+      ..onDashboard = (() async =>
+          selected ? activeDashboard : const Dashboard());
+    final adapter = FakeAdapter((request) {
+      if (request.path == '/api/terms') return ok(const <Object>[]);
+      if (request.method == 'PUT') selected = true;
+      return ok({
+        ...userJson,
+        'egitimAsamasi': 'MEZUN',
+        'aktifAlanId': selected ? 1 : null,
+        'bildigiDiller': ['Java'],
+        'oncekiKonular': ['Git'],
+      });
+    });
+    await pumpApp(
+      tester,
+      storage: MemoryTokenStorage('t1'),
+      adapter: adapter,
+      home: home,
+    );
+
+    await tester.tap(find.text('Bir yol haritası seç'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Backend Geliştirme'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Bu Yolu Seç'));
+    await tester.pumpAndSettle();
+    for (final choice in ['Başlangıç', 'İş bulmak', '10 saat']) {
+      await tester.tap(find.widgetWithText(RawChip, choice));
+    }
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Kaydet'));
+    await tester.tap(find.text('Kaydet'));
+    await tester.pumpAndSettle();
+
+    final put = adapter.requests.singleWhere((r) => r.method == 'PUT');
+    expect(put.path, '/api/users/me/preferences');
+    expect(put.data, {
+      'seviye': 'Başlangıç',
+      'egitimAsamasi': 'MEZUN',
+      'hedef': 'İş bulmak',
+      'aktifAlanId': 1,
+      'haftalikDakika': 600,
+      'bildigiDiller': ['Java'],
+      'oncekiKonular': ['Git'],
+    });
+    expect(find.byType(HomeScreen), findsOneWidget);
+    expect(find.byType(ContinueLearningCard), findsOneWidget);
+    expect(find.text('Bir yol haritası seç'), findsNothing);
+  });
+
   testWidgets('ilk açılışta karşılama gösterilir, Başla girişe götürür', (
     tester,
   ) async {
