@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/network/api_exception.dart';
 import '../../auth/presentation/auth_controller.dart';
+import '../../home/data/home_models.dart';
 import '../../home/data/home_repository.dart';
 import '../../onboarding/data/onboarding_repository.dart';
 import '../../profile/data/preferences_repository.dart';
@@ -176,11 +177,13 @@ class ChatController extends Notifier<ChatState> {
     String? answer;
     CoachError? error;
     try {
-      // Bağlam her istekte tazelenir.
-      final (preferences, dashboard) = await (
+      // Bağlam her istekte tazelenir; ikisinden biri alınamazsa istek gitmez.
+      final results = await Future.wait<Object>([
         ref.read(preferencesRepositoryProvider).load(),
         ref.read(homeRepositoryProvider).dashboard(),
-      ).wait;
+      ]);
+      final preferences = results[0] as UserPreferences;
+      final dashboard = results[1] as Dashboard;
       final context = CoachContext.from(preferences, dashboard);
       final repository = ref.read(aiCoachRepositoryProvider);
       if (question.studyPlan) {
@@ -203,9 +206,6 @@ class ChatController extends Notifier<ChatState> {
           ),
         );
       }
-    } on ParallelWaitError catch (wait) {
-      final errors = wait.errors as (AsyncError?, AsyncError?);
-      error = _failure(id, (errors.$1 ?? errors.$2)?.error);
     } catch (caught) {
       error = _failure(id, caught);
     }
