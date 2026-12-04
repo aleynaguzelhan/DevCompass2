@@ -90,11 +90,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Tamamlandı ✓'), findsOneWidget);
 
-    await tester.pageBack();
+    await tester.tap(find.byTooltip('Geri'));
     await tester.pumpAndSettle();
     expect(find.byType(RoadmapDetailScreen), findsOneWidget);
     expect(find.text('%100 Tamamlandı'), findsOneWidget);
-    await tester.pageBack();
+    await tester.tap(find.byTooltip('Geri'));
     await tester.pumpAndSettle();
 
     await tester.tap(find.byKey(const ValueKey('tab-2')));

@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/router/app_router.dart';
@@ -14,6 +15,10 @@ class CodeAtlasApp extends ConsumerWidget {
     return MaterialApp.router(
       title: 'CodeAtlas',
       debugShowCheckedModeBanner: false,
+      // Uygulama yalnızca Türkçedir; Flutter'ın hazır metinleri de Türkçe olsun.
+      locale: const Locale('tr'),
+      supportedLocales: const [Locale('tr')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
       theme: AppTheme.light,
       scrollBehavior: const _AppScrollBehavior(),
       routerConfig: ref.watch(routerProvider),
