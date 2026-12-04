@@ -1,4 +1,5 @@
 import 'package:codeatlas_mobile/app.dart';
+import 'package:codeatlas_mobile/features/ai/data/ai_coach_repository.dart';
 import 'package:codeatlas_mobile/core/network/api_client.dart';
 import 'package:codeatlas_mobile/core/network/link_opener.dart';
 import 'package:codeatlas_mobile/core/network/token_storage.dart';
@@ -17,6 +18,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'fake_ai_repository.dart';
 import 'fake_algorithm_repository.dart';
 import 'fake_explore_repositories.dart';
 import 'fake_home_repository.dart';
@@ -34,6 +36,7 @@ class LearningApp {
   final interview = FakeInterviewRepository();
   final git = FakeGitLessonRepository();
   final roadmap = FakeRoadmapRepository();
+  final ai = FakeAiCoachRepository();
 
   /// Cihazda saklı ayarlar.
   final stored = <String, Object>{'onboarding_seen': true};
@@ -85,6 +88,7 @@ class LearningApp {
           interviewRepositoryProvider.overrideWithValue(interview),
           gitLessonRepositoryProvider.overrideWithValue(git),
           roadmapRepositoryProvider.overrideWithValue(roadmap),
+          aiCoachRepositoryProvider.overrideWithValue(ai),
           linkOpenerProvider.overrideWithValue((url) async {
             openedLinks.add(url);
             return linkOpens;
