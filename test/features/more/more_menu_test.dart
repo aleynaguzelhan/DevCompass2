@@ -5,7 +5,7 @@ import '../../support/learning_app.dart';
 
 void main() {
   testWidgets('Daha Fazla menüsü sayfaları açar ve geri döner', (tester) async {
-    final app = LearningApp();
+    final app = LearningApp()..selectRoadmap();
     await app.pump(tester);
     await tapAndSettle(tester, find.byKey(const ValueKey('tab-4')));
 
@@ -25,7 +25,16 @@ void main() {
     await tapAndSettle(tester, find.text('Git ve GitHub'));
     expect(find.text('1 / 2 ders'), findsOneWidget);
     await tapAndSettle(tester, find.byTooltip('Geri'));
-    expect(find.text('Profil'), findsOneWidget);
+    expect(find.byKey(const ValueKey('user-card')), findsOneWidget);
+
+    for (final (menu, title) in [
+      ('İstatistikler', 'Genel ilerleme'),
+      ('Ayarlar', 'Hakkında'),
+    ]) {
+      await tapAndSettle(tester, find.text(menu));
+      expect(find.text(title), findsOneWidget, reason: menu);
+      await tapAndSettle(tester, find.byTooltip('Geri'));
+    }
   });
 
   testWidgets('ana sayfadaki dil kartı Algoritmalar’ı o dille açar', (

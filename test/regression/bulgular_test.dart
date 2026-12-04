@@ -134,8 +134,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('tab-4')));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('Çıkış Yap'), 200);
-    await tester.tap(find.text('Profil'));
+    await tester.tap(find.byKey(const ValueKey('user-card')));
     await tester.pumpAndSettle();
 
     expect(find.byTooltip('Geri'), findsOneWidget);

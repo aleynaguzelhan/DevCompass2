@@ -80,6 +80,11 @@ class FakeAlgorithmRepository implements AlgorithmRepository {
   ];
 
   @override
+  Future<List<AlgorithmExercise>> allExercises() async => [
+    for (final list in exercisesByTopic.values) ...list,
+  ];
+
+  @override
   Future<List<ExerciseResult>> results() => onResults();
 
   @override

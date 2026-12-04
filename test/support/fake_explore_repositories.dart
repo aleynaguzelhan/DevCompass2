@@ -28,8 +28,32 @@ class FakePreferencesRepository implements PreferencesRepository {
   Future<void> Function() onSave = () async {};
   final saved = <SavedSelection>[];
 
+  final updated = <UserPreferences>[];
+
   @override
   Future<UserPreferences> load() async => current;
+
+  @override
+  Future<void> update({
+    required String level,
+    required String goal,
+    required int weeklyMinutes,
+    required String? educationStage,
+    required List<String> knownLanguages,
+    required List<String> previousTopics,
+  }) async {
+    await onSave();
+    current = UserPreferences(
+      level: level,
+      goal: goal,
+      weeklyMinutes: weeklyMinutes,
+      educationStage: educationStage,
+      knownLanguages: knownLanguages,
+      previousTopics: previousTopics,
+      activeAreaId: current.activeAreaId,
+    );
+    updated.add(current);
+  }
 
   @override
   Future<void> selectArea({

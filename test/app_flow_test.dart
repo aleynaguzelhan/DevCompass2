@@ -201,8 +201,7 @@ void main() {
     );
     await tester.tap(find.byKey(const ValueKey('tab-4')));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('Çıkış Yap'), 200);
-    await tester.tap(find.text('Profil'));
+    await tester.tap(find.byKey(const ValueKey('user-card')));
     await tester.pumpAndSettle();
     expect(find.text('ada@example.com'), findsOneWidget);
 
@@ -211,6 +210,9 @@ void main() {
     await tester.scrollUntilVisible(find.text('Çıkış Yap'), 200);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Çıkış Yap'));
+    await tester.pumpAndSettle();
+    // Çıkış onay ister.
+    await tester.tap(find.widgetWithText(TextButton, 'Çıkış Yap'));
     await tester.pumpAndSettle();
     expect(find.text('Tekrar hoş geldin'), findsOneWidget);
     expect(storage.token, isNull);

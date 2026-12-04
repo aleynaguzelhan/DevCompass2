@@ -10,6 +10,7 @@ import 'package:codeatlas_mobile/features/interview/data/interview_repository.da
 import 'package:codeatlas_mobile/features/onboarding/data/onboarding_repository.dart';
 import 'package:codeatlas_mobile/features/profile/data/preferences_repository.dart';
 import 'package:codeatlas_mobile/features/projects/data/project_repository.dart';
+import 'package:codeatlas_mobile/features/roadmap/data/roadmap_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -19,6 +20,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'fake_algorithm_repository.dart';
 import 'fake_explore_repositories.dart';
 import 'fake_home_repository.dart';
+import 'fake_roadmap_repository.dart';
 import 'fake_step7_repositories.dart';
 import 'fakes.dart';
 
@@ -31,8 +33,29 @@ class LearningApp {
   final projects = FakeProjectRepository();
   final interview = FakeInterviewRepository();
   final git = FakeGitLessonRepository();
+  final roadmap = FakeRoadmapRepository();
+
+  /// Cihazda saklı ayarlar.
+  final stored = <String, Object>{'onboarding_seen': true};
+  late SharedPreferences shared;
   final openedLinks = <String>[];
   bool linkOpens = true;
+
+  /// 1 numaralı alan seçili: [total] konunun [done] tanesi tamamlanmış.
+  void selectRoadmap({int total = 8, int done = 2}) {
+    preferences.current = const UserPreferences(
+      level: 'Orta',
+      goal: 'Staj',
+      weeklyMinutes: 300,
+      activeAreaId: 1,
+    );
+    roadmap.roadmaps[1] = sampleRoadmap(
+      1,
+      'Backend Geliştirme',
+      total: total,
+      done: done,
+    );
+  }
 
   /// Uygulamayı açar; [path] verilirse o sayfayı üstüne açar.
   Future<void> pump(
@@ -43,8 +66,8 @@ class LearningApp {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    SharedPreferences.setMockInitialValues({'onboarding_seen': true});
-    final shared = await SharedPreferences.getInstance();
+    SharedPreferences.setMockInitialValues(stored);
+    shared = await SharedPreferences.getInstance();
     await tester.pumpWidget(
       ProviderScope(
         retry: (_, _) => null,
@@ -61,6 +84,7 @@ class LearningApp {
           projectRepositoryProvider.overrideWithValue(projects),
           interviewRepositoryProvider.overrideWithValue(interview),
           gitLessonRepositoryProvider.overrideWithValue(git),
+          roadmapRepositoryProvider.overrideWithValue(roadmap),
           linkOpenerProvider.overrideWithValue((url) async {
             openedLinks.add(url);
             return linkOpens;
