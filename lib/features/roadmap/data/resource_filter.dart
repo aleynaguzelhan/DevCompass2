@@ -38,10 +38,13 @@ bool isRelevantResource(
 /// Kaynağın alanı [areaName] yol haritasıyla uyuşuyor mu.
 bool matchesArea(LearningResource resource, String areaName) {
   final area = resource.area;
-  if (area == null) return false;
-  return areaName.startsWith(area) ||
-      (_extraAreas[area]?.contains(areaName) ?? false);
+  return area != null && areaFits(area, areaName);
 }
+
+/// Backend'in kısa alan adı [areaName] yol haritasını kapsıyor mu.
+bool areaFits(String area, String areaName) =>
+    areaName.startsWith(area) ||
+    (_extraAreas[area]?.contains(areaName) ?? false);
 
 /// [word], [text] içinde ayrı bir sözcük olarak geçiyor mu ("Java" ≠ "JavaScript").
 bool _names(String text, String word) => RegExp(
