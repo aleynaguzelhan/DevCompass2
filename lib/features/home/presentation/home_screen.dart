@@ -11,6 +11,7 @@ import '../../../core/widgets/section_header.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../../profile/data/preferences_repository.dart';
+import '../../roadmap/data/roadmap_repository.dart';
 import '../data/home_models.dart';
 import 'home_providers.dart';
 import 'widgets/area_card.dart';
@@ -85,40 +86,54 @@ class _Greeting extends ConsumerWidget {
   }
 }
 
-class _ContinueSection extends ConsumerWidget {
+class _ContinueSection extends ConsumerStatefulWidget {
   const _ContinueSection();
 
-  Future<void> _continue(BuildContext context, WidgetRef ref) async {
+  @override
+  ConsumerState<_ContinueSection> createState() => _ContinueSectionState();
+}
+
+class _ContinueSectionState extends ConsumerState<_ContinueSection> {
+  /// Art arda dokunuş iki kez sayfa açmasın.
+  bool _opening = false;
+
+  /// Sıradaki konuyu açar; geri dönülünce yol haritası o konuda durur.
+  Future<void> _continue() async {
+    if (_opening) return;
+    _opening = true;
     final messenger = ScaffoldMessenger.of(context);
-    // Dashboard alan numarasını vermez; seçili alan profilden okunur.
-    final int? areaId;
     try {
-      areaId =
+      // Dashboard alan ve konu numarasını vermez.
+      final areaId =
           (await ref.read(preferencesRepositoryProvider).load()).activeAreaId;
+      final next = areaId == null
+          ? null
+          : (await ref.read(roadmapRepositoryProvider).roadmap(areaId))
+                .nextTopic;
+      if (!mounted) return;
+      if (areaId == null) {
+        context.go('/explore');
+        return;
+      }
+      final router = GoRouter.of(context);
+      router.push('/roadmap/$areaId?scroll=next');
+      if (next != null) router.push('/roadmap/$areaId/topic/${next.id}');
     } on ApiException catch (error) {
       messenger.showSnackBar(SnackBar(content: Text(error.message)));
-      return;
-    }
-    if (!context.mounted) return;
-    if (areaId == null) {
-      context.go('/explore');
-    } else {
-      context.push('/roadmap/$areaId?scroll=next');
+    } finally {
+      _opening = false;
     }
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return AsyncSection<Dashboard>(
       value: ref.watch(dashboardProvider),
       onRetry: () => ref.invalidate(dashboardProvider),
       loading: const Skeleton(height: 180, radius: AppRadius.hero),
       builder: (data) => data.areaName == null
           ? ChooseRoadmapCard(onChoose: () => context.go('/explore'))
-          : ContinueLearningCard(
-              dashboard: data,
-              onContinue: () => _continue(context, ref),
-            ),
+          : ContinueLearningCard(dashboard: data, onContinue: _continue),
     );
   }
 }

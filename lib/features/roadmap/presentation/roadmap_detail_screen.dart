@@ -36,9 +36,13 @@ class _RoadmapDetailScreenState extends ConsumerState<RoadmapDetailScreen> {
   late bool _pendingScroll = widget.scrollToNext;
 
   void _scrollOnce() {
-    if (!_pendingScroll) return;
-    _pendingScroll = false;
+    // Üstünde konu sayfası varken çizilmez; öne gelince yeniden denenir.
+    // (`ModalRoute.of` bu değişimde ekranı yeniden kurar.)
+    if (!_pendingScroll || ModalRoute.of(context)?.isCurrent == false) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_pendingScroll) return;
+      if (ModalRoute.of(context)?.isCurrent == false) return;
+      _pendingScroll = false;
       final target = _nextKey.currentContext;
       if (target == null) return;
       Scrollable.ensureVisible(

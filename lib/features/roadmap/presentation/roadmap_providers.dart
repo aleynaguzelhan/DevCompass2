@@ -5,6 +5,7 @@ import '../../home/presentation/home_providers.dart';
 import '../../profile/presentation/preferences_provider.dart';
 import '../data/roadmap_models.dart';
 import '../data/roadmap_repository.dart';
+import '../data/topic_cycle.dart';
 
 final roadmapProvider = FutureProvider.autoDispose.family<Roadmap, int>((
   ref,
@@ -15,6 +16,25 @@ final roadmapProvider = FutureProvider.autoDispose.family<Roadmap, int>((
   );
   return ref.watch(roadmapRepositoryProvider).roadmap(areaId);
 });
+
+final topicCycleProvider = FutureProvider.autoDispose.family<TopicCycle, int>((
+  ref,
+  topicId,
+) {
+  ref.watch(
+    authControllerProvider.select((s) => s is SignedIn ? s.user.id : null),
+  );
+  return ref.watch(roadmapRepositoryProvider).learningCycle(topicId);
+});
+
+/// Bir konunun durumu değişince ilerleme gösteren her şey yenilenir. İlerleme
+/// konu adına bağlı olduğundan bütün yol haritaları etkilenebilir.
+void invalidateProgress(ProviderContainer container) {
+  container.invalidate(roadmapProvider);
+  container.invalidate(topicCycleProvider);
+  container.invalidate(myRoadmapsProvider);
+  container.invalidate(dashboardProvider);
+}
 
 /// Seçili yol haritası ve ilerleme olan diğerleri.
 class MyRoadmaps {
