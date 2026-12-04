@@ -110,6 +110,35 @@ konu ve "ve X konu daha"; altta tam genişlik "Bu Yolu Seç" / "Seçili Yol ✓"
 Seçim, alttan açılan sayfada seviye, hedef ve haftalık süre sorularak kaydedilir.
 Yol haritası yoksa Ana Sayfa'da dolu mavi "Bir yol haritası seç" kartı gösterilir.
 
+### Yol Haritalarım yerleşimi
+
+Kaynak: "Kurslarım" ekranının **yazılı tarifi**; görselin kendisi paylaşılmadığı için
+ölçüler diğer ekranlardaki değerlerden alındı. Görseldeki "kurs" kavramının karşılığı
+yol haritasıdır.
+
+1. Başlık "Yol Haritalarım" (22 / 500).
+2. Üç eşit sekme: Tümü / Devam Eden / Tamamlanan, parantez içinde sayı. Aktif sekme
+   mavi ve alt çizgili; dar ekranda yazı küçülür.
+3. Dikey kart listesi (`RoadmapCard`, aralık 12):
+
+| Kart öğesi | Kural |
+|---|---|
+| Sol | `IconTile` (alan ikonu ve tonu) |
+| Üst satır | Seviye rozeti; tamamlandıysa yanında yeşil, onay ikonlu "Tamamlandı" |
+| Başlık | Yol haritası adı (16 / 500) |
+| İlerleme | "%X Tamamlandı" (12 / 500), altında `ProgressBar` |
+| Alt satır | "X / Y konu" (13 / 400) |
+
+Eğitmen, puan ve saat bilgisi yoktur. Yol haritası yoksa "Henüz bir yol haritası
+seçmedin" ve "Keşfet'e Git" butonu gösterilir.
+
+### Yol haritası detayı
+
+- Özet kartı: ad, "%X Tamamlandı", ilerleme çubuğu, "X / Y konu", "PDF indir".
+- Zaman çizelgesi: solda durum işareti ve dikey çizgi. Tamamlanan yeşil `check_circle`;
+  sıradaki (ilk tamamlanmamış) mavi `radio_button_checked` ve açık mavi kart; diğerleri
+  gri `circle_outlined`. Seviye değiştikçe grup başlığı.
+
 ## 6. Alt menü
 
 - Beyaz zemin, üstte ince ayraç, yükseklik 56, tam genişlik, beş eşit parça.
@@ -120,7 +149,7 @@ Yol haritası yoksa Ana Sayfa'da dolu mavi "Bir yol haritası seç" kartı göst
 |---|---|---|
 | 1 | Ana Sayfa | `home` |
 | 2 | Keşfet | `search` |
-| 3 | Kurslarım | `bar_chart` |
+| 3 | Yol Haritalarım | `bar_chart` |
 | 4 | AI Koçu | `chat` |
 | 5 | Daha Fazla | `more_horiz` |
 
