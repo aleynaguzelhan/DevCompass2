@@ -296,6 +296,23 @@ Konu detayındaki "Örnek Proje" ve "Bu alandan mülakat soruları" başlıklar�
   Kullanıcı çıkış yapınca silinir (oturum süresi dolunca silinmez); Ayarlar'da "AI sohbet
   geçmişini temizle" vardır.
 
+### Ekranlardaki AI düğmeleri
+
+Yanıt alttan açılan sayfada (en fazla ekranın %85'i) gösterilir: Markdown yanıt, hata
+kartı, gerekiyorsa "Devamını iste", altta "Sohbette devam et" (AI Koçu sekmesinde yeni
+sohbet).
+
+| Ekran | Düğme |
+|---|---|
+| Konu detayı | "AI Koçu" kartı: Basitçe anlat, Somut bir görev ver, Beni 3 soruyla test et, Gerçek hayattan örnek ver |
+| Konu "Örnek Proje", Projelerim detayı | AI ile planla → "Adımları projeye ekle" (proje Projelerim'deyse) |
+| Mülakat | Cevap kaydedilince "AI cevabımı değerlendirsin" |
+| Algoritma konusu / alıştırma | AI ile adım adım açıkla / İpucu al |
+| Daha Fazla → Prompt Atölyesi | Prompt yaz, "Değerlendir"; yanıt sayfanın altında |
+
+"Devamını iste" tahmine dayanır (backend yarıda kesildiğini bildirmez): kapanmamış kod
+bloğu ya da 1500 karakterden uzun yanıtın noktalamasız bitmesi.
+
 ## 6. Alt menü
 
 - Beyaz zemin, üstte ince ayraç, yükseklik 56, tam genişlik, beş eşit parça.

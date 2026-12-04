@@ -7,6 +7,7 @@ import 'package:codeatlas_mobile/features/ai/data/prompt_builder.dart';
 class FakeAiCoachRepository implements AiCoachRepository {
   final requests = <CoachRequest>[];
   final plans = <StudyPlanRequest>[];
+  final reviews = <PromptReviewRequest>[];
 
   /// `null` değilse istek bu hatayı verir.
   Object? failure;
@@ -23,6 +24,12 @@ class FakeAiCoachRepository implements AiCoachRepository {
   @override
   Future<String> ask(CoachRequest request) {
     requests.add(request);
+    return _reply();
+  }
+
+  @override
+  Future<String> reviewPrompt(PromptReviewRequest request) {
+    reviews.add(request);
     return _reply();
   }
 

@@ -34,6 +34,97 @@ const maxHistoryItemLength = 600;
 const fallbackArea = 'Genel yazılım';
 const fallbackLevel = 'Başlangıç';
 
+/// `/api/ai/prompt-review` sınırı.
+const maxPromptLength = 3000;
+
+/// Ekran bağlamı (konu, proje, soru...) ve yarım yanıtın sonu için sınırlar.
+const maxFocusLength = 1800;
+const maxFocusFieldLength = 600;
+const maxUnfinishedTail = 1000;
+
+const continueInstruction =
+    'Yanıtın yarıda kaldı. Aşağıdaki son kısımdan itibaren devam et; baştan '
+    'başlama ve tekrar etme.';
+
+/// Ekranlardaki hazır AI düğmeleri. Modele giden soru [instruction]'dır.
+enum AiTask {
+  explainTopic(
+    'Basitçe anlat',
+    'Bu konuyu basit, günlük dille ve bir benzetmeyle anlat. Sonunda '
+        'anladığımı yoklayan tek bir soru sor.',
+  ),
+  topicExercise(
+    'Somut bir görev ver',
+    'Bu konu için küçük ve somut bir pratik görev ver: amaç, adımlar ve '
+        'başarı ölçütü. Çözümü yazma.',
+  ),
+  topicQuiz(
+    'Beni 3 soruyla test et',
+    'Bu konudan beni 3 soruyla test et. Cevapları yazma; ben cevaplayınca '
+        'değerlendir.',
+  ),
+  topicExample(
+    'Gerçek hayattan örnek ver',
+    'Bu konunun gerçek hayatta nerede kullanıldığını somut bir örnekle anlat.',
+  ),
+  planProject(
+    'AI ile planla',
+    'Bu projeyi seviyeme uygun, sırayla yapılacak 4-8 adıma böl. Her adımı '
+        'tek satırda "1. Kısa başlık: açıklama" biçiminde numaralı listeyle '
+        'yaz. Kod yazma. Projede zaten bulunan adımları tekrarlama.',
+  ),
+  reviewAnswer(
+    'AI cevabımı değerlendirsin',
+    'Mülakat sorusuna verdiğim cevabı değerlendir. Üç başlık kullan: '
+        '"Güçlü yanlar", "Eksikler", "Geliştirme önerisi". İdeal veya örnek '
+        'cevabı yazma; eksikler için ipucu ver ve yeniden denememi iste.',
+  ),
+  explainAlgorithm(
+    'AI ile adım adım açıkla',
+    'Bu algoritmayı küçük bir örnek girdi üzerinde adım adım açıkla.',
+  ),
+  exerciseHint(
+    'İpucu al',
+    'Bu alıştırma için yalnızca bir sonraki adıma götüren küçük bir ipucu '
+        'ver. Çözümü, tam algoritmayı veya kodu ASLA yazma.',
+  );
+
+  const AiTask(this.label, this.instruction);
+
+  final String label;
+  final String instruction;
+}
+
+/// Sorunun hangi içerikle ilgili olduğu.
+class AiFocus {
+  const AiFocus({
+    required this.heading,
+    required this.subject,
+    this.fields = const [],
+    this.area,
+  });
+
+  /// "Konu", "Proje" gibi bölüm başlığı.
+  final String heading;
+
+  /// Konu/proje/soru adı; sohbete aktarırken de kullanılır.
+  final String subject;
+
+  /// Etiket ve değer çiftleri; boş değerler atlanır.
+  final List<(String, String?)> fields;
+
+  /// İçeriğin alanı biliniyorsa profildeki alanın yerine geçer.
+  final String? area;
+
+  String get block => [
+    '[$heading]',
+    '- Ad: ${clip(subject.trim(), maxFocusFieldLength)}',
+    for (final (label, value) in fields)
+      if (value != null && value.trim().isNotEmpty)
+        '- $label: ${clip(value.trim(), maxFocusFieldLength)}',
+  ].join('\n');
+}
+
 const teachingRules = [
   'Her zaman Türkçe cevap ver.',
   'Ödevi veya alıştırmayı öğrencinin yerine tamamen çözme: önce ipucu ver ve '
@@ -183,28 +274,61 @@ String _historyBlock(List<ChatMessage> history, int budget) {
   return lines.isEmpty ? '' : [header, ...lines.reversed].join('\n');
 }
 
-/// Sohbet isteği: kurallar + bağlam + son mesajlar + yeni soru.
+/// Yarım kalan yanıtın son kısmı; devam isteğinde eklenir.
+String _unfinishedBlock(String answer) {
+  var text = answer.trim();
+  if (text.length > maxUnfinishedTail) {
+    var start = text.length - maxUnfinishedTail;
+    final first = text.codeUnitAt(start);
+    if (first >= 0xDC00 && first <= 0xDFFF) start++;
+    text = '…${text.substring(start)}';
+  }
+  return '[Yarım kalan yanıtın sonu]\n$text';
+}
+
+/// Her sohbet ve düğme isteği buradan geçer: kurallar + bağlam + (varsa) ekran
+/// bağlamı, son mesajlar, yarım yanıt + yeni soru.
 /// [history] yeni sorudan önceki mesajlardır.
 CoachRequest buildCoachRequest({
   required String question,
   required CoachContext context,
   List<ChatMessage> history = const [],
+  AiFocus? focus,
+  String? unfinished,
 }) {
   final rules = [
     '[Kurallar]',
     for (final r in teachingRules) '- $r',
   ].join('\n');
   final ask = '[Yeni soru]\n${clip(question.trim(), maxInputLength)}';
-  final head = '$rules\n\n${_contextBlock(context)}';
+  final tail = unfinished == null ? '' : _unfinishedBlock(unfinished);
+  var head = '$rules\n\n${_contextBlock(context)}';
+  if (focus != null) {
+    // Soru ve yarım yanıt için yer ayrıldıktan sonra kalan kadar eklenir.
+    final left = maxQuestionLength - head.length - ask.length - tail.length - 8;
+    final block = clip(
+      focus.block,
+      left < maxFocusLength ? left : maxFocusLength,
+    );
+    if (block.isNotEmpty) head = '$head\n\n$block';
+  }
   // Geçmişe, zorunlu bölümlerden artan yer verilir (iki boş satır dahil).
-  final room = maxQuestionLength - head.length - ask.length - 4;
+  final room = maxQuestionLength - head.length - ask.length - tail.length - 6;
   final past = _historyBlock(
     history,
     room < maxHistoryLength ? room : maxHistoryLength,
   );
   return CoachRequest(
-    question: [head, if (past.isNotEmpty) past, ask].join('\n\n'),
-    area: clip(_orDefault(context.area, fallbackArea), maxAreaLength),
+    question: [
+      head,
+      if (past.isNotEmpty) past,
+      if (tail.isNotEmpty) tail,
+      ask,
+    ].join('\n\n'),
+    area: clip(
+      _orDefault(focus?.area ?? context.area, fallbackArea),
+      maxAreaLength,
+    ),
     level: clip(_orDefault(context.level, fallbackLevel), maxLevelLength),
   );
 }
@@ -226,4 +350,79 @@ StudyPlanRequest? buildStudyPlanRequest(CoachContext context) {
         clip(topic, maxTopicLength),
     ],
   );
+}
+
+/// Konu, proje, soru gibi ekran düğmelerinin isteği. [unfinished] verilirse
+/// aynı bağlamla yarım yanıtın devamı istenir.
+CoachRequest buildTaskRequest({
+  required AiTask task,
+  required AiFocus focus,
+  required CoachContext context,
+  String? unfinished,
+}) => buildCoachRequest(
+  question: unfinished == null ? task.instruction : continueInstruction,
+  context: context,
+  focus: focus,
+  unfinished: unfinished,
+);
+
+/// `POST /api/ai/prompt-review` gövdesi.
+class PromptReviewRequest {
+  const PromptReviewRequest({
+    required this.prompt,
+    required this.area,
+    required this.level,
+  });
+
+  final String prompt;
+  final String area;
+  final String level;
+
+  Map<String, Object> toJson() => {
+    'prompt': prompt,
+    'alan': area,
+    'seviye': level,
+  };
+}
+
+/// Kurallar ve bağlam metni `prompt` alanına EKLENMEZ: model onları da
+/// kullanıcının prompt'u sanıp değerlendirirdi. Yalnızca alan ve seviye gider.
+PromptReviewRequest buildPromptReviewRequest(
+  String prompt,
+  CoachContext context,
+) => PromptReviewRequest(
+  prompt: clip(prompt.trim(), maxPromptLength),
+  area: clip(_orDefault(context.area, fallbackArea), maxAreaLength),
+  level: clip(_orDefault(context.level, fallbackLevel), maxLevelLength),
+);
+
+/// Backend yanıtın neden bittiğini bildirmez (`max_tokens: 1200`), bu yüzden
+/// tahmin edilir: kapanmamış kod bloğu, ya da uzun yanıtın cümle sonu olmadan
+/// bitmesi.
+bool looksTruncated(String answer) {
+  final text = answer.trimRight();
+  if ('```'.allMatches(text).length.isOdd) return true;
+  if (text.length < truncationCheckLength) return false;
+  return !RegExp(r'''[.!?…:)\]`"'»*|]$''').hasMatch(text);
+}
+
+const truncationCheckLength = 1500;
+
+/// Plandaki en üst düzey numaralı satırların kısa başlıkları.
+List<String> planSteps(String answer) {
+  final steps = <String>[];
+  var inCode = false;
+  final item = RegExp(r'^(?:#{1,6}\s*)?(?:\*\*)?\d{1,2}[.)]\s+(.*)$');
+  for (final line in answer.split('\n')) {
+    if (line.startsWith('```')) inCode = !inCode;
+    final match = inCode ? null : item.firstMatch(line.trimRight());
+    if (match == null) continue;
+    var title = match[1]!.replaceAll(RegExp(r'\*\*|__|`'), '');
+    // "Başlık: açıklama" ya da "Başlık - açıklama" ise yalnızca başlık.
+    title = title.split(RegExp(r':\s|\s[–—-]\s')).first;
+    title = title.replaceAll(RegExp(r'[\s.:]+$'), '').trim();
+    if (title.isNotEmpty) steps.add(clip(title, 180));
+    if (steps.length == 12) break;
+  }
+  return steps;
 }

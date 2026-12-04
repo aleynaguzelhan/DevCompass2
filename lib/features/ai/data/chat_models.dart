@@ -4,12 +4,14 @@ class ChatMessage {
     required this.text,
     required this.fromUser,
     this.studyPlan = false,
+    this.continuation = false,
   });
 
   factory ChatMessage.fromJson(Map<String, dynamic> json) => ChatMessage(
     text: json['text'] as String,
     fromUser: json['fromUser'] == true,
     studyPlan: json['studyPlan'] == true,
+    continuation: json['continuation'] == true,
   );
 
   final String text;
@@ -18,10 +20,14 @@ class ChatMessage {
   /// Kullanıcı mesajı çalışma planı isteğiyse tekrar denemede aynı uç kullanılır.
   final bool studyPlan;
 
+  /// "Devamını iste": önceki yanıtın sonu bağlama eklenir.
+  final bool continuation;
+
   Map<String, Object> toJson() => {
     'text': text,
     'fromUser': fromUser,
     if (studyPlan) 'studyPlan': true,
+    if (continuation) 'continuation': true,
   };
 }
 

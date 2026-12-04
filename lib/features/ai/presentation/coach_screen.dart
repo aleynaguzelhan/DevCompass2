@@ -4,12 +4,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_theme.dart';
-import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/content_frame.dart';
 import '../../../core/widgets/icon_tile.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../data/chat_models.dart';
 import '../data/prompt_builder.dart';
+import 'ai_error_card.dart';
 import 'chat_controller.dart';
 import 'markdown_view.dart';
 
@@ -87,7 +87,25 @@ class _CoachScreenState extends ConsumerState<CoachScreen> {
                       tail: [
                         if (pending) const _Typing(),
                         if (error != null)
-                          _ErrorCard(error, onRetry: controller.retry),
+                          AiErrorCard(
+                            kind: error.kind,
+                            message: error.message,
+                            onRetry: controller.retry,
+                          ),
+                        if (!pending &&
+                            error == null &&
+                            !conversation.messages.last.fromUser &&
+                            looksTruncated(conversation.messages.last.text))
+                          Align(
+                            alignment: Alignment.centerLeft,
+                            child: TextButton.icon(
+                              onPressed: state.busy
+                                  ? null
+                                  : controller.continueAnswer,
+                              icon: const Icon(Icons.more_horiz),
+                              label: const Text(continueLabel),
+                            ),
+                          ),
                         // Yanıtı hiç gelmemiş soru (uygulama kapanmış olabilir).
                         if (!pending &&
                             error == null &&
@@ -238,62 +256,6 @@ class _Typing extends StatelessWidget {
       child: Text('Koç yazıyor…', style: Theme.of(context).textTheme.bodySmall),
     ),
   );
-}
-
-class _ErrorCard extends ConsumerWidget {
-  const _ErrorCard(this.error, {required this.onRetry});
-
-  final CoachError error;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final text = Theme.of(context).textTheme;
-    final (title, message) = switch (error.kind) {
-      CoachErrorKind.notConfigured => (
-        'AI koçu henüz yapılandırılmadı',
-        'Sunucuda yapay zekâ anahtarı ve modeli tanımlanınca koç yanıt '
-            'verebilir.',
-      ),
-      CoachErrorKind.missingPreferences => ('Eksik bilgi', error.message),
-      CoachErrorKind.failed => ('Yanıt alınamadı', error.message),
-    };
-    return AppCard(
-      child: SizedBox(
-        width: double.infinity,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(title, style: text.titleSmall),
-            const SizedBox(height: AppSpacing.xs),
-            Text(message),
-            const SizedBox(height: AppSpacing.sm),
-            Wrap(
-              spacing: AppSpacing.sm,
-              children: [
-                if (error.kind == CoachErrorKind.missingPreferences)
-                  // Alan seçimi de hedef ve haftalık süreyi sorar.
-                  TextButton(
-                    onPressed: () => context.go('/explore'),
-                    child: const Text('Yol haritası seç'),
-                  ),
-                if (error.kind == CoachErrorKind.missingPreferences)
-                  TextButton(
-                    onPressed: () => context.push('/preferences'),
-                    child: const Text('Tercihleri Düzenle'),
-                  ),
-                TextButton.icon(
-                  onPressed: onRetry,
-                  icon: const Icon(Icons.refresh),
-                  label: const Text('Tekrar dene'),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 }
 
 /// Yazı alanı. Enter gönderir, Shift+Enter yeni satır açar.

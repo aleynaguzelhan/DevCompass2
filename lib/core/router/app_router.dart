@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/ai/presentation/chat_history_screen.dart';
 import '../../features/ai/presentation/coach_screen.dart';
+import '../../features/ai/presentation/prompt_workshop_screen.dart';
 import '../../features/algorithms/presentation/algorithm_topic_screen.dart';
 import '../../features/algorithms/presentation/algorithms_screen.dart';
 import '../../features/auth/presentation/auth_controller.dart';
@@ -116,8 +117,14 @@ final routerProvider = Provider<GoRouter>((ref) {
         ],
       ),
       GoRoute(
+        path: '/prompt-workshop',
+        builder: (_, _) => const PromptWorkshopScreen(),
+      ),
+      GoRoute(
         path: '/glossary',
-        builder: (_, _) => const GlossaryScreen(),
+        builder: (_, state) => GlossaryScreen(
+          initialCategory: state.uri.queryParameters['kategori'],
+        ),
         routes: [
           GoRoute(
             path: ':termId',

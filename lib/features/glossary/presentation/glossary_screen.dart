@@ -14,7 +14,10 @@ import '../../explore/presentation/search_filter.dart';
 import 'turkish_order.dart';
 
 class GlossaryScreen extends ConsumerStatefulWidget {
-  const GlossaryScreen({super.key});
+  const GlossaryScreen({super.key, this.initialCategory});
+
+  /// Başka ekrandan gelindiyse seçili açılan kategori.
+  final String? initialCategory;
 
   @override
   ConsumerState<GlossaryScreen> createState() => _GlossaryScreenState();
@@ -23,7 +26,7 @@ class GlossaryScreen extends ConsumerStatefulWidget {
 class _GlossaryScreenState extends ConsumerState<GlossaryScreen> {
   final _search = TextEditingController();
   String _query = '';
-  String? _category;
+  late String? _category = widget.initialCategory;
   String? _level;
 
   @override

@@ -17,6 +17,9 @@ class AiCoachRepository {
   Future<String> studyPlan(StudyPlanRequest request) =>
       _answer('/api/ai/study-plan', request.toJson());
 
+  Future<String> reviewPrompt(PromptReviewRequest request) =>
+      _answer('/api/ai/prompt-review', request.toJson());
+
   Future<String> _answer(String path, Object body) async {
     final data = await unwrapData(_dio.post(path, data: body));
     final answer = data['yanit'];

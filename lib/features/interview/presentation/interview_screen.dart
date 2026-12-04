@@ -10,6 +10,8 @@ import '../../../core/widgets/level_badge.dart';
 import '../../../core/widgets/page_scaffold.dart';
 import '../../../core/widgets/pill_badge.dart';
 import '../../../core/widgets/skeleton.dart';
+import '../../ai/data/prompt_builder.dart';
+import '../../ai/presentation/ai_answer.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../../roadmap/data/resource_filter.dart';
 import '../data/interview_repository.dart';
@@ -154,7 +156,10 @@ class _QuestionCard extends ConsumerStatefulWidget {
 
 class _QuestionCardState extends ConsumerState<_QuestionCard> {
   late final _answer = TextEditingController(text: widget.answer);
-  late bool _answered = widget.answer != null;
+
+  /// Kaydedilmiş son cevap; AI yalnızca bunu değerlendirir.
+  late String? _saved = widget.answer;
+  bool get _answered => _saved != null;
   bool _open = false;
   bool _showSample = false;
   bool _saving = false;
@@ -181,7 +186,7 @@ class _QuestionCardState extends ConsumerState<_QuestionCard> {
           .read(interviewRepositoryProvider)
           .submit(widget.question.id, answer);
       if (!mounted) return;
-      setState(() => _answered = true);
+      setState(() => _saved = answer);
       ref.invalidate(interviewAnswersProvider);
       _notify('Cevabın kaydedildi.');
     } on ApiException catch (error) {
@@ -189,6 +194,26 @@ class _QuestionCardState extends ConsumerState<_QuestionCard> {
     } finally {
       if (mounted) setState(() => _saving = false);
     }
+  }
+
+  /// Örnek cevap bilerek gönderilmez.
+  void _review() {
+    final question = widget.question;
+    showAiTask(
+      context,
+      ref,
+      task: AiTask.reviewAnswer,
+      focus: AiFocus(
+        heading: 'Mülakat sorusu',
+        subject: question.question,
+        fields: [
+          ('Soru alanı', question.area),
+          ('Soru seviyesi', question.level),
+          ('Cevapta beklenen', question.expectation),
+          ('Cevabım', _saved),
+        ],
+      ),
+    );
   }
 
   @override
@@ -254,6 +279,15 @@ class _QuestionCardState extends ConsumerState<_QuestionCard> {
               onPressed: _saving ? null : _save,
               child: Text(_saving ? 'Kaydediliyor...' : 'Cevabı Kaydet'),
             ),
+            if (_answered)
+              Padding(
+                padding: const EdgeInsets.only(top: AppSpacing.sm),
+                child: OutlinedButton.icon(
+                  onPressed: _saving ? null : _review,
+                  icon: const Icon(Icons.auto_awesome),
+                  label: Text(AiTask.reviewAnswer.label),
+                ),
+              ),
             if (question.sampleAnswer != null) ...[
               Align(
                 alignment: Alignment.centerLeft,

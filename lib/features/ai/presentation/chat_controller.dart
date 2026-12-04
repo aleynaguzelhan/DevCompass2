@@ -2,16 +2,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/network/api_exception.dart';
 import '../../auth/presentation/auth_controller.dart';
-import '../../home/data/home_models.dart';
-import '../../home/data/home_repository.dart';
 import '../../onboarding/data/onboarding_repository.dart';
-import '../../profile/data/preferences_repository.dart';
 import '../data/ai_coach_repository.dart';
+import '../data/ai_context.dart';
 import '../data/chat_models.dart';
 import '../data/chat_store.dart';
 import '../data/prompt_builder.dart';
 
 const studyPlanSuggestion = 'Haftalık çalışma planı yap';
+const continueLabel = 'Devamını iste';
 
 const coachSuggestions = [
   'Sıradaki konumu basitçe anlat',
@@ -21,6 +20,19 @@ const coachSuggestions = [
   studyPlanSuggestion,
   'Mülakata hazırlan',
 ];
+
+/// Hatanın ekranda nasıl gösterileceği.
+(CoachErrorKind, String) describeFailure(Object error) {
+  if (error is ApiException) {
+    return (
+      isNotConfigured(error)
+          ? CoachErrorKind.notConfigured
+          : CoachErrorKind.failed,
+      error.message,
+    );
+  }
+  return (CoachErrorKind.failed, 'Yanıt alınamadı.');
+}
 
 enum CoachErrorKind {
   /// Sunucuda AI anahtarı/modeli tanımlı değil.
@@ -155,6 +167,44 @@ class ChatController extends Notifier<ChatState> {
     return true;
   }
 
+  /// Yarım görünen son yanıtın devamını ister.
+  void continueAnswer() {
+    final conversation = state.current;
+    final userId = _userId;
+    if (state.busy || userId == null || conversation == null) return;
+    if (conversation.messages.lastOrNull?.fromUser != false) return;
+    final next = conversation.add(
+      const ChatMessage(
+        text: continueLabel,
+        fromUser: true,
+        continuation: true,
+      ),
+      DateTime.now(),
+    );
+    _store.save(userId, _putFirst(next));
+    _request(userId, next);
+  }
+
+  /// Başka ekranda alınan yanıtı yeni sohbet olarak açar.
+  Future<void> startFrom(String question, List<String> answers) async {
+    final userId = _userId;
+    if (userId == null) return;
+    final now = DateTime.now();
+    final list = _putFirst(
+      Conversation(
+        id: '${now.microsecondsSinceEpoch}-${_sequence++}',
+        title: clip(question.replaceAll('\n', ' '), 48),
+        updatedAt: now,
+        messages: [
+          ChatMessage(text: question, fromUser: true),
+          for (final answer in answers)
+            ChatMessage(text: answer, fromUser: false),
+        ],
+      ),
+    );
+    await _store.save(userId, list);
+  }
+
   /// Yanıtsız kalan son soruyu yeniden gönderir.
   void retry() {
     final conversation = state.current;
@@ -187,17 +237,15 @@ class ChatController extends Notifier<ChatState> {
     );
     _set(currentId: state.currentId, pendingId: id, error: null);
 
+    // Devam isteğinde yarım kalan yanıt, sorudan hemen önceki mesajdır.
+    final unfinished = question.continuation && history.isNotEmpty
+        ? history.last.text
+        : null;
+
     String? answer;
     CoachError? error;
     try {
-      // Bağlam her istekte tazelenir; ikisinden biri alınamazsa istek gitmez.
-      final results = await Future.wait<Object>([
-        ref.read(preferencesRepositoryProvider).load(),
-        ref.read(homeRepositoryProvider).dashboard(),
-      ]);
-      final preferences = results[0] as UserPreferences;
-      final dashboard = results[1] as Dashboard;
-      final context = CoachContext.from(preferences, dashboard);
+      final context = await ref.read(coachContextLoaderProvider)();
       final repository = ref.read(aiCoachRepositoryProvider);
       if (question.studyPlan) {
         final request = buildStudyPlanRequest(context);
@@ -213,9 +261,10 @@ class ChatController extends Notifier<ChatState> {
       } else {
         answer = await repository.ask(
           buildCoachRequest(
-            question: question.text,
+            question: unfinished == null ? question.text : continueInstruction,
             context: context,
             history: history,
+            unfinished: unfinished,
           ),
         );
       }
@@ -249,17 +298,9 @@ class ChatController extends Notifier<ChatState> {
     await _store.save(userId, list);
   }
 
-  CoachError _failure(String id, Object? error) {
-    if (error is ApiException) {
-      return CoachError(
-        id,
-        isNotConfigured(error)
-            ? CoachErrorKind.notConfigured
-            : CoachErrorKind.failed,
-        error.message,
-      );
-    }
-    return CoachError(id, CoachErrorKind.failed, 'Yanıt alınamadı.');
+  CoachError _failure(String id, Object error) {
+    final (kind, message) = describeFailure(error);
+    return CoachError(id, kind, message);
   }
 }
 
