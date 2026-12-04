@@ -13,12 +13,18 @@ void main() {
       ('Algoritmalar', 'Algoritmalar ve Veri Yapıları'),
       ('Sözlük', 'Yazılım Sözlüğü'),
       ('Kaynaklar', 'Eğitim Kaynakları'),
+      ('Projeler', 'Proje Önerileri'),
+      ('Mülakat', 'Mülakat Soruları'),
     ]) {
       await tapAndSettle(tester, find.text(menu));
       expect(find.text(title), findsOneWidget, reason: menu);
       await tapAndSettle(tester, find.byTooltip('Geri'));
       expect(find.text('Daha Fazla'), findsOneWidget);
     }
+    // Menü kartı ve sayfa başlığı aynı metin.
+    await tapAndSettle(tester, find.text('Git ve GitHub'));
+    expect(find.text('1 / 2 ders'), findsOneWidget);
+    await tapAndSettle(tester, find.byTooltip('Geri'));
     expect(find.text('Profil'), findsOneWidget);
   });
 

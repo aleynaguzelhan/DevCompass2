@@ -4,9 +4,12 @@ import 'package:codeatlas_mobile/core/network/link_opener.dart';
 import 'package:codeatlas_mobile/core/network/token_storage.dart';
 import 'package:codeatlas_mobile/features/algorithms/data/algorithm_repository.dart';
 import 'package:codeatlas_mobile/features/explore/data/terms_repository.dart';
+import 'package:codeatlas_mobile/features/git/data/git_repository.dart';
 import 'package:codeatlas_mobile/features/home/data/home_repository.dart';
+import 'package:codeatlas_mobile/features/interview/data/interview_repository.dart';
 import 'package:codeatlas_mobile/features/onboarding/data/onboarding_repository.dart';
 import 'package:codeatlas_mobile/features/profile/data/preferences_repository.dart';
+import 'package:codeatlas_mobile/features/projects/data/project_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -16,6 +19,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'fake_algorithm_repository.dart';
 import 'fake_explore_repositories.dart';
 import 'fake_home_repository.dart';
+import 'fake_step7_repositories.dart';
 import 'fakes.dart';
 
 /// Oturumu açık gerçek uygulama; yalnızca veri kaynakları sahtedir.
@@ -24,6 +28,9 @@ class LearningApp {
   final terms = FakeTermsRepository();
   final home = FakeHomeRepository();
   final preferences = FakePreferencesRepository();
+  final projects = FakeProjectRepository();
+  final interview = FakeInterviewRepository();
+  final git = FakeGitLessonRepository();
   final openedLinks = <String>[];
   bool linkOpens = true;
 
@@ -51,6 +58,9 @@ class LearningApp {
           algorithmRepositoryProvider.overrideWithValue(algorithms),
           termsRepositoryProvider.overrideWithValue(terms),
           preferencesRepositoryProvider.overrideWithValue(preferences),
+          projectRepositoryProvider.overrideWithValue(projects),
+          interviewRepositoryProvider.overrideWithValue(interview),
+          gitLessonRepositoryProvider.overrideWithValue(git),
           linkOpenerProvider.overrideWithValue((url) async {
             openedLinks.add(url);
             return linkOpens;

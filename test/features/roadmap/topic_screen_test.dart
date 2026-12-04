@@ -64,6 +64,12 @@ Future<void> pump(
     routes: [
       GoRoute(path: '/probe', builder: (_, _) => const _Probe()),
       GoRoute(path: '/roadmaps', builder: (_, _) => const Text('LISTEM')),
+      GoRoute(path: '/projects', builder: (_, _) => const Text('PROJELER')),
+      GoRoute(
+        path: '/interview',
+        builder: (_, state) =>
+            Text('MULAKAT ${state.uri.queryParameters['yol']}'),
+      ),
       GoRoute(
         path: '/roadmap/:id/topic/:topicId',
         builder: (_, state) => TopicScreen(
@@ -295,6 +301,23 @@ void main() {
     for (final overlay in [find.byType(SnackBar), find.text('Tamamlandı ✓')]) {
       expect(next.bottom, lessThan(tester.getRect(overlay).top));
     }
+  });
+
+  testWidgets('Tümünü Gör proje ve mülakat ekranlarını açar', (tester) async {
+    await pump(tester);
+    final links = find.text('Tümünü Gör');
+    expect(links, findsNWidgets(2));
+    final router = GoRouter.of(tester.element(find.byType(TopicScreen)));
+
+    await tester.tap(links.first);
+    await tester.pumpAndSettle();
+    expect(find.text('PROJELER'), findsOneWidget);
+    router.pop();
+    await tester.pumpAndSettle();
+
+    await tester.tap(links.last);
+    await tester.pumpAndSettle();
+    expect(find.text('MULAKAT Backend Geliştirme'), findsOneWidget);
   });
 
   testWidgets('dar ekranda taşma olmaz', (tester) async {

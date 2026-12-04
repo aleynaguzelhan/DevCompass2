@@ -201,11 +201,14 @@ void main() {
     );
     await tester.tap(find.byKey(const ValueKey('tab-4')));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Çıkış Yap'), 200);
     await tester.tap(find.text('Profil'));
     await tester.pumpAndSettle();
     expect(find.text('ada@example.com'), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('tab-4')));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Çıkış Yap'), 200);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Çıkış Yap'));
     await tester.pumpAndSettle();
