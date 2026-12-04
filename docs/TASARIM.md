@@ -199,9 +199,13 @@ tarayıcıda açılır (yalnızca http/https).
   Ekle" ve Amaç, Sınıf tasarımı, Geliştirme adımları, Test senaryoları. Backend'de
   "kazanılacak beceriler" ve "ön bilgiler" alanı yoktur. Eklenmiş olup olmadığı ada göre
   anlaşılır (öneri ile proje arasında bağ yok).
-- Projelerim: Tümü / Devam Eden / Tamamlanan; "Planlanıyor" yalnızca Tümü'ndedir. Kartta
-  durum rozeti, ad, adım varsa çubuk ve "X / Y adım".
-- Proje detayı: durum çipleri, adımlar (ekle, işaretle; silme/düzenleme ucu yok), notlar
+- Projelerim: üstte "Yeni Proje" butonu; Tümü / Planlanan / Devam Eden / Tamamlanan
+  sekmeleri. Kartta durum rozeti, ad, adım varsa çubuk ve "X / Y adım".
+- Yeni proje ve düzenleme formu: ad, alan, seviye (zorunlu); açıklama, teknolojiler,
+  hedefler, GitHub adresi (`https://github.com/` ile başlar). Yeni proje "Planlanıyor" olur.
+- Proje adı bir öneriyle aynıysa ve öneride projede olmayan adım varsa "Önerinin
+  adımlarını ekle" çıkar; aynı adlı adım ikinci kez eklenmez.
+- Proje detayı: "Bilgileri düzenle", durum çipleri, adımlar (ekle, işaretle; silme/düzenleme ucu yok), notlar
   (ekle, sil; düzenleme ucu yok), en altta onaylı "Projeyi sil".
 
 ### Mülakat Soruları

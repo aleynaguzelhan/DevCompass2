@@ -20,6 +20,7 @@ import '../../features/more/presentation/more_screen.dart';
 import '../../features/onboarding/data/onboarding_repository.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
+import '../../features/projects/presentation/project_form_screen.dart';
 import '../../features/projects/presentation/my_project_screen.dart';
 import '../../features/projects/presentation/my_projects_screen.dart';
 import '../../features/projects/presentation/project_suggestion_screen.dart';
@@ -140,11 +141,21 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/my-projects',
         builder: (_, _) => const MyProjectsScreen(),
         routes: [
+          // ':id' yolundan önce gelmeli.
+          GoRoute(path: 'new', builder: (_, _) => const ProjectFormScreen()),
           GoRoute(
             path: ':id',
             builder: (_, state) => MyProjectScreen(
               projectId: int.tryParse(state.pathParameters['id']!),
             ),
+            routes: [
+              GoRoute(
+                path: 'edit',
+                builder: (_, state) => ProjectFormScreen.edit(
+                  projectId: int.tryParse(state.pathParameters['id']!),
+                ),
+              ),
+            ],
           ),
         ],
       ),

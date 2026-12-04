@@ -103,6 +103,22 @@ class _ProjectBodyState extends ConsumerState<_ProjectBody> {
     if (saved && mounted) _step.clear();
   }
 
+  Future<void> _addSuggestedSteps(List<String> titles) async {
+    var order = _project.steps.fold(0, (m, s) => s.order > m ? s.order : m);
+    final repository = _repository;
+    await _run(() async {
+      try {
+        for (final title in titles) {
+          await repository.addStep(_project.id, title: title, order: ++order);
+        }
+      } on ApiException {
+        // Eklenebilenler görünsün; tekrar denemede yinelenmesin.
+        if (mounted) ref.invalidate(myProjectsProvider);
+        rethrow;
+      }
+    });
+  }
+
   Future<void> _addNote() async {
     final text = _note.text.trim();
     if (text.isEmpty) return;
@@ -170,6 +186,15 @@ class _ProjectBodyState extends ConsumerState<_ProjectBody> {
     final text = Theme.of(context).textTheme;
     final project = _project;
     final notes = ref.watch(projectNotesProvider(project.id));
+    // Projenin adıyla eşleşen öneri varsa adımları aktarılabilir.
+    final suggestion = ref
+        .watch(projectSuggestionsProvider)
+        .value
+        ?.where((s) => addedProject([project], s) != null)
+        .firstOrNull;
+    final missing = suggestion == null
+        ? const <String>[]
+        : missingSteps(project, suggestion);
 
     Widget section(String title, String? value) => value == null
         ? const SizedBox.shrink()
@@ -190,7 +215,18 @@ class _ProjectBodyState extends ConsumerState<_ProjectBody> {
             PillBadge(label: project.area, tone: AppTone.orange),
           ],
         ),
-        const SizedBox(height: AppSpacing.xl),
+        const SizedBox(height: AppSpacing.md),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton.icon(
+            onPressed: _busy
+                ? null
+                : () => context.push('/my-projects/${project.id}/edit'),
+            icon: const Icon(Icons.edit_outlined),
+            label: const Text('Bilgileri düzenle'),
+          ),
+        ),
+        const SizedBox(height: AppSpacing.md),
         DetailSection(
           title: 'Durum',
           child: FilterChips(
@@ -250,6 +286,14 @@ class _ProjectBodyState extends ConsumerState<_ProjectBody> {
                   contentPadding: EdgeInsets.zero,
                 ),
               const SizedBox(height: AppSpacing.sm),
+              if (missing.isNotEmpty) ...[
+                OutlinedButton.icon(
+                  onPressed: _busy ? null : () => _addSuggestedSteps(missing),
+                  icon: const Icon(Icons.playlist_add),
+                  label: const Text('Önerinin adımlarını ekle'),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+              ],
               TextField(
                 key: const ValueKey('new-step'),
                 controller: _step,

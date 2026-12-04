@@ -134,6 +134,38 @@ class UserProject {
   int get completedSteps => steps.where((s) => s.completed).length;
 }
 
+/// Kullanıcının yazdığı proje alanları (backend'in `ProjeIstek` alanları).
+class ProjectDraft {
+  const ProjectDraft({
+    required this.name,
+    required this.area,
+    required this.level,
+    this.description,
+    this.technologies,
+    this.goals,
+    this.githubUrl,
+  });
+
+  final String name;
+  final String area;
+  final String level;
+  final String? description;
+  final String? technologies;
+  final String? goals;
+  final String? githubUrl;
+
+  Map<String, Object?> toJson(ProjectStatus status) => {
+    'ad': name,
+    'alan': area,
+    'seviye': level,
+    'aciklama': description,
+    'teknolojiler': technologies,
+    'hedefler': goals,
+    'githubUrl': githubUrl,
+    'durum': status.code,
+  };
+}
+
 class ProjectNote {
   const ProjectNote({required this.id, required this.text});
 
@@ -177,6 +209,18 @@ class ProjectRepository {
         'aciklama': suggestion.purpose,
         'durum': ProjectStatus.planned.code,
       },
+    ),
+  );
+
+  Future<void> create(ProjectDraft draft) => unwrapData(
+    _dio.post('/api/my-projects', data: draft.toJson(ProjectStatus.planned)),
+  );
+
+  /// Durum korunur.
+  Future<void> update(UserProject project, ProjectDraft draft) => unwrapData(
+    _dio.put(
+      '/api/my-projects/${project.id}',
+      data: draft.toJson(project.status),
     ),
   );
 

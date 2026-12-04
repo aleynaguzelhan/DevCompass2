@@ -12,9 +12,9 @@ import '../../../core/widgets/skeleton.dart';
 import '../data/project_repository.dart';
 import 'project_providers.dart';
 
-/// "Planlanıyor" projeler yalnızca "Tümü" sekmesindedir.
 enum _Filter {
   all('Tümü', 'Henüz projen yok.', null),
+  planned('Planlanan', 'Planlanan projen yok.', ProjectStatus.planned),
   ongoing('Devam Eden', 'Devam eden projen yok.', ProjectStatus.active),
   done('Tamamlanan', 'Henüz tamamladığın proje yok.', ProjectStatus.done);
 
@@ -46,6 +46,12 @@ class _MyProjectsScreenState extends ConsumerState<MyProjectsScreen> {
     return PageScaffold(
       title: 'Projelerim',
       children: [
+        FilledButton.icon(
+          onPressed: () => context.push('/my-projects/new'),
+          icon: const Icon(Icons.add),
+          label: const Text('Yeni Proje'),
+        ),
+        const SizedBox(height: AppSpacing.md),
         DefaultTabController(
           length: _Filter.values.length,
           child: TabBar(

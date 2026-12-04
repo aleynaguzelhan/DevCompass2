@@ -24,6 +24,25 @@ final projectNotesProvider = FutureProvider.autoDispose
       return ref.watch(projectRepositoryProvider).notes(projectId);
     });
 
+/// "1) Çiz. 2) Yaz." biçimindeki öneri metnini adım adlarına böler.
+List<String> suggestedSteps(String? text) => [
+  for (final part in (text ?? '').split(RegExp(r'(?:^|\s)\d{1,2}\)\s*|\n')))
+    if (part.trim().replaceAll(RegExp(r'\.+$'), '') case final title
+        when title.isNotEmpty)
+      title.length > ProjectRepository.maxStepTitle
+          ? title.substring(0, ProjectRepository.maxStepTitle)
+          : title,
+];
+
+/// Önerinin projede henüz bulunmayan adımları (ada göre).
+List<String> missingSteps(UserProject project, ProjectSuggestion suggestion) {
+  final known = {for (final s in project.steps) s.title.trim().toLowerCase()};
+  return [
+    for (final title in suggestedSteps(suggestion.steps))
+      if (known.add(title.toLowerCase())) title,
+  ];
+}
+
 /// Öneri ile eklenen proje arasında bağ yoktur; ada göre eşlenir.
 UserProject? addedProject(
   List<UserProject> projects,
