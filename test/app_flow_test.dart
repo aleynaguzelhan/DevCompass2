@@ -7,6 +7,7 @@ import 'package:codeatlas_mobile/features/home/presentation/home_screen.dart';
 import 'package:codeatlas_mobile/features/home/presentation/widgets/continue_learning_card.dart';
 import 'package:codeatlas_mobile/features/home/presentation/widgets/home_search_bar.dart';
 import 'package:codeatlas_mobile/features/onboarding/data/onboarding_repository.dart';
+import 'package:codeatlas_mobile/features/roadmap/presentation/roadmap_detail_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -44,6 +45,39 @@ Future<void> pumpApp(
 Finder field(String label) => find.widgetWithText(TextFormField, label);
 
 void main() {
+  testWidgets('devam butonu ve sekme yol haritasını gösterir', (tester) async {
+    const roadmap = {
+      'alanId': 1,
+      'alan': 'Backend Geliştirme',
+      'ilerlemeYuzdesi': 0,
+      'tamamlananKonu': 0,
+      'toplamKonu': 1,
+      'konular': [
+        {'konuId': 5, 'baslik': 'Git ve GitHub', 'tamamlandi': false},
+      ],
+    };
+    final adapter = FakeAdapter(
+      (request) => switch (request.path) {
+        '/api/roadmaps/1' => ok(roadmap),
+        '/api/progress' => ok({'tamamlananKonu': 0}),
+        _ => ok({...userJson, 'aktifAlanId': 1}),
+      },
+    );
+    await pumpApp(tester, storage: MemoryTokenStorage('t1'), adapter: adapter);
+
+    await tester.tap(find.text('Kaldığın Yerden Devam Et'));
+    await tester.pumpAndSettle();
+    expect(find.byType(RoadmapDetailScreen), findsOneWidget);
+    expect(find.text('Git ve GitHub'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const ValueKey('tab-2')));
+    await tester.pumpAndSettle();
+    expect(find.text('Yol Haritalarım'), findsOneWidget);
+    expect(find.text('Tümü (1)'), findsOneWidget);
+  });
+
   testWidgets('yeni kullanıcı yol seçer, devam kartı görünür', (tester) async {
     var selected = false;
     final home = FakeHomeRepository()
