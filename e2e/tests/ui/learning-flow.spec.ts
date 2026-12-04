@@ -127,10 +127,10 @@ test('yeni kullanıcı yol seçer, konu tamamlar ve yüzdesi artar', async ({
   });
 
   await test.step('yüzde artar', async () => {
-    await button(page, /^Back/).click();
+    await button(page, /^Geri(?! Al)/).click();
     await expect(button(page, 'PDF indir')).toBeVisible();
     await shot('yol-haritasi');
-    await button(page, /^Back/).click();
+    await button(page, /^Geri(?! Al)/).click();
     await expect(continueCard(page)).toHaveAccessibleName(
       /1 \/ \d+ konu tamamlandı/,
     );
