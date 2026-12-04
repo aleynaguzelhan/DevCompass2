@@ -56,6 +56,9 @@ abstract final class AppSizes {
   static const iconTile = 44.0;
   static const progressHeight = 6.0;
   static const buttonHeight = 48.0;
+
+  /// Sabit alt barlı sayfalarda içeriğin altında bırakılan boşluk.
+  static const stickyBarClearance = 120.0;
 }
 
 abstract final class AppShadows {

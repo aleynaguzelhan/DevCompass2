@@ -146,7 +146,8 @@ seçmedin" ve "Keşfet'e Git" butonu gösterilir.
 - Her bölüm: bölüm başlığı ve altında tek `AppCard`. Sırasıyla "Bu konuda ne
   öğreneceksin", "Önerilen Kaynaklar", "Pratik Görevler", "Örnek Proje", "Mülakat
   Soruları". Verisi olmayan bölüm gösterilmez; uzun içerikler açılır satırdır.
-- En altta eşit genişlikte "Önceki" / "Sonraki".
+- En altta eşit genişlikte "Önceki" / "Sonraki"; altlarında 120 piksel boşluk (alt çubuk
+  büyüyünce ve bildirim açılınca butonlar kesilmesin).
 - Ekrana sabit alt çubuk: "Tamamlandı Olarak İşaretle"; tamamlanmışsa yeşil
   "Tamamlandı ✓", "Geri Al" ve "Sıradaki: …".
 - Yol haritasındaki son konu bitince "Tebrikler!" penceresi.

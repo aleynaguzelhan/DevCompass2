@@ -279,6 +279,24 @@ void main() {
     expect(find.text('Tamamlandı Olarak İşaretle'), findsNothing);
   });
 
+  testWidgets('sayfa sonunda işaretleyince geçiş butonları kesilmez', (
+    tester,
+  ) async {
+    await pump(tester, size: const Size(420, 640));
+    await tester.drag(
+      find.byType(SingleChildScrollView),
+      const Offset(0, -5000),
+    );
+    await tester.pumpAndSettle();
+    await tap(tester, 'Tamamlandı Olarak İşaretle');
+
+    // Alt bar büyüdü ve bildirim açık; butonlar yine tamamen üstte olmalı.
+    final next = tester.getRect(find.text('Sonraki'));
+    for (final overlay in [find.byType(SnackBar), find.text('Tamamlandı ✓')]) {
+      expect(next.bottom, lessThan(tester.getRect(overlay).top));
+    }
+  });
+
   testWidgets('dar ekranda taşma olmaz', (tester) async {
     await pump(tester, topicId: 101, size: const Size(320, 640));
     expect(tester.takeException(), isNull);

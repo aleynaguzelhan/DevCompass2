@@ -116,7 +116,14 @@ class _TopicScreenState extends ConsumerState<TopicScreen> {
       body: SingleChildScrollView(
         child: ContentFrame(
           child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.lg),
+            // İşaretleyince alt bar büyür ve bildirim açılır; sayfa sonundaki
+            // geçiş butonları altlarında kalmasın.
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.lg,
+              AppSpacing.lg,
+              AppSpacing.lg,
+              AppSizes.stickyBarClearance,
+            ),
             child: AsyncSection<Roadmap>(
               value: value,
               onRetry: () => ref.invalidate(provider),
