@@ -5,18 +5,37 @@ import '../../../core/network/link_opener.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/section_header.dart';
+import '../data/resource_filter.dart';
+import '../data/roadmap_models.dart';
 import '../data/topic_cycle.dart';
 
 /// Öğrenme döngüsü bölümleri. Verisi olmayan bölüm gösterilmez.
 class TopicSections extends ConsumerWidget {
-  const TopicSections({super.key, required this.cycle});
+  const TopicSections({
+    super.key,
+    required this.cycle,
+    required this.areaName,
+    required this.topic,
+  });
 
   final TopicCycle cycle;
+  final String areaName;
+  final RoadmapTopic topic;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final text = Theme.of(context).textTheme;
     final resourceLines = _lines(cycle.resourceText);
+    final resources = [
+      for (final resource in cycle.resources)
+        if (isRelevantResource(
+          resource,
+          areaName: areaName,
+          topicTitle: topic.title,
+          topicLevel: topic.level,
+        ))
+          resource,
+    ];
     // Katalogda konuya özel proje varsa konunun kendi önerisi de korunur.
     final showProjectText =
         cycle.projectText != null &&
@@ -35,11 +54,11 @@ class TopicSections extends ConsumerWidget {
                 _Labeled('Ön koşullar', cycle.prerequisites!),
             ],
           ),
-        if (cycle.resources.isNotEmpty || resourceLines.isNotEmpty)
+        if (resources.isNotEmpty || resourceLines.isNotEmpty)
           _Section(
             title: 'Önerilen Kaynaklar',
             children: [
-              for (final resource in cycle.resources)
+              for (final resource in resources)
                 _Link(
                   title: resource.title,
                   subtitle: [?resource.technology, ?resource.level].join(' · '),

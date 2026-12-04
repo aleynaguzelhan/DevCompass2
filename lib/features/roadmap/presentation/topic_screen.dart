@@ -134,7 +134,7 @@ class _TopicScreenState extends ConsumerState<TopicScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   _Header(roadmap: data, topic: topic!),
-                  _Cycle(topicId: topic.id),
+                  _Cycle(areaName: data.areaName, topic: topic),
                   const SizedBox(height: AppSpacing.xl),
                   Row(
                     children: [
@@ -221,13 +221,14 @@ class _Header extends StatelessWidget {
 }
 
 class _Cycle extends ConsumerWidget {
-  const _Cycle({required this.topicId});
+  const _Cycle({required this.areaName, required this.topic});
 
-  final int topicId;
+  final String areaName;
+  final RoadmapTopic topic;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final provider = topicCycleProvider(topicId);
+    final provider = topicCycleProvider(topic.id);
     final value = ref.watch(provider);
     return AsyncSection<TopicCycle>(
       value: value,
@@ -236,7 +237,8 @@ class _Cycle extends ConsumerWidget {
         padding: EdgeInsets.only(top: AppSpacing.xl),
         child: Skeleton(height: 240),
       ),
-      builder: (cycle) => TopicSections(cycle: cycle),
+      builder: (cycle) =>
+          TopicSections(cycle: cycle, areaName: areaName, topic: topic),
     );
   }
 }

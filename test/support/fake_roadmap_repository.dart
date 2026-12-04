@@ -44,6 +44,7 @@ const sampleCycle = TopicCycle(
       title: 'Spring Boot Rehberi',
       url: 'https://docs.spring.io',
       technology: 'Spring Boot',
+      area: 'Backend',
     ),
   ],
   projects: [

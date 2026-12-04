@@ -146,6 +146,11 @@ seçmedin" ve "Keşfet'e Git" butonu gösterilir.
 - Her bölüm: bölüm başlığı ve altında tek `AppCard`. Sırasıyla "Bu konuda ne
   öğreneceksin", "Önerilen Kaynaklar", "Pratik Görevler", "Örnek Proje", "Mülakat
   Soruları". Verisi olmayan bölüm gösterilmez; uzun içerikler açılır satırdır.
+- Bağlantılı kaynak filtresi (backend ilgisiz kaynak döndürebiliyor):
+  1. Seviye farkı iki basamaksa (Başlangıç konusunda İleri kaynak ve tersi) gizlenir.
+  2. Kalanlardan şunlar gösterilir: teknolojisi konu adında ayrı sözcük olarak geçenler;
+     alanı yol haritasıyla uyuşanlar (Backend → Java dili yolu, Frontend → React,
+     AI/ML → Yapay Zekâ ve Python yolları dahil); "Genel" kaynaklardan Git ve GitHub.
 - En altta eşit genişlikte "Önceki" / "Sonraki"; altlarında 120 piksel boşluk (alt çubuk
   büyüyünce ve bildirim açılınca butonlar kesilmesin).
 - Ekrana sabit alt çubuk: "Tamamlandı Olarak İşaretle"; tamamlanmışsa yeşil
