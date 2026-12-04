@@ -41,8 +41,11 @@ class AppCard extends StatelessWidget {
               : BorderSide.none,
         ),
         clipBehavior: Clip.antiAlias,
-        // Dokunulamayan kartta dokunma efekti katmanı kurulmaz.
-        child: onTap == null ? content : InkWell(onTap: onTap, child: content),
+        // Dokunulamayan kartta dokunma efekti katmanı kurulmaz; kart yine de
+        // ekran okuyucuda ayrı bir grup olarak kalır.
+        child: onTap == null
+            ? Semantics(container: true, child: content)
+            : InkWell(onTap: onTap, child: content),
       ),
     );
   }
