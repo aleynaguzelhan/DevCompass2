@@ -58,17 +58,26 @@ class TopicSections extends ConsumerWidget {
           _Section(
             title: 'Önerilen Kaynaklar',
             children: [
+              // Konuya özel öneri bağlantılardan önce ve vurgulu.
+              if (resourceLines.isNotEmpty)
+                _Recommended(
+                  children: [
+                    for (final line in resourceLines)
+                      if (webUri(line) != null)
+                        _Link(
+                          title: line,
+                          onTap: () => _open(context, ref, line),
+                        )
+                      else
+                        Text(line),
+                  ],
+                ),
               for (final resource in resources)
                 _Link(
                   title: resource.title,
                   subtitle: [?resource.technology, ?resource.level].join(' · '),
                   onTap: () => _open(context, ref, resource.url),
                 ),
-              for (final line in resourceLines)
-                if (webUri(line) != null)
-                  _Link(title: line, onTap: () => _open(context, ref, line))
-                else
-                  _Bullet(line),
             ],
           ),
         if (cycle.practiceText != null || cycle.exercises.isNotEmpty)
@@ -163,6 +172,37 @@ class _Section extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Mavi zeminli "Önerilen" kutusu.
+class _Recommended extends StatelessWidget {
+  const _Recommended({required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    // Material: içindeki bağlantıların dokunma efekti zeminin üstünde görünsün.
+    return Material(
+      color: AppTone.blue.background,
+      borderRadius: BorderRadius.circular(AppRadius.tile),
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.md),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              'Önerilen',
+              style: text.labelLarge?.copyWith(color: AppColors.primary),
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            ...children,
+          ],
+        ),
       ),
     );
   }

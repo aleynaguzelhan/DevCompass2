@@ -146,6 +146,8 @@ seçmedin" ve "Keşfet'e Git" butonu gösterilir.
 - Her bölüm: bölüm başlığı ve altında tek `AppCard`. Sırasıyla "Bu konuda ne
   öğreneceksin", "Önerilen Kaynaklar", "Pratik Görevler", "Örnek Proje", "Mülakat
   Soruları". Verisi olmayan bölüm gösterilmez; uzun içerikler açılır satırdır.
+- "Önerilen Kaynaklar" kartında en üstte konunun kendi metin önerisi, açık mavi zeminli
+  "Önerilen" kutusunda; altında bağlantılı kaynaklar.
 - Bağlantılı kaynak filtresi (backend ilgisiz kaynak döndürebiliyor):
   1. Seviye farkı iki basamaksa (Başlangıç konusunda İleri kaynak ve tersi) gizlenir.
   2. Kalanlardan şunlar gösterilir: teknolojisi konu adında ayrı sözcük olarak geçenler;
