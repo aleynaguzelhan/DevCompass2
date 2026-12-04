@@ -17,10 +17,6 @@ import '../../home/presentation/widgets/language_grid.dart';
 import '../data/terms_repository.dart';
 import 'search_filter.dart';
 
-final termsProvider = FutureProvider.autoDispose<List<Term>>(
-  (ref) => ref.watch(termsRepositoryProvider).terms(),
-);
-
 class ExploreScreen extends ConsumerStatefulWidget {
   const ExploreScreen({super.key});
 
