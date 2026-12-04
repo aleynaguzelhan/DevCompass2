@@ -128,7 +128,7 @@ void main() {
       'Proje adımı: küçük bir projede kullan.',
       'Görev takip API',
       'Boş girdi reddedilir.',
-      'Mülakat Soruları',
+      'Bu alandan mülakat soruları',
       'Tamamlandı Olarak İşaretle',
     ]) {
       expect(find.text(text), findsOneWidget, reason: text);
@@ -145,7 +145,7 @@ void main() {
       'Önerilen Kaynaklar',
       'Pratik Görevler',
       'Örnek Proje',
-      'Mülakat Soruları',
+      'Bu alandan mülakat soruları',
     ]) {
       expect(find.text(title), findsNothing, reason: title);
     }

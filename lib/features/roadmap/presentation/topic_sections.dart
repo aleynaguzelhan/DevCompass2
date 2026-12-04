@@ -119,7 +119,8 @@ class TopicSections extends ConsumerWidget {
           ),
         if (cycle.questions.isNotEmpty)
           _Section(
-            title: 'Mülakat Soruları',
+            // Backend soruları konuya göre değil alana göre de seçebiliyor.
+            title: 'Bu alandan mülakat soruları',
             children: [
               for (final question in cycle.questions)
                 _Expandable(

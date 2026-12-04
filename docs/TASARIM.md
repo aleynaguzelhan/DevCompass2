@@ -144,8 +144,8 @@ seçmedin" ve "Keşfet'e Git" butonu gösterilir.
 - Başlık: yol haritası adı, konu adı, seviye rozeti ve durum rozeti. Durum yalnızca
   Tamamlandı (yeşil) / Sıradaki (mavi) / Başlanmadı (mor).
 - Her bölüm: bölüm başlığı ve altında tek `AppCard`. Sırasıyla "Bu konuda ne
-  öğreneceksin", "Önerilen Kaynaklar", "Pratik Görevler", "Örnek Proje", "Mülakat
-  Soruları". Verisi olmayan bölüm gösterilmez; uzun içerikler açılır satırdır.
+  öğreneceksin", "Önerilen Kaynaklar", "Pratik Görevler", "Örnek Proje" ve en altta
+  "Bu alandan mülakat soruları". Verisi olmayan bölüm gösterilmez; uzun içerikler açılır satırdır.
 - "Önerilen Kaynaklar" kartında en üstte konunun kendi metin önerisi, açık mavi zeminli
   "Önerilen" kutusunda; altında bağlantılı kaynaklar.
 - Bağlantılı kaynak filtresi (backend ilgisiz kaynak döndürebiliyor):
