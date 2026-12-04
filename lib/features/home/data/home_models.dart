@@ -144,6 +144,6 @@ class LanguageInfo {
 
   final String name;
 
-  /// Bu dildeki algoritma konusu sayısı; alınamadıysa `null`.
+  /// Bu dildeki algoritma konusu sayısı (yoksa 0); alınamadıysa `null`.
   final int? topicCount;
 }

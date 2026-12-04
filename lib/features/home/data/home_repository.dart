@@ -37,6 +37,7 @@ class HomeRepository {
 
     // Konu sayısı ek bilgidir; alınamazsa diller yine gösterilir.
     final counts = <String, int>{};
+    var countsKnown = true;
     try {
       for (final topic in await unwrapList(
         _dio.get('/api/algorithms/topics'),
@@ -51,11 +52,15 @@ class HomeRepository {
       }
     } on ApiException {
       counts.clear();
+      countsKnown = false;
     }
 
     return [
       for (final name in names)
-        LanguageInfo(name: name, topicCount: counts[name]),
+        LanguageInfo(
+          name: name,
+          topicCount: countsKnown ? counts[name] ?? 0 : null,
+        ),
     ];
   }
 }

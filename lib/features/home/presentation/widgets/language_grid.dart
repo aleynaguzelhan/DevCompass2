@@ -86,7 +86,7 @@ class _LanguageTile extends StatelessWidget {
                 ),
                 if (count != null)
                   Text(
-                    '$count algoritma konusu',
+                    count == 0 ? 'Yakında' : '$count algoritma konusu',
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: text.bodySmall,

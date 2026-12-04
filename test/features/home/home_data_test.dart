@@ -76,7 +76,7 @@ void main() {
           ]);
     final languages = await repository.languages();
     expect(languages.map((l) => l.name), ['Java', 'C']);
-    expect(languages.map((l) => l.topicCount), [2, null]);
+    expect(languages.map((l) => l.topicCount), [2, 0]);
   });
 
   test('konu listesi alınamazsa diller yine döner', () async {

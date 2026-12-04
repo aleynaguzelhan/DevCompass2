@@ -90,6 +90,7 @@ Fotoğraflarda renk kayması ve hare olduğu için **renk ve ölçüler yaklaş�
 6. Yatay kaydırılan kaynak kartları (~215 genişlik).
 7. "Yazılım Dilleri ve Teknolojiler": 2 sütunlu, ikon kutulu ızgara
    (`GET /api/algorithms/languages`). Bu bölümün görseli yoktur.
+   Algoritma konusu olmayan dilde "Yakında" yazar.
 
 Her bölümün yükleniyor (`Skeleton`), hata ("Tekrar Dene") ve boş durumu `AsyncSection`
 ile verilir.
