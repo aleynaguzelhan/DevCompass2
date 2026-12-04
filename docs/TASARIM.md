@@ -71,7 +71,7 @@ Fotoğraflarda renk kayması ve hare olduğu için **renk ve ölçüler yaklaş�
 
 | Bileşen | Kural | Widget |
 |---|---|---|
-| Kart | Beyaz, yarıçap 16, ince kenarlık, hafif gölge; tıklanabilir olabilir | `AppCard` |
+| Kart | Beyaz, yarıçap 16, ince kenarlık, hafif gölge; tıklanabilir olabilir. Dil kartları gibi tıklanmayan bilgi kutuları gölgesizdir | `AppCard` |
 | İlerleme çubuğu | Yükseklik 6, uçlar yuvarlak, dolgu teal; mavi zeminde iz beyaz %20 | `ProgressBar` |
 | Hap rozet | Açık zemin, koyu metin, isteğe bağlı 14 px ikon | `PillBadge` |
 | İkon kutusu | 44×44, yarıçap 12, tonlu zemin, 22 px ikon | `IconTile` |

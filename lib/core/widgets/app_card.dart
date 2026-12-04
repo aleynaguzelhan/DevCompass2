@@ -11,6 +11,7 @@ class AppCard extends StatelessWidget {
     this.color = AppColors.surface,
     this.radius = AppRadius.card,
     this.onTap,
+    this.elevated = true,
   });
 
   final Widget child;
@@ -19,13 +20,17 @@ class AppCard extends StatelessWidget {
   final double radius;
   final VoidCallback? onTap;
 
+  /// Gölge, kartın dokunulabilir görünmesini sağlar.
+  final bool elevated;
+
   @override
   Widget build(BuildContext context) {
     final borderRadius = BorderRadius.circular(radius);
+    final content = Padding(padding: padding, child: child);
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: borderRadius,
-        boxShadow: AppShadows.card,
+        boxShadow: elevated ? AppShadows.card : null,
       ),
       child: Material(
         color: color,
@@ -36,10 +41,8 @@ class AppCard extends StatelessWidget {
               : BorderSide.none,
         ),
         clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(padding: padding, child: child),
-        ),
+        // Dokunulamayan kartta dokunma efekti katmanı kurulmaz.
+        child: onTap == null ? content : InkWell(onTap: onTap, child: content),
       ),
     );
   }

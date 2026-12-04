@@ -65,7 +65,9 @@ class _LanguageTile extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final style = topicStyle(language.name);
     final count = language.topicCount;
+    // Dil kartları tıklanmaz; diğer kartlar gibi görünmesin.
     return AppCard(
+      elevated: false,
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
       child: Row(
         children: [
