@@ -23,6 +23,31 @@ class MoreScreen extends ConsumerWidget {
               style: Theme.of(context).textTheme.headlineSmall,
             ),
             const SizedBox(height: AppSpacing.lg),
+            // Projeler, Mülakat ve Git sonraki adımlarda bu listeye eklenecek.
+            _MenuRow(
+              icon: Icons.account_tree_outlined,
+              tone: AppTone.purple,
+              title: 'Algoritmalar',
+              subtitle: 'Konular, alıştırmalar ve görsel simülasyon',
+              onTap: () => context.push('/algorithms'),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            _MenuRow(
+              icon: Icons.menu_book_outlined,
+              tone: AppTone.teal,
+              title: 'Sözlük',
+              subtitle: 'Yazılım terimleri ve açıklamaları',
+              onTap: () => context.push('/glossary'),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            _MenuRow(
+              icon: Icons.link,
+              tone: AppTone.green,
+              title: 'Kaynaklar',
+              subtitle: 'Dokümantasyon ve eğitim bağlantıları',
+              onTap: () => context.push('/resources'),
+            ),
+            const SizedBox(height: AppSpacing.xl),
             _MenuRow(
               icon: Icons.person_outline,
               title: 'Profil',
@@ -48,12 +73,14 @@ class _MenuRow extends StatelessWidget {
     required this.title,
     required this.onTap,
     this.tone = AppTone.blue,
+    this.subtitle,
   });
 
   final IconData icon;
   final String title;
   final VoidCallback onTap;
   final AppTone tone;
+  final String? subtitle;
 
   @override
   Widget build(BuildContext context) {
@@ -64,7 +91,14 @@ class _MenuRow extends StatelessWidget {
           IconTile(icon: icon, tone: tone),
           const SizedBox(width: AppSpacing.md),
           Expanded(
-            child: Text(title, style: Theme.of(context).textTheme.titleSmall),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: Theme.of(context).textTheme.titleSmall),
+                if (subtitle != null)
+                  Text(subtitle!, style: Theme.of(context).textTheme.bodySmall),
+              ],
+            ),
           ),
           const Icon(Icons.chevron_right, color: AppColors.textSecondary),
         ],

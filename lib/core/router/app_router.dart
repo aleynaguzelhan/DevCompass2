@@ -2,17 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/algorithms/presentation/algorithm_topic_screen.dart';
+import '../../features/algorithms/presentation/algorithms_screen.dart';
 import '../../features/auth/presentation/auth_controller.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/register_screen.dart';
 import '../../features/auth/presentation/splash_screen.dart';
 import '../../features/explore/presentation/area_detail_screen.dart';
 import '../../features/explore/presentation/explore_screen.dart';
+import '../../features/glossary/presentation/glossary_screen.dart';
+import '../../features/glossary/presentation/term_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/more/presentation/more_screen.dart';
 import '../../features/onboarding/data/onboarding_repository.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
+import '../../features/resources/presentation/resources_screen.dart';
 import '../../features/roadmap/presentation/my_roadmaps_screen.dart';
 import '../../features/roadmap/presentation/roadmap_detail_screen.dart';
 import '../../features/roadmap/presentation/topic_screen.dart';
@@ -86,6 +91,32 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
         ],
       ),
+      GoRoute(
+        path: '/algorithms',
+        builder: (_, state) =>
+            AlgorithmsScreen(initialLanguage: state.uri.queryParameters['dil']),
+        routes: [
+          GoRoute(
+            path: ':topicId',
+            builder: (_, state) => AlgorithmTopicScreen(
+              topicId: int.tryParse(state.pathParameters['topicId']!),
+            ),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/glossary',
+        builder: (_, _) => const GlossaryScreen(),
+        routes: [
+          GoRoute(
+            path: ':termId',
+            builder: (_, state) => TermScreen(
+              termId: int.tryParse(state.pathParameters['termId']!),
+            ),
+          ),
+        ],
+      ),
+      GoRoute(path: '/resources', builder: (_, _) => const ResourcesScreen()),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => MainShell(shell: shell),
         branches: [

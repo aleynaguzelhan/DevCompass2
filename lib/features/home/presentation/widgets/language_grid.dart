@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/app_card.dart';
@@ -65,9 +66,18 @@ class _LanguageTile extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final style = topicStyle(language.name);
     final count = language.topicCount;
-    // Dil kartları tıklanmaz; diğer kartlar gibi görünmesin.
+    // Yalnızca konusu olan dil açılır; diğerleri tıklanabilir görünmez.
+    final hasTopics = count != null && count > 0;
     return AppCard(
-      elevated: false,
+      elevated: hasTopics,
+      onTap: hasTopics
+          ? () => context.push(
+              Uri(
+                path: '/algorithms',
+                queryParameters: {'dil': language.name},
+              ).toString(),
+            )
+          : null,
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
       child: Row(
         children: [

@@ -71,7 +71,7 @@ Fotoğraflarda renk kayması ve hare olduğu için **renk ve ölçüler yaklaş�
 
 | Bileşen | Kural | Widget |
 |---|---|---|
-| Kart | Beyaz, yarıçap 16, ince kenarlık, hafif gölge; tıklanabilir olabilir. Dil kartları gibi tıklanmayan bilgi kutuları gölgesizdir | `AppCard` |
+| Kart | Beyaz, yarıçap 16, ince kenarlık, hafif gölge; tıklanabilir olabilir. Tıklanmayan bilgi kutuları (ör. konusu olmayan dil kartı) gölgesizdir | `AppCard` |
 | İlerleme çubuğu | Yükseklik 6, uçlar yuvarlak, dolgu teal; mavi zeminde iz beyaz %20 | `ProgressBar` |
 | Hap rozet | Açık zemin, koyu metin, isteğe bağlı 14 px ikon | `PillBadge` |
 | İkon kutusu | 44×44, yarıçap 12, tonlu zemin, 22 px ikon | `IconTile` |
@@ -90,7 +90,8 @@ Fotoğraflarda renk kayması ve hare olduğu için **renk ve ölçüler yaklaş�
 6. Yatay kaydırılan kaynak kartları (~215 genişlik).
 7. "Yazılım Dilleri ve Teknolojiler": 2 sütunlu, ikon kutulu ızgara
    (`GET /api/algorithms/languages`). Bu bölümün görseli yoktur.
-   Algoritma konusu olmayan dilde "Yakında" yazar.
+   Algoritma konusu olan dil kartı Algoritmalar'ı o dil seçili açar; konusu olmayan
+   dilde "Yakında" yazar ve kart tıklanmaz.
 
 Her bölümün yükleniyor (`Skeleton`), hata ("Tekrar Dene") ve boş durumu `AsyncSection`
 ile verilir.
@@ -161,6 +162,35 @@ seçmedin" ve "Keşfet'e Git" butonu gösterilir.
 - Ekrana sabit alt çubuk: "Tamamlandı Olarak İşaretle"; tamamlanmışsa yeşil
   "Tamamlandı ✓", "Geri Al" ve "Sıradaki: …".
 - Yol haritasındaki son konu bitince "Tebrikler!" penceresi.
+
+### Daha Fazla menüsü
+
+İkon kutulu, başlık ve tek satır açıklamalı kartlar: Algoritmalar, Sözlük, Kaynaklar;
+boşluktan sonra Profil ve Çıkış Yap. Bu sayfalar sekmelerin üzerine açılır; geri butonu
+gelinen ekrana döner.
+
+### Algoritmalar
+
+- Dil çipleri (backend'in dil listesi), altında "<Dil> konuları" ve "Tüm diller için
+  ortak konular" (`programlamaDili: Ortak`). Kartta ikon, başlık, seviye rozeti, kategori.
+- Konu detayı bölümleri: Açıklama, Adım adım çözüm, Görsel Simülasyon, Karmaşıklık,
+  Örnek kod (kod kutusu + kopyala; ortak konularda düz "Örnek") ve alıştırmalar.
+- Alıştırma: ipucu ve çözüm istenince açılır; cevap kaydedilir, kod çalıştırılmaz.
+- Simülasyon yalnızca Binary Search, doğrusal arama ve Selection Sort konularında:
+  8 çubuk; turuncu karşılaştırılan, mor yer değiştiren, yeşil bulunan/yerine oturan,
+  gri elenen. Oynat/Durdur, adım ileri/geri, üç hız, yeni dizi, altta adım açıklaması.
+
+### Yazılım Sözlüğü
+
+Arama (Türkçe harf duyarsız), kategori ve seviye çipleri, Türk alfabesine göre A-Z
+gruplar. Detayda tanım, kategori, seviye, alan, örnek ve backend'in diğer açıklama
+alanları. "İlgili terimler" verisi olmadığından yoktur.
+
+### Eğitim Kaynakları
+
+Alan ve seviye çipleri (kaynaklarda "tür" alanı yok). Seçili yol haritasının alanıyla
+uyuşanlar "Alanına uygun" başlığıyla üstte. Kart: ikon, ad, seviye, teknoloji; dokununca
+tarayıcıda açılır (yalnızca http/https).
 
 ## 6. Alt menü
 
