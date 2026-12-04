@@ -6,6 +6,8 @@ import '../../features/auth/presentation/auth_controller.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/register_screen.dart';
 import '../../features/auth/presentation/splash_screen.dart';
+import '../../features/explore/presentation/area_detail_screen.dart';
+import '../../features/explore/presentation/explore_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/more/presentation/more_screen.dart';
 import '../../features/onboarding/data/onboarding_repository.dart';
@@ -58,18 +60,18 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingScreen()),
       GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
       GoRoute(path: '/register', builder: (_, _) => const RegisterScreen()),
+      // Sekmelerin üzerine açılır; geri tuşu geldiği ekrana döner.
+      GoRoute(
+        path: '/area/:id',
+        builder: (_, state) => AreaDetailScreen(
+          areaId: int.tryParse(state.pathParameters['id'] ?? ''),
+        ),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => MainShell(shell: shell),
         branches: [
           StatefulShellBranch(routes: [tab('/home', const HomeScreen())]),
-          StatefulShellBranch(
-            routes: [
-              tab(
-                '/explore',
-                const ComingSoonScreen(title: 'Keşfet', icon: Icons.search),
-              ),
-            ],
-          ),
+          StatefulShellBranch(routes: [tab('/explore', const ExploreScreen())]),
           StatefulShellBranch(
             routes: [
               tab(

@@ -69,13 +69,23 @@ class LearningArea {
 
 /// Bir alanın yol haritasından hesaplanan özet.
 class RoadmapSummary {
-  const RoadmapSummary({required this.topicCount, this.levelLabel});
+  const RoadmapSummary({
+    required this.topicCount,
+    this.levelLabel,
+    this.topicTitles = const [],
+  });
 
   /// `GET /api/roadmaps/{alanId}` yanıtından.
   factory RoadmapSummary.fromJson(Map<String, dynamic> json) {
     final topics = _required<List<dynamic>>(json, 'konular');
     return RoadmapSummary(
       topicCount: topics.length,
+      // Backend konuları öğrenme sırasıyla döndürür.
+      topicTitles: [
+        for (final topic in topics)
+          if (topic is Map && topic['baslik'] is String)
+            topic['baslik'] as String,
+      ],
       levelLabel: levelRange([
         for (final topic in topics)
           if (topic is Map && topic['seviye'] is String)
@@ -97,6 +107,7 @@ class RoadmapSummary {
 
   final int topicCount;
   final String? levelLabel;
+  final List<String> topicTitles;
 }
 
 /// `GET /api/resources` kaydı.

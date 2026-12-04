@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/app_card.dart';
-import '../../../../core/widgets/icon_tile.dart';
 import '../../../../core/widgets/progress_bar.dart';
 import '../../data/home_models.dart';
 
@@ -129,7 +128,7 @@ class ContinueLearningCard extends StatelessWidget {
   }
 }
 
-/// Henüz yol haritası seçilmemişse gösterilir.
+/// Henüz yol haritası seçilmemişse gösterilen, öne çıkan çağrı kartı.
 class ChooseRoadmapCard extends StatelessWidget {
   const ChooseRoadmapCard({super.key, required this.onChoose});
 
@@ -138,28 +137,40 @@ class ChooseRoadmapCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
+    const white = AppColors.onPrimary;
     return AppCard(
-      onTap: onChoose,
+      color: AppColors.primary,
       radius: AppRadius.hero,
       padding: const EdgeInsets.all(20),
-      child: Row(
+      onTap: onChoose,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const IconTile(icon: Icons.map_outlined),
-          const SizedBox(width: AppSpacing.lg),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('Bir yol haritası seç', style: text.titleSmall),
-                const SizedBox(height: AppSpacing.xs),
-                Text(
-                  'Bir alan seçtiğinde ilerlemen burada görünür.',
-                  style: text.bodySmall,
-                ),
-              ],
+          const Icon(Icons.map_outlined, size: 32, color: white),
+          const SizedBox(height: AppSpacing.md),
+          Text(
+            'Bir yol haritası seç',
+            style: text.titleLarge?.copyWith(color: white),
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            'Öğrenmeye başlamak için bir alan seç; ilerlemen burada görünsün.',
+            style: text.bodySmall?.copyWith(
+              color: white.withValues(alpha: 0.85),
             ),
           ),
-          const Icon(Icons.chevron_right, color: AppColors.textSecondary),
+          const SizedBox(height: AppSpacing.lg),
+          FilledButton.icon(
+            onPressed: onChoose,
+            style: FilledButton.styleFrom(
+              backgroundColor: white,
+              foregroundColor: AppColors.primary,
+              minimumSize: const Size(0, 40),
+            ),
+            icon: const Icon(Icons.arrow_forward, size: 16),
+            label: const Text('Alanları Keşfet'),
+          ),
         ],
       ),
     );

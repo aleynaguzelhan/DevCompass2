@@ -76,7 +76,7 @@ void main() {
       'Sıradaki konu: HTTP ve REST API',
       '%29',
       '6 / 21 konu tamamlandı',
-      'Popüler Kariyer Yolları',
+      'Kariyer Yolları',
       '21 konu',
       'Başlangıç - İleri',
       'Önerilen Kaynaklar',
