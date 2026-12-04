@@ -85,6 +85,11 @@ Future<Map<String, dynamic>> unwrapData(
   throw const ApiException.unexpected();
 }
 
+/// `veri` döndürmeyen işlemler için; yalnızca `basari` denetlenir.
+Future<void> unwrapNothing(Future<Response<dynamic>> request) async {
+  await _unwrap(request);
+}
+
 /// `veri` alanı liste olan yanıtlar için.
 Future<List<dynamic>> unwrapList(Future<Response<dynamic>> request) async {
   final data = await _unwrap(request);

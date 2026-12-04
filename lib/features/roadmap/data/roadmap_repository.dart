@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/network/api_exception.dart';
 import 'roadmap_models.dart';
+import 'topic_cycle.dart';
 
 class RoadmapRepository {
   const RoadmapRepository(this._dio);
@@ -22,6 +23,21 @@ class RoadmapRepository {
     final count = data['tamamlananKonu'];
     if (count is int) return count;
     throw const ApiException.unexpected();
+  }
+
+  Future<TopicCycle> learningCycle(int topicId) async => TopicCycle.fromJson(
+    await unwrapData(_dio.get('/api/topics/$topicId/learning-cycle')),
+  );
+
+  /// Konuyu tamamlandı olarak işaretler ya da işareti geri alır.
+  Future<void> setCompleted(int topicId, bool completed) async {
+    // Yanıtta `veri` boştur; yalnızca başarı bilgisine bakılır.
+    await unwrapNothing(
+      _dio.put(
+        '/api/progress/topics/$topicId',
+        data: {'tamamlandi': completed},
+      ),
+    );
   }
 
   Future<Uint8List> pdf(int areaId) async {
