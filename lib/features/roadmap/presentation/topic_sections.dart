@@ -110,10 +110,13 @@ class TopicSections extends ConsumerWidget {
                 const SizedBox(height: AppSpacing.sm),
                 Text(project.title, style: text.titleSmall),
                 if (project.description != null) Text(project.description!),
-                if (project.steps != null)
-                  _Labeled('Geliştirme adımları', project.steps!),
-                if (project.testScenarios != null)
-                  _Labeled('Kontrol listesi', project.testScenarios!),
+                // Kalıp adımlar her konuda aynı olduğu için gösterilmez.
+                if (!project.isTemplate) ...[
+                  if (project.steps != null)
+                    _Labeled('Geliştirme adımları', project.steps!),
+                  if (project.testScenarios != null)
+                    _Labeled('Kontrol listesi', project.testScenarios!),
+                ],
               ],
             ],
           ),

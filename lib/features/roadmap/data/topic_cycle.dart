@@ -53,6 +53,7 @@ class ProjectIdea {
     this.level,
     this.steps,
     this.testScenarios,
+    this.isTemplate = false,
   });
 
   factory ProjectIdea.fromJson(Map<dynamic, dynamic> json) => ProjectIdea(
@@ -61,6 +62,7 @@ class ProjectIdea {
     level: _text(json, 'seviye'),
     steps: _text(json, 'gelistirmeAdimlari'),
     testScenarios: _text(json, 'testSenaryolari'),
+    isTemplate: json['id'] == null,
   );
 
   final String title;
@@ -68,6 +70,9 @@ class ProjectIdea {
   final String? level;
   final String? steps;
   final String? testScenarios;
+
+  /// Katalogda proje yoksa backend'in ürettiği kalıp öneri (`id` boştur).
+  final bool isTemplate;
 }
 
 class InterviewQuestion {

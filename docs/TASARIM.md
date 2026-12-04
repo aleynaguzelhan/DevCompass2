@@ -146,6 +146,8 @@ seçmedin" ve "Keşfet'e Git" butonu gösterilir.
 - Her bölüm: bölüm başlığı ve altında tek `AppCard`. Sırasıyla "Bu konuda ne
   öğreneceksin", "Önerilen Kaynaklar", "Pratik Görevler", "Örnek Proje" ve en altta
   "Bu alandan mülakat soruları". Verisi olmayan bölüm gösterilmez; uzun içerikler açılır satırdır.
+- "Örnek Proje": backend'in ürettiği kalıp öneride (`id` boş) yalnızca başlık ve açıklama
+  gösterilir; geliştirme adımları ve kontrol listesi yalnızca katalog projelerinde çıkar.
 - "Önerilen Kaynaklar" kartında en üstte konunun kendi metin önerisi, açık mavi zeminli
   "Önerilen" kutusunda; altında bağlantılı kaynaklar.
 - Bağlantılı kaynak filtresi (backend ilgisiz kaynak döndürebiliyor):
