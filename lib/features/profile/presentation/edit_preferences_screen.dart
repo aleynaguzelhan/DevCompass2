@@ -9,6 +9,7 @@ import '../../../core/widgets/detail_section.dart';
 import '../../../core/widgets/filter_chips.dart';
 import '../../../core/widgets/page_scaffold.dart';
 import '../../../core/widgets/skeleton.dart';
+import '../../ai/data/ai_context.dart';
 import '../../explore/presentation/select_area_sheet.dart';
 import '../../home/presentation/home_providers.dart';
 import '../../roadmap/presentation/roadmap_providers.dart';
@@ -119,6 +120,7 @@ class _PreferencesFormState extends ConsumerState<_PreferencesForm> {
     container.invalidate(preferencesProvider);
     container.invalidate(dashboardProvider);
     container.invalidate(myRoadmapsProvider);
+    container.invalidate(coachContextLoaderProvider);
     if (!mounted) return;
     router.canPop() ? router.pop() : router.go('/more/profile');
     messenger.showSnackBar(

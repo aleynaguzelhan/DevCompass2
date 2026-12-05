@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../ai/data/ai_context.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../../home/presentation/home_providers.dart';
 import '../../profile/presentation/preferences_provider.dart';
@@ -43,6 +44,7 @@ void invalidateProgress(ProviderContainer container) {
   container.invalidate(myRoadmapsProvider);
   container.invalidate(completedTopicsProvider);
   container.invalidate(dashboardProvider);
+  container.invalidate(coachContextLoaderProvider);
 }
 
 /// Seçili yol haritası ve ilerleme olan diğerleri.

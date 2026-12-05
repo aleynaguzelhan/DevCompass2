@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../ai/data/ai_context.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../data/home_models.dart';
 import '../data/home_repository.dart';
@@ -58,6 +59,7 @@ Future<void> refreshHome(WidgetRef ref) async {
   ref.invalidate(roadmapSummaryProvider);
   ref.invalidate(resourcesProvider);
   ref.invalidate(languagesProvider);
+  ref.invalidate(coachContextLoaderProvider);
   Future<void> settle(Future<Object?> future) =>
       future.then<void>((_) {}, onError: (Object _) {});
   await Future.wait([

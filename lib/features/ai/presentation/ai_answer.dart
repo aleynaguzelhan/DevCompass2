@@ -39,7 +39,10 @@ class AiAnswer extends ConsumerStatefulWidget {
 class _AiAnswerState extends ConsumerState<AiAnswer> {
   final _parts = <String>[];
   (CoachErrorKind, String)? _error;
-  bool _loading = false;
+
+  /// İlk istek açılışta yapılır; gösterge ilk karede de görünür.
+  bool _loading = true;
+  bool _running = false;
 
   @override
   void initState() {
@@ -49,7 +52,8 @@ class _AiAnswerState extends ConsumerState<AiAnswer> {
   }
 
   Future<void> _load() async {
-    if (!mounted || _loading) return;
+    if (!mounted || _running) return;
+    _running = true;
     setState(() {
       _loading = true;
       _error = null;
@@ -60,6 +64,7 @@ class _AiAnswerState extends ConsumerState<AiAnswer> {
     } catch (error) {
       if (mounted) setState(() => _error = describeFailure(error));
     } finally {
+      _running = false;
       if (mounted) setState(() => _loading = false);
     }
   }

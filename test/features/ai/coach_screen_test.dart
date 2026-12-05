@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:codeatlas_mobile/core/network/api_client.dart';
 import 'package:codeatlas_mobile/core/network/api_exception.dart';
 import 'package:codeatlas_mobile/features/ai/data/ai_coach_repository.dart';
+import 'package:codeatlas_mobile/features/ai/data/ai_context.dart';
 import 'package:codeatlas_mobile/features/ai/data/chat_store.dart';
 import 'package:codeatlas_mobile/features/ai/data/prompt_builder.dart';
 import 'package:codeatlas_mobile/features/ai/presentation/chat_controller.dart';
@@ -194,6 +195,8 @@ void main() {
     app.ai.failure = null;
     app.home.onDashboard = () async =>
         throw const ApiException('Sunucuya ulaşılamıyor.');
+    // Saklanan bağlamın süresi dolsun.
+    app.now = app.now.add(coachContextLifetime);
     await tapAndSettle(tester, find.text('Tekrar dene'));
     expect(find.text('Sunucuya ulaşılamıyor.'), findsOneWidget);
     // Bağlam alınamadan modele istek gitmez.

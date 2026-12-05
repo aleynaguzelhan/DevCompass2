@@ -1,5 +1,6 @@
 import 'package:codeatlas_mobile/app.dart';
 import 'package:codeatlas_mobile/features/ai/data/ai_coach_repository.dart';
+import 'package:codeatlas_mobile/features/ai/data/ai_context.dart';
 import 'package:codeatlas_mobile/core/network/api_client.dart';
 import 'package:codeatlas_mobile/core/network/link_opener.dart';
 import 'package:codeatlas_mobile/core/network/token_storage.dart';
@@ -43,6 +44,9 @@ class LearningApp {
   late SharedPreferences shared;
   final openedLinks = <String>[];
   bool linkOpens = true;
+
+  /// AI bağlam önbelleğinin gördüğü saat.
+  DateTime now = DateTime(2026);
 
   /// 1 numaralı alan seçili: [total] konunun [done] tanesi tamamlanmış.
   void selectRoadmap({int total = 8, int done = 2}) {
@@ -89,6 +93,7 @@ class LearningApp {
           gitLessonRepositoryProvider.overrideWithValue(git),
           roadmapRepositoryProvider.overrideWithValue(roadmap),
           aiCoachRepositoryProvider.overrideWithValue(ai),
+          coachClockProvider.overrideWithValue(() => now),
           linkOpenerProvider.overrideWithValue((url) async {
             openedLinks.add(url);
             return linkOpens;

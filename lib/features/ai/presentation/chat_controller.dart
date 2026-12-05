@@ -250,6 +250,8 @@ class ChatController extends Notifier<ChatState> {
       if (question.studyPlan) {
         final request = buildStudyPlanRequest(context);
         if (request == null) {
+          // Eksik bilgi saklanmasın; tekrar denemede yeniden okunur.
+          ref.invalidate(coachContextLoaderProvider);
           error = CoachError(
             id,
             CoachErrorKind.missingPreferences,
