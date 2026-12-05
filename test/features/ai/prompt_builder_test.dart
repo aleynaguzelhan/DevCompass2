@@ -57,6 +57,26 @@ void main() {
     }
   });
 
+  test('övgüsüz başlangıç ve önce özet kuralları her isteğe eklenir', () {
+    final q = buildCoachRequest(question: 's', context: _context).question;
+    expect(
+      q,
+      contains(
+        "- Boş övgüyle başlama ('Harika bir soru!' gibi); doğrudan konuya gir.",
+      ),
+    );
+    expect(
+      q,
+      contains(
+        '- Kısa ve öz yaz; uzun anlatım gerekiyorsa önce özet ver, ayrıntıyı '
+        'kullanıcı isterse anlat.',
+      ),
+    );
+    // Önceki kurallar yerinde durur.
+    expect(teachingRules, hasLength(8));
+    expect(teachingRules[5], startsWith('Kısa yaz; gerekirse Markdown'));
+  });
+
   test('bilinmeyen bilgi uydurulmaz', () {
     final request = buildCoachRequest(
       question: 'Merhaba',

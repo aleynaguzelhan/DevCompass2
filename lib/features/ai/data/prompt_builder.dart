@@ -134,6 +134,9 @@ const teachingRules = [
       'söyle.',
   'Emin olmadığın bilgiyi açıkça belirt.',
   'Kısa yaz; gerekirse Markdown (başlık, liste, kod bloğu) kullan.',
+  "Boş övgüyle başlama ('Harika bir soru!' gibi); doğrudan konuya gir.",
+  'Kısa ve öz yaz; uzun anlatım gerekiyorsa önce özet ver, ayrıntıyı '
+      'kullanıcı isterse anlat.',
 ];
 
 /// `/api/users/me` ve `/api/dashboard`'dan derlenen öğrenci bilgisi.
