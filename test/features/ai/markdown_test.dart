@@ -67,6 +67,82 @@ void main() {
     }
   });
 
+  testWidgets('iç içe biçimler', (tester) async {
+    late BuildContext context;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: Builder(
+          builder: (c) {
+            context = c;
+            return const SizedBox();
+          },
+        ),
+      ),
+    );
+
+    /// Her yazı parçası ve üstlerinden gelen biçimler.
+    List<(String, String)> styled(String source) {
+      final result = <(String, String)>[];
+      void walk(InlineSpan span, Set<String> marks) {
+        span as TextSpan;
+        final all = {
+          ...marks,
+          if (span.style?.fontWeight == FontWeight.w700) 'kalın',
+          if (span.style?.fontStyle == FontStyle.italic) 'eğik',
+          if (span.style?.fontFamily == 'monospace') 'kod',
+        };
+        if (span.text?.isNotEmpty ?? false) {
+          result.add((span.text!, (all.toList()..sort()).join('+')));
+        }
+        for (final child in span.children ?? const <InlineSpan>[]) {
+          walk(child, all);
+        }
+      }
+
+      walk(TextSpan(children: inlineSpans(context, source)), {});
+      return result;
+    }
+
+    expect(styled('*önce `new` yaz*'), [
+      ('önce ', 'eğik'),
+      ('new', 'eğik+kod'),
+      (' yaz', 'eğik'),
+    ]);
+    expect(styled('**`void` metodu**'), [
+      ('void', 'kalın+kod'),
+      (' metodu', 'kalın'),
+    ]);
+    expect(styled('__a `b` c__').map((s) => s.$2), [
+      'kalın',
+      'kalın+kod',
+      'kalın',
+    ]);
+    expect(styled('**a *b `c`***'), [
+      ('a ', 'kalın'),
+      ('b ', 'eğik+kalın'),
+      ('c', 'eğik+kalın+kod'),
+    ]);
+    expect(styled('*a **b** c*'), [
+      ('a ', 'eğik'),
+      ('b', 'eğik+kalın'),
+      (' c', 'eğik'),
+    ]);
+    expect(styled('***x***'), [('x', 'eğik+kalın')]);
+    // Kodun içindeki yıldızlar biçim değildir.
+    expect(styled('**`a**b`** ve `*p`'), [
+      ('a**b', 'kalın+kod'),
+      (' ve ', ''),
+      ('*p', 'kod'),
+    ]);
+    expect(styled('2 * 3 * 4'), [('2 * 3 * 4', '')]);
+    expect(styled('**iki** ayrı **kalın**'), [
+      ('iki', 'kalın'),
+      (' ayrı ', ''),
+      ('kalın', 'kalın'),
+    ]);
+  });
+
   testWidgets('biçimler görünür, bağlantı tıklanamaz', (tester) async {
     await _pump(
       tester,

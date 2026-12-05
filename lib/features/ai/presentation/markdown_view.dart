@@ -115,47 +115,49 @@ List<Block> parseMarkdown(String source) {
   return blocks;
 }
 
+/// 1: `kod`, 2: **kalın**, 3: __kalın__, 4: *eğik*. Kalın ve eğiğin içi
+/// yeniden ayrıştırılır; kod parçasındaki * işaretleri biçimi kapatmaz.
 final _inline = RegExp(
-  r'`([^`]+)`|\*\*([^*]+)\*\*|__([^_]+)__|\*([^*\s][^*]*?)\*',
+  r'`([^`]+)`'
+  r'|\*\*((?:`[^`]*`|(?!\*\*(?!\*))[^`])+)\*\*(?!\*)'
+  r'|__((?:`[^`]*`|(?!__)[^`])+)__'
+  r'|\*(?![\s*])((?:`[^`]*`|\*\*(?:`[^`]*`|[^*`])+\*\*|[^*`])+?)\*(?!\*)',
 );
 
 /// Satır içi biçimler. Adresler düz metindir ve uyarı eklenir.
-List<TextSpan> inlineSpans(BuildContext context, String text) {
-  final code = TextStyle(
+List<TextSpan> inlineSpans(BuildContext context, String text) => _spans(
+  markLinks(text),
+  TextStyle(
     fontFamily: 'monospace',
     backgroundColor: context.colors.background,
-  );
+  ),
+);
+
+List<TextSpan> _spans(String text, TextStyle code) {
+  final links = linkPattern.allMatches(text).toList();
   final spans = <TextSpan>[];
   var last = 0;
-  final marked = markLinks(text);
-  for (final m in _inline.allMatches(marked)) {
+  for (final m in _inline.allMatches(text)) {
     // Adresin içindeki _ ve * biçim sayılmaz.
-    if (linkPattern
-        .allMatches(marked)
-        .any((link) => m.start >= link.start && m.start < link.end)) {
+    if (links.any((link) => m.start >= link.start && m.start < link.end)) {
       continue;
     }
-    spans.add(TextSpan(text: marked.substring(last, m.start)));
+    spans.add(TextSpan(text: text.substring(last, m.start)));
     if (m[1] != null) {
       spans.add(TextSpan(text: m[1], style: code));
-    } else if (m[4] != null) {
-      spans.add(
-        TextSpan(
-          text: m[4],
-          style: const TextStyle(fontStyle: FontStyle.italic),
-        ),
-      );
     } else {
       spans.add(
         TextSpan(
-          text: m[2] ?? m[3],
-          style: const TextStyle(fontWeight: FontWeight.w700),
+          style: m[4] != null
+              ? const TextStyle(fontStyle: FontStyle.italic)
+              : const TextStyle(fontWeight: FontWeight.w700),
+          children: _spans(m[2] ?? m[3] ?? m[4]!, code),
         ),
       );
     }
     last = m.end;
   }
-  spans.add(TextSpan(text: marked.substring(last)));
+  spans.add(TextSpan(text: text.substring(last)));
   return spans;
 }
 
