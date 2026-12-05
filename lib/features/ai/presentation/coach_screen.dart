@@ -84,6 +84,8 @@ class _CoachScreenState extends ConsumerState<CoachScreen> {
                   ? _Welcome(busy: state.busy, onSelected: controller.send)
                   : _Messages(
                       conversation.messages,
+                      // Sohbet değişince kaydırma baştan başlar.
+                      key: ValueKey(conversation.id),
                       tail: [
                         if (pending) const _Typing(),
                         if (error != null)
@@ -177,8 +179,8 @@ class _Welcome extends ConsumerWidget {
   }
 }
 
-class _Messages extends StatelessWidget {
-  const _Messages(this.messages, {required this.tail});
+class _Messages extends StatefulWidget {
+  const _Messages(this.messages, {super.key, required this.tail});
 
   final List<ChatMessage> messages;
 
@@ -186,11 +188,63 @@ class _Messages extends StatelessWidget {
   final List<Widget> tail;
 
   @override
+  State<_Messages> createState() => _MessagesState();
+}
+
+class _MessagesState extends State<_Messages> {
+  final _scroll = ScrollController();
+
+  /// Son mesaj koçunsa onun balonu.
+  final _answer = GlobalKey();
+
+  @override
+  void didUpdateWidget(_Messages old) {
+    super.didUpdateWidget(old);
+    if (widget.messages.length <= old.messages.length) return;
+    final answered = !widget.messages.last.fromUser;
+    // Önce en alta inilir ki yeni mesaj çizilsin.
+    _afterFrame(() {
+      if (_scroll.offset != 0) _scroll.jumpTo(0);
+      if (answered) _afterFrame(_showAnswerStart);
+    });
+  }
+
+  void _afterFrame(VoidCallback action) {
+    WidgetsBinding.instance
+      ..addPostFrameCallback((_) {
+        if (mounted && _scroll.hasClients) action();
+      })
+      ..scheduleFrame();
+  }
+
+  /// Ekrana sığmayan yanıt baştan okunsun. Kısa yanıtta liste en altta kalır,
+  /// çünkü daha aşağısı yoktur.
+  void _showAnswerStart() {
+    final bubble = _answer.currentContext;
+    // Ters listede 1.0, balonun üstünü görünümün üstüne getirir.
+    if (bubble != null) Scrollable.ensureVisible(bubble, alignment: 1);
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final items = [for (final m in messages) _Bubble(m), ...tail];
+    final messages = widget.messages;
+    final items = [
+      for (final (i, m) in messages.indexed)
+        i == messages.length - 1 && !m.fromUser
+            ? KeyedSubtree(key: _answer, child: _Bubble(m))
+            : _Bubble(m),
+      ...widget.tail,
+    ];
     return SelectionArea(
       // Ters liste: yeni mesaj gelince en altta kalır.
       child: ListView.builder(
+        controller: _scroll,
         reverse: true,
         padding: const EdgeInsets.all(AppSpacing.lg),
         itemCount: items.length,
