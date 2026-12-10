@@ -90,6 +90,14 @@ class MoreScreen extends ConsumerWidget {
               subtitle: 'Adım adım dersler ve komutlar',
               onTap: () => context.push('/git'),
             ),
+            const SizedBox(height: AppSpacing.md),
+            _MenuRow(
+              icon: Icons.auto_awesome,
+              tone: AppTone.purple,
+              title: 'Prompt Atölyesi',
+              subtitle: 'Yapay zekâya yazdığın isteği geliştir',
+              onTap: () => context.push('/prompt-workshop'),
+            ),
             const SizedBox(height: AppSpacing.xl),
             _MenuRow(
               icon: Icons.settings_outlined,

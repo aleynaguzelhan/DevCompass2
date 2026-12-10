@@ -13,6 +13,8 @@ import '../../../core/widgets/level_badge.dart';
 import '../../../core/widgets/page_scaffold.dart';
 import '../../../core/widgets/pill_badge.dart';
 import '../../../core/widgets/skeleton.dart';
+import '../../ai/data/prompt_builder.dart';
+import '../../ai/presentation/project_plan.dart';
 import '../data/project_repository.dart';
 import 'my_projects_screen.dart';
 import 'project_providers.dart';
@@ -285,6 +287,25 @@ class _ProjectBodyState extends ConsumerState<_ProjectBody> {
                   controlAffinity: ListTileControlAffinity.leading,
                   contentPadding: EdgeInsets.zero,
                 ),
+              const SizedBox(height: AppSpacing.sm),
+              OutlinedButton.icon(
+                onPressed: _busy
+                    ? null
+                    : () => showProjectPlan(
+                        context,
+                        ref,
+                        name: project.name,
+                        projectId: project.id,
+                        area: project.area,
+                        level: project.level,
+                        description: project.description,
+                        technologies: project.technologies,
+                        goals: project.goals,
+                        existingSteps: [for (final s in project.steps) s.title],
+                      ),
+                icon: const Icon(Icons.auto_awesome),
+                label: Text(AiTask.planProject.label),
+              ),
               const SizedBox(height: AppSpacing.sm),
               if (missing.isNotEmpty) ...[
                 OutlinedButton.icon(

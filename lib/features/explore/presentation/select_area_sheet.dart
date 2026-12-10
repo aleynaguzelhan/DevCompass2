@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/network/api_exception.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../ai/data/ai_context.dart';
 import '../../auth/presentation/auth_form_layout.dart';
 import '../../profile/data/preferences_repository.dart';
 
@@ -74,6 +75,7 @@ class _SelectAreaFormState extends ConsumerState<_SelectAreaForm> {
       _error = null;
     });
     String? failure;
+    final container = ProviderScope.containerOf(context, listen: false);
     try {
       await ref
           .read(preferencesRepositoryProvider)
@@ -83,6 +85,8 @@ class _SelectAreaFormState extends ConsumerState<_SelectAreaForm> {
             goal: _goal.text.trim(),
             weeklyMinutes: _minutes!,
           );
+      // AI koçu eski alan ve hedefle yanıt vermesin.
+      container.invalidate(coachContextLoaderProvider);
     } on ApiException catch (error) {
       failure = error.message;
     } catch (_) {

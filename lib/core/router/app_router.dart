@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/ai/presentation/chat_history_screen.dart';
+import '../../features/ai/presentation/coach_screen.dart';
+import '../../features/ai/presentation/prompt_workshop_screen.dart';
 import '../../features/algorithms/presentation/algorithm_topic_screen.dart';
 import '../../features/algorithms/presentation/algorithms_screen.dart';
 import '../../features/auth/presentation/auth_controller.dart';
@@ -33,8 +36,6 @@ import '../../features/roadmap/presentation/topic_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/shell/presentation/main_shell.dart';
 import '../../features/stats/presentation/statistics_screen.dart';
-import '../theme/app_theme.dart';
-import '../widgets/coming_soon.dart';
 
 const _entryRoutes = {'/splash', '/onboarding', '/login', '/register'};
 
@@ -116,8 +117,14 @@ final routerProvider = Provider<GoRouter>((ref) {
         ],
       ),
       GoRoute(
+        path: '/prompt-workshop',
+        builder: (_, _) => const PromptWorkshopScreen(),
+      ),
+      GoRoute(
         path: '/glossary',
-        builder: (_, _) => const GlossaryScreen(),
+        builder: (_, state) => GlossaryScreen(
+          initialCategory: state.uri.queryParameters['kategori'],
+        ),
         routes: [
           GoRoute(
             path: ':termId',
@@ -200,14 +207,12 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           StatefulShellBranch(
             routes: [
-              tab(
-                '/coach',
-                const ComingSoonScreen(
-                  title: 'AI Koçu',
-                  icon: Icons.chat,
-                  tone: AppTone.purple,
+              tab('/coach', const CoachScreen(), [
+                GoRoute(
+                  path: 'history',
+                  builder: (_, _) => const ChatHistoryScreen(),
                 ),
-              ),
+              ]),
             ],
           ),
           StatefulShellBranch(

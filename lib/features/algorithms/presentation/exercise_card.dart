@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/pill_badge.dart';
+import '../../ai/data/prompt_builder.dart';
+import '../../ai/presentation/ai_answer.dart';
 import '../data/algorithm_repository.dart';
 import 'algorithm_providers.dart';
 
@@ -84,6 +86,24 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
     }
   }
 
+  /// Çözüm metni hiç gönderilmez; yalnızca soru ve varsa yazılan taslak.
+  void _askHint() => showAiTask(
+    context,
+    ref,
+    task: AiTask.exerciseHint,
+    focus: AiFocus(
+      heading: 'Alıştırma',
+      subject: widget.exercise.title,
+      fields: [
+        ('Problem', widget.exercise.problem),
+        ('Girdi / çıktı', widget.exercise.sample),
+        ('Kısıtlar', widget.exercise.constraints),
+        ('Zorluk', widget.exercise.difficulty),
+        ('Şu anki denemem', _answer.text),
+      ],
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
@@ -126,6 +146,11 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
                 onPressed: () => setState(() => _showHint = true),
                 child: const Text('İpucunu göster'),
               ),
+            TextButton.icon(
+              onPressed: _askHint,
+              icon: const Icon(Icons.auto_awesome, size: 18),
+              label: Text(AiTask.exerciseHint.label),
+            ),
             if (_solution == null)
               TextButton(
                 onPressed: _loadingSolution ? null : _showSolution,

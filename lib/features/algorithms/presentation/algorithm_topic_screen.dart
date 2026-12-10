@@ -9,6 +9,8 @@ import '../../../core/widgets/level_badge.dart';
 import '../../../core/widgets/page_scaffold.dart';
 import '../../../core/widgets/pill_badge.dart';
 import '../../../core/widgets/skeleton.dart';
+import '../../ai/data/prompt_builder.dart';
+import '../../ai/presentation/ai_answer.dart';
 import '../data/algorithm_repository.dart';
 import '../data/simulation.dart';
 import 'algorithm_providers.dart';
@@ -51,13 +53,13 @@ List<String> splitSteps(String logic) => logic
     .where((step) => step.isNotEmpty)
     .toList();
 
-class _TopicBody extends StatelessWidget {
+class _TopicBody extends ConsumerWidget {
   const _TopicBody(this.topic);
 
   final AlgorithmTopic topic;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final text = Theme.of(context).textTheme;
     final steps = splitSteps(topic.logic ?? '');
     final simulation = SimulationKind.forTitle(topic.title);
@@ -77,6 +79,26 @@ class _TopicBody extends StatelessWidget {
             if (topic.level != null) LevelBadge(topic.level!),
             if (topic.category != null) PillBadge(label: topic.category!),
           ],
+        ),
+        const SizedBox(height: AppSpacing.md),
+        OutlinedButton.icon(
+          onPressed: () => showAiTask(
+            context,
+            ref,
+            task: AiTask.explainAlgorithm,
+            focus: AiFocus(
+              heading: 'Algoritma konusu',
+              subject: topic.title,
+              fields: [
+                ('Programlama dili', isCode ? topic.language : null),
+                ('Konu seviyesi', topic.level),
+                ('Açıklama', topic.description),
+                ('Çalışma mantığı', topic.logic),
+              ],
+            ),
+          ),
+          icon: const Icon(Icons.auto_awesome),
+          label: Text(AiTask.explainAlgorithm.label),
         ),
         const SizedBox(height: AppSpacing.xl),
         if (topic.description != null)

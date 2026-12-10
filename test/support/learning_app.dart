@@ -1,4 +1,6 @@
 import 'package:codeatlas_mobile/app.dart';
+import 'package:codeatlas_mobile/features/ai/data/ai_coach_repository.dart';
+import 'package:codeatlas_mobile/features/ai/data/ai_context.dart';
 import 'package:codeatlas_mobile/core/network/api_client.dart';
 import 'package:codeatlas_mobile/core/network/link_opener.dart';
 import 'package:codeatlas_mobile/core/network/token_storage.dart';
@@ -17,6 +19,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'fake_ai_repository.dart';
 import 'fake_algorithm_repository.dart';
 import 'fake_explore_repositories.dart';
 import 'fake_home_repository.dart';
@@ -34,12 +37,16 @@ class LearningApp {
   final interview = FakeInterviewRepository();
   final git = FakeGitLessonRepository();
   final roadmap = FakeRoadmapRepository();
+  final ai = FakeAiCoachRepository();
 
   /// Cihazda saklı ayarlar.
   final stored = <String, Object>{'onboarding_seen': true};
   late SharedPreferences shared;
   final openedLinks = <String>[];
   bool linkOpens = true;
+
+  /// AI bağlam önbelleğinin gördüğü saat.
+  DateTime now = DateTime(2026);
 
   /// 1 numaralı alan seçili: [total] konunun [done] tanesi tamamlanmış.
   void selectRoadmap({int total = 8, int done = 2}) {
@@ -85,6 +92,8 @@ class LearningApp {
           interviewRepositoryProvider.overrideWithValue(interview),
           gitLessonRepositoryProvider.overrideWithValue(git),
           roadmapRepositoryProvider.overrideWithValue(roadmap),
+          aiCoachRepositoryProvider.overrideWithValue(ai),
+          coachClockProvider.overrideWithValue(() => now),
           linkOpenerProvider.overrideWithValue((url) async {
             openedLinks.add(url);
             return linkOpens;

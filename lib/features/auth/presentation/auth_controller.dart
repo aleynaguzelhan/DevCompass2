@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/network/token_storage.dart';
+import '../../ai/data/chat_store.dart';
+import '../../onboarding/data/onboarding_repository.dart';
 import '../data/app_user.dart';
 import '../data/auth_repository.dart';
 
@@ -85,6 +87,16 @@ class AuthController extends Notifier<AuthState> {
   );
 
   Future<void> logout() async {
+    // Gizlilik: AI sohbetleri cihazda kalmasın. Oturum süresi dolunca değil,
+    // yalnızca kullanıcı çıkış yapınca silinir.
+    final current = state;
+    try {
+      await ChatStore(
+        ref.read(sharedPreferencesProvider),
+      ).clear(current is SignedIn ? current.user.id : null);
+    } catch (_) {
+      // Depo yoksa ya da yazılamıyorsa çıkış yine yapılır.
+    }
     // Backend'de çıkış ucu yok; token'ı cihazdan silmek yeterli.
     await _storage.clear();
     state = const SignedOut();

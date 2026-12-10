@@ -6,6 +6,9 @@ import '../../../core/network/link_opener.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/section_header.dart';
+import '../../ai/data/prompt_builder.dart';
+import '../../ai/presentation/ai_answer.dart';
+import '../../ai/presentation/project_plan.dart';
 import '../data/resource_filter.dart';
 import '../data/roadmap_models.dart';
 import '../data/topic_cycle.dart';
@@ -45,6 +48,19 @@ class TopicSections extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        Padding(
+          padding: const EdgeInsets.only(top: AppSpacing.xl),
+          child: AiCard(
+            tasks: const [
+              AiTask.explainTopic,
+              AiTask.topicExercise,
+              AiTask.topicQuiz,
+              AiTask.topicExample,
+            ],
+            onSelected: (task) =>
+                showAiTask(context, ref, task: task, focus: _focus),
+          ),
+        ),
         if (cycle.description != null || cycle.prerequisites != null)
           _Section(
             title: 'Bu konuda ne öğreneceksin',
@@ -108,6 +124,18 @@ class TopicSections extends ConsumerWidget {
             onSeeAll: () => context.push('/projects'),
             children: [
               if (showProjectText) Text(cycle.projectText!),
+              // Katalogda proje yoksa konunun kendi önerisi planlanır.
+              if (cycle.projects.isEmpty)
+                _PlanButton(
+                  () => showProjectPlan(
+                    context,
+                    ref,
+                    name: '${topic.title} mini projesi',
+                    area: areaName,
+                    level: topic.level,
+                    description: cycle.projectText,
+                  ),
+                ),
               for (final project in cycle.projects) ...[
                 const SizedBox(height: AppSpacing.sm),
                 Text(project.title, style: text.titleSmall),
@@ -119,6 +147,16 @@ class TopicSections extends ConsumerWidget {
                   if (project.testScenarios != null)
                     _Labeled('Kontrol listesi', project.testScenarios!),
                 ],
+                _PlanButton(
+                  () => showProjectPlan(
+                    context,
+                    ref,
+                    name: project.title,
+                    area: areaName,
+                    level: project.level ?? topic.level,
+                    description: project.description,
+                  ),
+                ),
               ],
             ],
           ),
@@ -146,6 +184,17 @@ class TopicSections extends ConsumerWidget {
       ],
     );
   }
+
+  /// AI düğmelerine eklenen konu bilgisi.
+  AiFocus get _focus => AiFocus(
+    heading: 'Konu',
+    subject: topic.title,
+    area: areaName,
+    fields: [
+      ('Konu seviyesi', topic.level),
+      ('Açıklama', cycle.description ?? topic.description),
+    ],
+  );
 
   static List<String> _lines(String? value) => [
     for (final line in (value ?? '').split('\n'))
@@ -188,6 +237,22 @@ class _Section extends StatelessWidget {
       ),
     );
   }
+}
+
+class _PlanButton extends StatelessWidget {
+  const _PlanButton(this.onPressed);
+
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => Align(
+    alignment: Alignment.centerLeft,
+    child: TextButton.icon(
+      onPressed: onPressed,
+      icon: const Icon(Icons.auto_awesome, size: 18),
+      label: Text(AiTask.planProject.label),
+    ),
+  );
 }
 
 /// Mavi zeminli "Önerilen" kutusu.
