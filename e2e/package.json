@@ -1,0 +1,18 @@
+{
+  "name": "codeatlas-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check:backend": "node scripts/check-backend.js",
+    "build:web": "node scripts/build-web.js",
+    "test:api": "playwright test --project=api",
+    "test:ui": "npm run check:backend && npm run build:web && playwright test --project=ui",
+    "test": "npm run check:backend && npm run build:web && playwright test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}
